@@ -42,6 +42,9 @@
             </a>
             <div class="uniko-cart-line-info">
               <a class="uniko-cart-line-title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {% unless item.variant.title == 'Default Title' %}
+                <p class="uniko-cart-line-variant">{{ item.variant.title | escape }}</p>
+              {% endunless %}
               <p class="uniko-cart-line-price">{{ item.final_line_price | money }}</p>
               <div class="uniko-cart-line-qty">
                 <button type="button" data-cart-qty="-1" data-key="{{ item.key }}" aria-label="Decrease quantity">−</button>

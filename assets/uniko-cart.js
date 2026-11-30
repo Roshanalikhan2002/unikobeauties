@@ -3,6 +3,17 @@
   const cartDrawer = document.getElementById("uniko-cart-drawer");
   const searchInput = document.getElementById("uniko-search-input");
   const moneyFormat = cartDrawer?.getAttribute("data-money-format") || "{{amount}}";
+  const escapeHtml = (value) =>
+    String(value).replace(/[&<>"']/g, (character) => {
+      const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      };
+      return entities[character];
+    });
 
   const formatMoney = (cents) => {
     const value = (Number(cents) / 100).toFixed(2);
@@ -55,10 +66,15 @@
         const img = item.image
           ? `<img src="${item.image}" alt="${(item.product_title || item.title || "").replace(/"/g, "&quot;")}" width="80" height="80" loading="lazy">`
           : "";
+        const variantTitle =
+          item.variant_title && item.variant_title !== "Default Title"
+            ? `<p class="uniko-cart-line-variant">${escapeHtml(item.variant_title)}</p>`
+            : "";
         return `<article class="uniko-cart-line" data-key="${item.key}">
           <a class="uniko-cart-thumb" href="${item.url || "#"}">${img}</a>
           <div class="uniko-cart-line-info">
             <a class="uniko-cart-line-title" href="${item.url || "#"}">${item.product_title || item.title}</a>
+            ${variantTitle}
             <p class="uniko-cart-line-price">${formatMoney(item.final_line_price)}</p>
             <div class="uniko-cart-line-qty">
               <button type="button" data-cart-qty="-1" data-key="${item.key}" aria-label="Decrease quantity">−</button>

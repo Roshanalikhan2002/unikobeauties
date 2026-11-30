@@ -16,6 +16,9 @@
               </a>
               <div class="uniko-cart-line-info">
                 <a class="uniko-cart-line-title" href="{{ item.url }}" data-product-title="{{ item.product.handle }}">{{ item.product.title }}</a>
+                {% unless item.variant.title == 'Default Title' %}
+                  <p class="uniko-cart-line-variant">{{ item.variant.title | escape }}</p>
+                {% endunless %}
                 <p class="uniko-cart-line-price">{{ item.final_line_price | money }}</p>
                 <label class="uniko-cart-page-qty">
                   <span data-i18n="pdp_qty">Qty</span>

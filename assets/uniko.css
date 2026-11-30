@@ -2147,6 +2147,12 @@
       text-decoration: none;
     }
 
+    .uniko-cart-line-variant {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .uniko-cart-line-price {
       margin-top: 4px;
       font-weight: 600;
