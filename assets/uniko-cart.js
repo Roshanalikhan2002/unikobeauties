@@ -15,7 +15,11 @@
       return entities[character];
     });
 
-  const formatMoney = (cents) => {
+  const formatMoney = (cents, currency) => {
+    if (currency) {
+      const locale = document.documentElement.lang.startsWith("fr") ? "fr-FR" : "en-US";
+      return new Intl.NumberFormat(locale, { style: "currency", currency }).format(Number(cents) / 100);
+    }
     const value = (Number(cents) / 100).toFixed(2);
     return moneyFormat
       .replace(/\{\{\s*amount\s*\}\}/g, value)
@@ -60,7 +64,7 @@
       return;
     }
     if (foot) foot.hidden = false;
-    if (subtotal) subtotal.textContent = formatMoney(cart.total_price);
+    if (subtotal) subtotal.textContent = formatMoney(cart.total_price, cart.currency);
     wrap.innerHTML = cart.items
       .map((item) => {
         const img = item.image
@@ -75,7 +79,7 @@
           <div class="uniko-cart-line-info">
             <a class="uniko-cart-line-title" href="${item.url || "#"}">${item.product_title || item.title}</a>
             ${variantTitle}
-            <p class="uniko-cart-line-price">${formatMoney(item.final_line_price)}</p>
+            <p class="uniko-cart-line-price">${formatMoney(item.final_line_price, cart.currency)}</p>
             <div class="uniko-cart-line-qty">
               <button type="button" data-cart-qty="-1" data-key="${item.key}" aria-label="Decrease quantity">−</button>
               <span>${item.quantity}</span>
