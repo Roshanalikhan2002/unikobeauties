@@ -3,8 +3,8 @@
 
   const T = {
     en: {
-      promo: "Botanical beauty for your everyday ritual",
-      promo_aria: "Botanical beauty for your everyday ritual",
+      promo: "Botanical beauty for your daily routine",
+      promo_aria: "Botanical beauty for your daily routine",
       rewards: "Rewards",
       nav_shop: "Shop",
       nav_skincare: "Hair",
