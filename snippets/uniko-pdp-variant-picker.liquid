@@ -1,8 +1,8 @@
 {% assign selected_variant = product.selected_or_first_available_variant %}
 {% if product.variants.size > 1 %}
   <div class="uniko-pdp-variant-picker">
-    <p id="uniko-pdp-variant-label" class="uniko-pdp-variant-label">
-      {{ product.options_with_values.first.name | escape }}
+    <p id="uniko-pdp-variant-label" class="uniko-pdp-variant-label" data-pdp-selected-variant aria-live="polite">
+      {{ selected_variant.title | escape }}
     </p>
     <div class="uniko-pdp-variant-options" role="group" aria-labelledby="uniko-pdp-variant-label">
       {% for variant in product.variants %}
@@ -26,10 +26,6 @@
         </button>
       {% endfor %}
     </div>
-    <p class="uniko-pdp-selected-variant" aria-live="polite">
-      <span data-i18n="pdp_selected_variant">Selected:</span>
-      <strong data-pdp-selected-variant>{{ selected_variant.title | escape }}</strong>
-    </p>
     <input type="hidden" name="id" value="{{ selected_variant.id }}" data-pdp-variant-id>
   </div>
 {% else %}
