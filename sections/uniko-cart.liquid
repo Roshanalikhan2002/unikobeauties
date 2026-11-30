@@ -15,7 +15,7 @@
                 {% endif %}
               </a>
               <div class="uniko-cart-line-info">
-                <a class="uniko-cart-line-title" href="{{ item.url }}">{{ item.product.title }}</a>
+                <a class="uniko-cart-line-title" href="{{ item.url }}" data-product-title="{{ item.product.handle }}">{{ item.product.title }}</a>
                 <p class="uniko-cart-line-price">{{ item.final_line_price | money }}</p>
                 <label class="uniko-cart-page-qty">
                   <span data-i18n="pdp_qty">Qty</span>

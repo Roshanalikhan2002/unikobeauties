@@ -31,7 +31,7 @@
                     {{ item.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: item.title }}
                   {% endif %}
                 </div>
-                <h2>{{ item.title }}</h2>
+                <h2 data-product-title="{{ item.handle }}">{{ item.title }}</h2>
                 {% if item.price %}
                   <p>{{ item.price | money }}</p>
                 {% endif %}

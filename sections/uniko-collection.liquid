@@ -26,7 +26,7 @@
                 </div>
               </a>
               <div class="category-card-details">
-                <a class="category-card-product-title" href="{{ product.url }}">{{ product.title }}</a>
+                <a class="category-card-product-title" href="{{ product.url }}" data-product-title="{{ product.handle }}">{{ product.title }}</a>
                 <p class="category-card-price-row">
                   <span class="category-card-price-now">{{ product.price | money }}</span>
                   {% if product.compare_at_price > product.price %}

@@ -126,7 +126,7 @@
                       </div>
                     </a>
                     <div class="category-card-details">
-                      <a class="category-card-product-title" href="{{ card_product.url }}">{{ card_product.title }}</a>
+                      <a class="category-card-product-title" href="{{ card_product.url }}" data-product-title="{{ card_product.handle }}">{{ card_product.title }}</a>
                       <div class="category-card-rating" role="img" aria-label="Rating {{ block.settings.rating | default: '5.0' }} out of 5 stars">
                         <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                         <span class="category-card-rating-value">{{ block.settings.rating | default: '5.0' }}</span>
@@ -164,7 +164,7 @@
             </a>
             <div class="category-card-details">
               {% if default_product != blank %}
-                <a class="category-card-product-title" href="{{ default_product.url }}">{{ default_product.title }}</a>
+                <a class="category-card-product-title" href="{{ default_product.url }}" data-product-title="{{ default_product.handle }}">{{ default_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -179,7 +179,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ default_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/aloe-vera-shampoo">Aloe vera shampoo</a>
+                <a class="category-card-product-title" href="/products/aloe-vera-shampoo" data-product-title="aloe-vera-shampoo">Aloe vera shampoo</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -200,7 +200,7 @@
             </a>
             <div class="category-card-details">
               {% if spray_product != blank %}
-                <a class="category-card-product-title" href="{{ spray_product.url }}">{{ spray_product.title }}</a>
+                <a class="category-card-product-title" href="{{ spray_product.url }}" data-product-title="{{ spray_product.handle }}">{{ spray_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -215,7 +215,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ spray_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/xtremely-pretty-spray">Xtremely Pretty Spray</a>
+                <a class="category-card-product-title" href="/products/xtremely-pretty-spray" data-product-title="xtremely-pretty-spray">Xtremely Pretty Spray</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -236,7 +236,7 @@
             </a>
             <div class="category-card-details">
               {% if milk_product != blank %}
-                <a class="category-card-product-title" href="{{ milk_product.url }}">{{ milk_product.title }}</a>
+                <a class="category-card-product-title" href="{{ milk_product.url }}" data-product-title="{{ milk_product.handle }}">{{ milk_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -251,7 +251,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ milk_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/hair-milk">Hair Milk Goldy Treasure</a>
+                <a class="category-card-product-title" href="/products/hair-milk" data-product-title="hair-milk">Hair Milk Goldy Treasure</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -272,7 +272,7 @@
             </a>
             <div class="category-card-details">
               {% if mask_product != blank %}
-                <a class="category-card-product-title" href="{{ mask_product.url }}">{{ mask_product.title }}</a>
+                <a class="category-card-product-title" href="{{ mask_product.url }}" data-product-title="{{ mask_product.handle }}">{{ mask_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -287,7 +287,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ mask_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a>
+                <a class="category-card-product-title" href="/products/mask-pouss-2-in-1" data-product-title="mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -308,7 +308,7 @@
             </a>
             <div class="category-card-details">
               {% if det_product != blank %}
-                <a class="category-card-product-title" href="{{ det_product.url }}">{{ det_product.title }}</a>
+                <a class="category-card-product-title" href="{{ det_product.url }}" data-product-title="{{ det_product.handle }}">{{ det_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -323,7 +323,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ det_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/detangling-cream">Detangling cream</a>
+                <a class="category-card-product-title" href="/products/detangling-cream" data-product-title="detangling-cream">Detangling cream</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -344,7 +344,7 @@
             </a>
             <div class="category-card-details">
               {% if queeny_product != blank %}
-                <a class="category-card-product-title" href="{{ queeny_product.url }}">{{ queeny_product.title }}</a>
+                <a class="category-card-product-title" href="{{ queeny_product.url }}" data-product-title="{{ queeny_product.handle }}">{{ queeny_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -359,7 +359,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ queeny_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/queeny-lotion">Queeny Lotion</a>
+                <a class="category-card-product-title" href="/products/queeny-lotion" data-product-title="queeny-lotion">Queeny Lotion</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -380,7 +380,7 @@
             </a>
             <div class="category-card-details">
               {% if yiri_product != blank %}
-                <a class="category-card-product-title" href="{{ yiri_product.url }}">{{ yiri_product.title }}</a>
+                <a class="category-card-product-title" href="{{ yiri_product.url }}" data-product-title="{{ yiri_product.handle }}">{{ yiri_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -395,7 +395,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ yiri_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/yiri-soap">YIRI Soap</a>
+                <a class="category-card-product-title" href="/products/yiri-soap" data-product-title="yiri-soap">YIRI Soap</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -416,7 +416,7 @@
             </a>
             <div class="category-card-details">
               {% if facial_product != blank %}
-                <a class="category-card-product-title" href="{{ facial_product.url }}">{{ facial_product.title }}</a>
+                <a class="category-card-product-title" href="{{ facial_product.url }}" data-product-title="{{ facial_product.handle }}">{{ facial_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -431,7 +431,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ facial_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/facial-spray">Facial Spray</a>
+                <a class="category-card-product-title" href="/products/facial-spray" data-product-title="facial-spray">Facial Spray</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -452,7 +452,7 @@
             </a>
             <div class="category-card-details">
               {% if rajel_product != blank %}
-                <a class="category-card-product-title" href="{{ rajel_product.url }}">{{ rajel_product.title }}</a>
+                <a class="category-card-product-title" href="{{ rajel_product.url }}" data-product-title="{{ rajel_product.handle }}">{{ rajel_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -467,7 +467,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ rajel_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/rajel-beard-spray">Rajel Beard Spray</a>
+                <a class="category-card-product-title" href="/products/rajel-beard-spray" data-product-title="rajel-beard-spray">Rajel Beard Spray</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -488,7 +488,7 @@
             </a>
             <div class="category-card-details">
               {% if balm_product != blank %}
-                <a class="category-card-product-title" href="{{ balm_product.url }}">{{ balm_product.title }}</a>
+                <a class="category-card-product-title" href="{{ balm_product.url }}" data-product-title="{{ balm_product.handle }}">{{ balm_product.title }}</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -503,7 +503,7 @@
                 {% endif %}
                 <a class="category-card-shop-btn" href="{{ balm_product.url }}" data-i18n="shop_now">Shop now</a>
               {% else %}
-                <a class="category-card-product-title" href="/products/moisturizing-balm">Moisturizing Balm</a>
+                <a class="category-card-product-title" href="/products/moisturizing-balm" data-product-title="moisturizing-balm">Moisturizing Balm</a>
                 <div class="category-card-rating" role="img" aria-label="Rating 5.0 out of 5 stars">
                   <span class="category-card-stars" aria-hidden="true">★★★★★</span>
                   <span class="category-card-rating-value">5.0</span>
@@ -838,16 +838,16 @@
       <div class="footer-col footer-links-desktop">
         <h3><a href="{{ routes.all_products_collection_url }}" data-i18n="footer_shop">Shop</a></h3>
         <ul>
-          <li><a href="/products/aloe-vera-shampoo">Aloe vera shampoo</a></li>
-          <li><a href="/products/xtremely-pretty-spray">Xtremely Pretty Spray</a></li>
-          <li><a href="/products/hair-milk">Hair Milk Goldy Treasure</a></li>
-          <li><a href="/products/mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a></li>
-          <li><a href="/products/detangling-cream">Detangling cream</a></li>
-          <li><a href="/products/queeny-lotion">Queeny Lotion</a></li>
-          <li><a href="/products/yiri-soap">YIRI Soap</a></li>
-          <li><a href="/products/facial-spray">Facial Spray</a></li>
-          <li><a href="/products/rajel-beard-spray">Rajel Beard Spray</a></li>
-          <li><a href="/products/moisturizing-balm">Moisturizing Balm</a></li>
+          <li><a href="/products/aloe-vera-shampoo" data-product-title="aloe-vera-shampoo">Aloe vera shampoo</a></li>
+          <li><a href="/products/xtremely-pretty-spray" data-product-title="xtremely-pretty-spray">Xtremely Pretty Spray</a></li>
+          <li><a href="/products/hair-milk" data-product-title="hair-milk">Hair Milk Goldy Treasure</a></li>
+          <li><a href="/products/mask-pouss-2-in-1" data-product-title="mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a></li>
+          <li><a href="/products/detangling-cream" data-product-title="detangling-cream">Detangling cream</a></li>
+          <li><a href="/products/queeny-lotion" data-product-title="queeny-lotion">Queeny Lotion</a></li>
+          <li><a href="/products/yiri-soap" data-product-title="yiri-soap">YIRI Soap</a></li>
+          <li><a href="/products/facial-spray" data-product-title="facial-spray">Facial Spray</a></li>
+          <li><a href="/products/rajel-beard-spray" data-product-title="rajel-beard-spray">Rajel Beard Spray</a></li>
+          <li><a href="/products/moisturizing-balm" data-product-title="moisturizing-balm">Moisturizing Balm</a></li>
         </ul>
       </div>
 
@@ -883,16 +883,16 @@
         <details>
           <summary><span data-i18n="footer_shop">Shop</span> <span aria-hidden="true">+</span></summary>
           <ul>
-            <li><a href="/products/aloe-vera-shampoo">Aloe vera shampoo</a></li>
-            <li><a href="/products/xtremely-pretty-spray">Xtremely Pretty Spray</a></li>
-            <li><a href="/products/hair-milk">Hair Milk Goldy Treasure</a></li>
-            <li><a href="/products/mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a></li>
-            <li><a href="/products/detangling-cream">Detangling cream</a></li>
-            <li><a href="/products/queeny-lotion">Queeny Lotion</a></li>
-            <li><a href="/products/yiri-soap">YIRI Soap</a></li>
-            <li><a href="/products/facial-spray">Facial Spray</a></li>
-            <li><a href="/products/rajel-beard-spray">Rajel Beard Spray</a></li>
-            <li><a href="/products/moisturizing-balm">Moisturizing Balm</a></li>
+            <li><a href="/products/aloe-vera-shampoo" data-product-title="aloe-vera-shampoo">Aloe vera shampoo</a></li>
+            <li><a href="/products/xtremely-pretty-spray" data-product-title="xtremely-pretty-spray">Xtremely Pretty Spray</a></li>
+            <li><a href="/products/hair-milk" data-product-title="hair-milk">Hair Milk Goldy Treasure</a></li>
+            <li><a href="/products/mask-pouss-2-in-1" data-product-title="mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a></li>
+            <li><a href="/products/detangling-cream" data-product-title="detangling-cream">Detangling cream</a></li>
+            <li><a href="/products/queeny-lotion" data-product-title="queeny-lotion">Queeny Lotion</a></li>
+            <li><a href="/products/yiri-soap" data-product-title="yiri-soap">YIRI Soap</a></li>
+            <li><a href="/products/facial-spray" data-product-title="facial-spray">Facial Spray</a></li>
+            <li><a href="/products/rajel-beard-spray" data-product-title="rajel-beard-spray">Rajel Beard Spray</a></li>
+            <li><a href="/products/moisturizing-balm" data-product-title="moisturizing-balm">Moisturizing Balm</a></li>
           </ul>
         </details>
         <details>

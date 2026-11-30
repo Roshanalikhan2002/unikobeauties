@@ -1,6 +1,6 @@
 {% comment %}Inika-style product page — Uniko Beauties{% endcomment %}
 {% assign pdp_profile = section.settings.content_profile | default: 'aloe' %}
-<section class="uniko-pdp" id="product" data-uniko-pdp>
+<section class="uniko-pdp" id="product" data-uniko-pdp data-product-handle="{{ product.handle }}">
   <div class="uniko-pdp-wrap">
     <div class="uniko-pdp-gallery-col">
       <div class="uniko-pdp-main">

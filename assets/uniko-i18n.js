@@ -3,8 +3,8 @@
 
   const T = {
     en: {
-      promo: "Free delivery on orders over\u00a0\u20ac95",
-      promo_aria: "Free delivery",
+      promo: "Botanical beauty for your everyday ritual",
+      promo_aria: "Botanical beauty for your everyday ritual",
       rewards: "Rewards",
       nav_shop: "Shop",
       nav_skincare: "Hair",
@@ -664,8 +664,8 @@
       orbit_line2: "We've been getting around",
     },
     fr: {
-      promo: "Livraison gratuite pour les commandes de plus de\u00a095\u00a0\u20ac",
-      promo_aria: "Livraison gratuite",
+      promo: "La beaut\u00e9 botanique au quotidien",
+      promo_aria: "La beaut\u00e9 botanique au quotidien",
       rewards: "R\u00e9compenses",
       nav_shop: "Boutique",
       nav_skincare: "Cheveux",
@@ -1322,6 +1322,19 @@
     },
   };
 
+  const PRODUCT_TITLES_FR = {
+    "aloe-vera-shampoo": "Shampoing \u00e0 l'aloe vera",
+    "xtremely-pretty-spray": "Spray Xtremely Pretty",
+    "hair-milk": "Lait capillaire Goldy Treasure",
+    "mask-pouss-2-in-1": "Masque Pouss+ 2-en-1",
+    "detangling-cream": "Cr\u00e8me d\u00e9m\u00ealante",
+    "queeny-lotion": "Lotion Queeny",
+    "yiri-soap": "Savon YIRI",
+    "facial-spray": "Brume visage",
+    "rajel-beard-spray": "Spray \u00e0 barbe Rajel",
+    "moisturizing-balm": "Baume hydratant",
+  };
+
   function applyLanguage(lang) {
     const pack = T[lang] || T.en;
     document.documentElement.lang = lang;
@@ -1345,6 +1358,33 @@
         el.textContent = pack[key];
       }
     });
+
+    function setProductTitle(el, handle) {
+      if (!el.hasAttribute("data-product-title-en")) {
+        el.setAttribute("data-product-title-en", el.textContent);
+      }
+
+      const originalTitle = el.getAttribute("data-product-title-en");
+      el.textContent =
+        lang === "fr" && PRODUCT_TITLES_FR[handle]
+          ? PRODUCT_TITLES_FR[handle]
+          : originalTitle;
+    }
+
+    document.querySelectorAll("[data-product-title]").forEach((el) => {
+      setProductTitle(el, el.getAttribute("data-product-title"));
+    });
+
+    document
+      .querySelectorAll("[data-uniko-pdp][data-product-handle]")
+      .forEach((pdp) => {
+        const handle = pdp.getAttribute("data-product-handle");
+        pdp
+          .querySelectorAll(
+            ".uniko-pdp-title, .uniko-pdp-sticky-title, .review-product-name, .is-highlight",
+          )
+          .forEach((el) => setProductTitle(el, handle));
+      });
 
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const key = el.getAttribute("data-i18n-aria");
