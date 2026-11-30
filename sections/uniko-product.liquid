@@ -102,16 +102,10 @@
           <summary data-i18n="pdp_acc_certs">Certifications</summary>
           <div class="uniko-pdp-cert-row" role="list" aria-label="Certifications">
             <div class="uniko-pdp-cert-badge" role="listitem">
-              <img src="{{ 'uniko-trust-badges-01-ofc-organic.png' | asset_img_url: 'width: 320' }}" alt="Certified Organic Australia" loading="lazy" width="88" height="88">
-            </div>
-            <div class="uniko-pdp-cert-badge" role="listitem">
               <img src="{{ 'uniko-trust-badges-02-peta.png' | asset_img_url: 'width: 320' }}" alt="Animal test-free, PETA" loading="lazy" width="88" height="88">
             </div>
             <div class="uniko-pdp-cert-badge" role="listitem">
               <img src="{{ 'uniko-trust-badges-03-vegan.png' | asset_img_url: 'width: 320' }}" alt="Certified Vegan" loading="lazy" width="88" height="88">
-            </div>
-            <div class="uniko-pdp-cert-badge" role="listitem">
-              <img src="{{ 'uniko-trust-badges-06-halal.png' | asset_img_url: 'width: 320' }}" alt="Halal accredited" loading="lazy" width="88" height="88">
             </div>
           </div>
         </details>
@@ -553,8 +547,8 @@
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: center;
+    gap: 16px;
     padding: 4px 0 22px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -564,7 +558,7 @@
     display: none;
   }
   .uniko-pdp-cert-badge {
-    flex: 1 1 0;
+    flex: 0 1 120px;
     min-width: 0;
     display: flex;
     align-items: center;
@@ -875,11 +869,11 @@
     .uniko-pdp-reviews { padding: 56px 0 88px; }
     .uniko-pdp-cert-row {
       flex-wrap: nowrap;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
+      gap: 24px;
     }
     .uniko-pdp-cert-badge {
-      flex: 1 1 0;
+      flex: 0 1 120px;
       min-width: 0;
     }
     .uniko-pdp-cert-badge img {
