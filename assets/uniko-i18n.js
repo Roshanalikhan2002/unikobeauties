@@ -517,13 +517,13 @@
       home_cmp_r2: "Hair, face, beard & body range",
       home_cmp_r3: "Whole-family options",
       home_cmp_r4: "Sulfate, silicone & paraben free",
-      home_cmp_r5: "Halal, vegan & PETA marks",
+      home_cmp_r5: "Animal test-free & vegan badges",
       home_cmp_r6: "Clear who each product is for",
       home_faq_eyebrow: "Got questions?",
       home_faq_title: "Frequently asked questions",
       home_faq_q1: "What makes Uniko Beauties different?",
       home_faq_a1:
-        "We are a botanical hair, face, beard and body range led by aloe vera — not a makeup brand. Formulas are sulfate, silicone and paraben free, with vegan, PETA and halal marks on the certifications row.",
+        "We are a botanical hair, face, beard and body range led by aloe vera — not a makeup brand. Formulas are sulfate, silicone and paraben free, with animal test-free and vegan badges on the certifications row.",
       home_faq_q2: "Who can use Uniko products?",
       home_faq_a2:
         "Always check the product page. YIRI Soap, Hair Milk, Detangling Cream and Moisturizing Balm are for men, women and kids. Facial Spray, Mask Pouss+ and Xtremely Pretty Spray are for women and girls. Rajel Beard Spray is for men and boys. Queeny Lotion is for women and not for pregnant women.",
@@ -1173,13 +1173,13 @@
       home_cmp_r2: "Gamme cheveux, visage, barbe et corps",
       home_cmp_r3: "Options pour toute la famille",
       home_cmp_r4: "Sans sulfates, silicones ni parabènes",
-      home_cmp_r5: "Halal, végan et PETA",
+      home_cmp_r5: "Badges sans tests sur les animaux et végan",
       home_cmp_r6: "Pour qui : indiqué sur chaque fiche",
       home_faq_eyebrow: "Des questions ?",
       home_faq_title: "Questions fréquentes",
       home_faq_q1: "Qu'est-ce qui distingue Uniko Beauties ?",
       home_faq_a1:
-        "Nous sommes une gamme botanique cheveux, visage, barbe et corps, menée par l'aloe vera — pas une marque de maquillage. Sans sulfates, silicones ni parabènes, avec les badges végan, PETA et halal.",
+        "Nous sommes une gamme botanique cheveux, visage, barbe et corps, menée par l'aloe vera — pas une marque de maquillage. Sans sulfates, silicones ni parabènes, avec des badges végan et sans tests sur les animaux.",
       home_faq_q2: "Qui peut utiliser les produits Uniko ?",
       home_faq_a2:
         "Vérifiez chaque fiche. YIRI, Hair Milk, Detangling Cream et Moisturizing Balm : hommes, femmes, enfants. Facial Spray, Mask Pouss+ et Xtremely Pretty Spray : femmes et filles. Rajel Beard Spray : hommes et garçons. Queeny Lotion : femmes, pas pendant la grossesse.",
