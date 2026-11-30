@@ -15,6 +15,7 @@
           data-price="{{ variant.price | money | escape }}"
           data-compare-price="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
           data-available="{{ variant.available }}"
+          data-variant-title="{{ variant.title | escape }}"
           aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
           {% unless variant.available %}disabled{% endunless %}
         >
@@ -25,6 +26,10 @@
         </button>
       {% endfor %}
     </div>
+    <p class="uniko-pdp-selected-variant" aria-live="polite">
+      <span data-i18n="pdp_selected_variant">Selected:</span>
+      <strong data-pdp-selected-variant>{{ selected_variant.title | escape }}</strong>
+    </p>
     <input type="hidden" name="id" value="{{ selected_variant.id }}" data-pdp-variant-id>
   </div>
 {% else %}

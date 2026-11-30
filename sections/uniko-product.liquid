@@ -52,7 +52,9 @@
 
       <p class="uniko-pdp-eyebrow">{{ shop.name }}</p>
       <h1 class="uniko-pdp-title">{{ product.title }}</h1>
-      <p class="uniko-pdp-subtitle" data-i18n="pdp_subtitle">Shampoo for locks</p>
+      {% unless product.handle == 'aloe-vera-shampoo' %}
+        <p class="uniko-pdp-subtitle" data-i18n="pdp_subtitle">Shampoo for locks</p>
+      {% endunless %}
 
       <div class="uniko-pdp-rating" role="img" aria-label="5 out of 5 stars">
         <span class="uniko-pdp-stars" aria-hidden="true">★★★★★</span>
@@ -479,6 +481,8 @@
   .uniko-pdp-size { font-size: 14px; font-weight: 600; margin: 0 0 16px; }
   .uniko-pdp-variant-picker { display: grid; gap: 7px; margin: 0 0 16px; }
   .uniko-pdp-variant-label { font-size: 13px; font-weight: 600; }
+  .uniko-pdp-selected-variant { margin: 0; color: #4a4540; font-size: 13px; }
+  .uniko-pdp-selected-variant strong { color: #1d1a17; }
   .uniko-pdp-variant-options { display: flex; flex-wrap: wrap; gap: 10px; }
   .uniko-pdp-variant-option {
     display: flex;
@@ -942,6 +946,7 @@
       const currentPrice = root.querySelector("[data-pdp-current-price]");
       const comparePrice = root.querySelector("[data-pdp-compare-price]");
       const stickyPrice = root.querySelector("[data-pdp-sticky-price]");
+      const selectedVariantName = root.querySelector("[data-pdp-selected-variant]");
       const addToCart = form?.querySelector(".uniko-pdp-atc");
       const syncVariant = (selected) => {
         if (!selected) return;
@@ -952,6 +957,7 @@
           option.classList.toggle("is-selected", isSelected);
         });
         if (variantIdInput) variantIdInput.value = selected.dataset.variantId;
+        if (selectedVariantName) selectedVariantName.textContent = selected.dataset.variantTitle;
         if (currentPrice) currentPrice.textContent = selected.dataset.price;
         if (comparePrice) {
           const compareAtPrice = selected.dataset.comparePrice || "";
