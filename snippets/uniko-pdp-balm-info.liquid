@@ -15,17 +15,10 @@
     <p class="uniko-pdp-lead-fr" data-i18n="pdp_balm_desc_fr" lang="fr">Baume hydratant à l'aloe vera, à la vitamine E et au beurre de cacao ou de sésame. Appliquez sur tout le corps pour une hydratation profonde qui sublime la peau, bi idnillah.</p>
   </div>
 
-  <div class="uniko-pdp-price-block">
-    {% if product.selected_or_first_available_variant.price > 0 %}
-      <p class="uniko-pdp-price">{{ product.selected_or_first_available_variant.price | money }}</p>
-      {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
-        <p class="uniko-pdp-compare"><s>{{ product.selected_or_first_available_variant.compare_at_price | money }}</s></p>
-      {% endif %}
-    {% endif %}
-  </div>
+  {% render 'uniko-pdp-price-block', product: product %}
 
   {% form 'product', product, id: 'uniko-pdp-form', class: 'uniko-pdp-form' %}
-    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    {% render 'uniko-pdp-variant-picker', product: product %}
     <div class="uniko-pdp-buy">
       <div class="uniko-pdp-qty">
         <button type="button" class="uniko-pdp-qty-btn" data-qty-minus aria-label="Decrease quantity">−</button>

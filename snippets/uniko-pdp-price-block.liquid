@@ -1,0 +1,9 @@
+{% assign pdp_variant = product.selected_or_first_available_variant %}
+<div class="uniko-pdp-price-block">
+  {% if pdp_variant.price > 0 %}
+    <p class="uniko-pdp-price" data-pdp-current-price>{{ pdp_variant.price | money }}</p>
+    <p class="uniko-pdp-compare" data-pdp-compare-price{% unless pdp_variant.compare_at_price > pdp_variant.price %} hidden{% endunless %}>
+      <s>{% if pdp_variant.compare_at_price > pdp_variant.price %}{{ pdp_variant.compare_at_price | money }}{% endif %}</s>
+    </p>
+  {% endif %}
+</div>

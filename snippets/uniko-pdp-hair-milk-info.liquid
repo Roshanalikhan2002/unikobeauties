@@ -15,17 +15,10 @@
     <p class="uniko-pdp-lead-fr" data-i18n="pdp_milk_desc_fr" lang="fr">Ce lait capillaire 3-en-1 à texture crémeuse hydrate et nourrit au quotidien tout en préservant une belle tenue. Soin riche pour des boucles naturellement définies, in shaa Allah.</p>
   </div>
 
-  <div class="uniko-pdp-price-block">
-    {% if product.selected_or_first_available_variant.price > 0 %}
-      <p class="uniko-pdp-price">{{ product.selected_or_first_available_variant.price | money }}</p>
-      {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
-        <p class="uniko-pdp-compare"><s>{{ product.selected_or_first_available_variant.compare_at_price | money }}</s></p>
-      {% endif %}
-    {% endif %}
-  </div>
+  {% render 'uniko-pdp-price-block', product: product %}
 
   {% form 'product', product, id: 'uniko-pdp-form', class: 'uniko-pdp-form' %}
-    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    {% render 'uniko-pdp-variant-picker', product: product %}
     <div class="uniko-pdp-buy">
       <div class="uniko-pdp-qty">
         <button type="button" class="uniko-pdp-qty-btn" data-qty-minus aria-label="Decrease quantity">−</button>

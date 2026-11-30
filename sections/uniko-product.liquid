@@ -64,19 +64,14 @@
         <p class="uniko-pdp-lead-fr" data-i18n="pdp_desc_fr" lang="fr">Shampoing doux à l'aloe vera pour le corps et les cheveux (500 ml). Nettoie tout en préservant l'hydratation — pour tous types de peau et de cheveux. Sans sulfates, silicones ni parabènes.</p>
       </div>
 
-      <p class="uniko-pdp-size" data-i18n="pdp_size">Size: 500 ml</p>
+      {% if product.variants.size == 1 %}
+        <p class="uniko-pdp-size" data-i18n="pdp_size">Size: 500 ml</p>
+      {% endif %}
 
-      <div class="uniko-pdp-price-block">
-        {% if product.selected_or_first_available_variant.price > 0 %}
-          <p class="uniko-pdp-price">{{ product.selected_or_first_available_variant.price | money }}</p>
-          {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
-            <p class="uniko-pdp-compare"><s>{{ product.selected_or_first_available_variant.compare_at_price | money }}</s></p>
-          {% endif %}
-        {% endif %}
-      </div>
+      {% render 'uniko-pdp-price-block', product: product %}
 
       {% form 'product', product, id: 'uniko-pdp-form', class: 'uniko-pdp-form' %}
-        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {% render 'uniko-pdp-variant-picker', product: product %}
         <div class="uniko-pdp-buy">
           <div class="uniko-pdp-qty">
             <button type="button" class="uniko-pdp-qty-btn" data-qty-minus aria-label="Decrease quantity">−</button>
@@ -383,7 +378,7 @@
         <div>
           <p class="uniko-pdp-sticky-title">{{ product.title }}</p>
           {% if product.price > 0 %}
-            <p class="uniko-pdp-sticky-price">{{ product.price | money }}</p>
+            <p class="uniko-pdp-sticky-price" data-pdp-sticky-price>{{ product.selected_or_first_available_variant.price | money }}</p>
           {% endif %}
         </div>
       </div>
@@ -482,6 +477,19 @@
   }
   .uniko-pdp-admin-desc { display: none; }
   .uniko-pdp-size { font-size: 14px; font-weight: 600; margin: 0 0 16px; }
+  .uniko-pdp-variant-picker { display: grid; gap: 7px; margin: 0 0 16px; }
+  .uniko-pdp-variant-label { font-size: 13px; font-weight: 600; }
+  .uniko-pdp-variant-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid #d8d2cb;
+    border-radius: 2px;
+    background: #fff;
+    color: #1d1a17;
+    font: inherit;
+    font-size: 16px;
+  }
   .uniko-pdp-price { font-size: 24px; font-weight: 700; margin: 0 0 6px; }
   .uniko-pdp-compare { color: #8a837c; margin: 0 0 8px; }
   .uniko-pdp-price-block { margin-bottom: 22px; }
@@ -899,6 +907,29 @@
     const form = root.querySelector("#uniko-pdp-form");
     const sticky = root.querySelector("#uniko-pdp-sticky");
     const stickyAtc = root.querySelector("[data-sticky-atc]");
+    const variantSelect = root.querySelector("[data-pdp-variant-select]");
+    if (variantSelect) {
+      const currentPrice = root.querySelector("[data-pdp-current-price]");
+      const comparePrice = root.querySelector("[data-pdp-compare-price]");
+      const stickyPrice = root.querySelector("[data-pdp-sticky-price]");
+      const addToCart = form?.querySelector(".uniko-pdp-atc");
+      const syncVariant = () => {
+        const selected = variantSelect.selectedOptions[0];
+        if (!selected) return;
+
+        if (currentPrice) currentPrice.textContent = selected.dataset.price;
+        if (comparePrice) {
+          const compareAtPrice = selected.dataset.comparePrice || "";
+          comparePrice.hidden = !compareAtPrice;
+          comparePrice.querySelector("s").textContent = compareAtPrice;
+        }
+        if (stickyPrice) stickyPrice.textContent = selected.dataset.price;
+        if (addToCart) addToCart.disabled = selected.disabled;
+        if (stickyAtc) stickyAtc.disabled = selected.disabled;
+      };
+      variantSelect.addEventListener("change", syncVariant);
+      syncVariant();
+    }
     const buy = root.querySelector(".uniko-pdp-buy");
     if (sticky && buy) {
       const obs = new IntersectionObserver(([e]) => {
