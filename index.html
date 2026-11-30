@@ -10,6 +10,8 @@
   <meta http-equiv="content-language" content="en">
   <meta name="language" content="English">
   <meta name="google" content="notranslate">
+  <link rel="preload" as="image" href="images/hero-banner-mobile.jpg" media="(max-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-banner-desktop.jpg" media="(min-width: 901px)" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
@@ -35,8 +37,13 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
       overflow-x: clip;
       max-width: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
 
     .orbit-section,

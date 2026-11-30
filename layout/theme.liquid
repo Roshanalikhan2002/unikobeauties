@@ -6,6 +6,10 @@
   <meta http-equiv="content-language" content="en">
   <meta name="language" content="English">
   <meta name="google" content="notranslate">
+  {% if template.name == 'index' %}
+    <link rel="preload" as="image" href="{{ 'uniko-hero-banner-mobile.jpg' | asset_img_url: 'master' }}" media="(max-width: 900px)" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ 'uniko-hero-banner-desktop.jpg' | asset_img_url: 'master' }}" media="(min-width: 901px)" fetchpriority="high">
+  {% endif %}
   {%- liquid
     assign brand_name = 'Uniko Beauties'
     if template.name == 'index' or page_title == blank or page_title == shop.name or page_title == 'My Store'
