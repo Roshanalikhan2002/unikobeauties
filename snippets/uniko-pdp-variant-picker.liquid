@@ -1,22 +1,31 @@
 {% assign selected_variant = product.selected_or_first_available_variant %}
 {% if product.variants.size > 1 %}
   <div class="uniko-pdp-variant-picker">
-    <label class="uniko-pdp-variant-label" for="uniko-pdp-variant">
+    <p id="uniko-pdp-variant-label" class="uniko-pdp-variant-label">
       {{ product.options_with_values.first.name | escape }}
-    </label>
-    <select id="uniko-pdp-variant" class="uniko-pdp-variant-select" name="id" data-pdp-variant-select>
+    </p>
+    <div class="uniko-pdp-variant-options" role="group" aria-labelledby="uniko-pdp-variant-label">
       {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
+        {% assign variant_image = variant.featured_image | default: product.featured_image %}
+        <button
+          type="button"
+          class="uniko-pdp-variant-option"
+          data-pdp-variant-option
+          data-variant-id="{{ variant.id }}"
           data-price="{{ variant.price | money | escape }}"
           data-compare-price="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
-          {% if variant.id == selected_variant.id %}selected{% endif %}
+          data-available="{{ variant.available }}"
+          aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
           {% unless variant.available %}disabled{% endunless %}
         >
-          {{ variant.title }}
-        </option>
+          {% if variant_image %}
+            <img src="{{ variant_image | image_url: width: 120 }}" alt="" width="60" height="60" loading="lazy">
+          {% endif %}
+          <span>{{ variant.title | escape }}</span>
+        </button>
       {% endfor %}
-    </select>
+    </div>
+    <input type="hidden" name="id" value="{{ selected_variant.id }}" data-pdp-variant-id>
   </div>
 {% else %}
   <input type="hidden" name="id" value="{{ selected_variant.id }}">

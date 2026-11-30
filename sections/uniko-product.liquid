@@ -479,16 +479,34 @@
   .uniko-pdp-size { font-size: 14px; font-weight: 600; margin: 0 0 16px; }
   .uniko-pdp-variant-picker { display: grid; gap: 7px; margin: 0 0 16px; }
   .uniko-pdp-variant-label { font-size: 13px; font-weight: 600; }
-  .uniko-pdp-variant-select {
-    width: 100%;
-    min-height: 48px;
-    padding: 0 12px;
+  .uniko-pdp-variant-options { display: flex; flex-wrap: wrap; gap: 10px; }
+  .uniko-pdp-variant-option {
+    display: flex;
+    min-width: 82px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
     border: 1px solid #d8d2cb;
     border-radius: 2px;
     background: #fff;
     color: #1d1a17;
     font: inherit;
-    font-size: 16px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .uniko-pdp-variant-option[aria-pressed="true"] {
+    border-color: #1d1a17;
+    box-shadow: 0 0 0 1px #1d1a17;
+  }
+  .uniko-pdp-variant-option img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+  }
+  .uniko-pdp-variant-option:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
   .uniko-pdp-price { font-size: 24px; font-weight: 700; margin: 0 0 6px; }
   .uniko-pdp-compare { color: #8a837c; margin: 0 0 8px; }
@@ -907,16 +925,22 @@
     const form = root.querySelector("#uniko-pdp-form");
     const sticky = root.querySelector("#uniko-pdp-sticky");
     const stickyAtc = root.querySelector("[data-sticky-atc]");
-    const variantSelect = root.querySelector("[data-pdp-variant-select]");
-    if (variantSelect) {
+    const variantOptions = Array.from(root.querySelectorAll("[data-pdp-variant-option]"));
+    if (variantOptions.length) {
+      const variantIdInput = form?.querySelector("[data-pdp-variant-id]");
       const currentPrice = root.querySelector("[data-pdp-current-price]");
       const comparePrice = root.querySelector("[data-pdp-compare-price]");
       const stickyPrice = root.querySelector("[data-pdp-sticky-price]");
       const addToCart = form?.querySelector(".uniko-pdp-atc");
-      const syncVariant = () => {
-        const selected = variantSelect.selectedOptions[0];
+      const syncVariant = (selected) => {
         if (!selected) return;
 
+        variantOptions.forEach((option) => {
+          const isSelected = option === selected;
+          option.setAttribute("aria-pressed", String(isSelected));
+          option.classList.toggle("is-selected", isSelected);
+        });
+        if (variantIdInput) variantIdInput.value = selected.dataset.variantId;
         if (currentPrice) currentPrice.textContent = selected.dataset.price;
         if (comparePrice) {
           const compareAtPrice = selected.dataset.comparePrice || "";
@@ -924,11 +948,13 @@
           comparePrice.querySelector("s").textContent = compareAtPrice;
         }
         if (stickyPrice) stickyPrice.textContent = selected.dataset.price;
-        if (addToCart) addToCart.disabled = selected.disabled;
-        if (stickyAtc) stickyAtc.disabled = selected.disabled;
+        if (addToCart) addToCart.disabled = selected.dataset.available !== "true";
+        if (stickyAtc) stickyAtc.disabled = selected.dataset.available !== "true";
       };
-      variantSelect.addEventListener("change", syncVariant);
-      syncVariant();
+      variantOptions.forEach((option) => {
+        option.addEventListener("click", () => syncVariant(option));
+      });
+      syncVariant(variantOptions.find((option) => option.getAttribute("aria-pressed") === "true"));
     }
     const buy = root.querySelector(".uniko-pdp-buy");
     if (sticky && buy) {
