@@ -9,8 +9,8 @@ text = text.replace("<html lang=\"en\">", '<html lang="en" translate="no">', 1)
 
 pairs = [
     (
-        '<div class="promo-bar" role="region" aria-label="Free delivery">\n    Free delivery on orders over&nbsp;€95\n  </div>',
-        '<div class="promo-bar" role="region" data-i18n-aria="promo_aria" data-i18n="promo">Free delivery on orders over&nbsp;€95</div>',
+        '<div class="promo-bar" role="region" aria-label="Botanical beauty for your everyday ritual">\n    Botanical beauty for your everyday ritual\n  </div>',
+        '<div class="promo-bar" role="region" data-i18n-aria="promo_aria" data-i18n="promo">Botanical beauty for your everyday ritual</div>',
     ),
     (
         '        Rewards\n      </a>',
