@@ -1331,6 +1331,136 @@
     "moisturizing-balm": "Baume hydratant",
   };
 
+  const REAL_CUSTOMER_TESTIMONIALS = {
+    en: [
+      {
+        name: "Fatima",
+        title: "Easy wash and detangling",
+        body: "I used the 2-in-1 shampoo of Fatima's hair and it was perfect. It was so slippery that I could wash and detangle her hair without any complaints. I can't wait to use it on myself.",
+      },
+      {
+        name: "Customer",
+        title: "Soap for skin and pimples",
+        body: "The soap is really good. One thing I love about it is that it is mild and helped me get rid of pimples I had been dealing with for a long time.",
+      },
+      {
+        name: "Customer",
+        title: "Thicker and longer lasting",
+        body: "It felt thicker and longer lasting than regular shampoos. I could tell you used more real materials than the big brand shampoos.",
+      },
+      {
+        name: "Customer",
+        title: "Natural face soap",
+        body: "I am an amateur of solid soaps rather than shower gels. I discovered this organic soap through a friend. It washes well, removes dirt and is gentle on the skin.",
+      },
+      {
+        name: "Customer",
+        title: "Soft face and clean skin",
+        body: "This is a face soap I use regularly. It washes well and removes all grease. The scent is pleasant and it does not dry out the skin.",
+      },
+      {
+        name: "Customer",
+        title: "Defined, hydrated curls",
+        body: "My curls are now well defined, hydrated and growing. The Goldy hair milk is simply unmatched!",
+      },
+      {
+        name: "Fatima",
+        title: "Perfect shampoo for hair",
+        body: "I used the shampoo and it was perfect. It made washing and detangling so easy, and I will happily use it again.",
+      },
+    ],
+    fr: [
+      {
+        name: "Fatima",
+        title: "Lavage et demelage faciles",
+        body: "J'ai utilise le shampoing 2-en-1 sur les cheveux de Fatima et c'etait parfait. Il facilite beaucoup le lavage et le demelage.",
+      },
+      {
+        name: "Cliente",
+        title: "Savon doux contre les boutons",
+        body: "Le savon est vraiment bon. J'aime surtout qu'il soit doux : il m'a aidee a me debarrasser des boutons que je supportais depuis longtemps.",
+      },
+      {
+        name: "Client",
+        title: "Epais et longue duree",
+        body: "Il semblait plus epais et plus long a utiliser que les shampoings classiques. Les matieres semblent plus naturelles que celles des grandes marques.",
+      },
+      {
+        name: "Cliente",
+        title: "Savon naturel pour le visage",
+        body: "Je suis amateur de savons solides plutot que de gels douche. J'ai decouvert ce savon bio grace a ma femme. Il lave bien et n'assèche pas la peau.",
+      },
+      {
+        name: "Cliente",
+        title: "Peau propre et douce",
+        body: "Le savon pour le visage est top. Je l'utilise souvent : il lave bien, retire toute la graisse et laisse une bonne sensation sur la peau.",
+      },
+      {
+        name: "Cliente",
+        title: "Boucles hydratees",
+        body: "Mes boucles sont bien definies, hydratees et poussent bien. Le hair milk Goldy est tout simplement incomparable.",
+      },
+      {
+        name: "Fatima",
+        title: "Shampoing parfait",
+        body: "J'ai utilise le shampoing et il etait parfait. Il rend le lavage et le demelage beaucoup plus faciles.",
+      },
+    ],
+  };
+
+  function applyRealCustomerTestimonials(lang) {
+    const testimonials = REAL_CUSTOMER_TESTIMONIALS[lang] || REAL_CUSTOMER_TESTIMONIALS.en;
+    const cards = document.querySelectorAll(".review-card");
+    const pdp = document.querySelector("[data-uniko-pdp][data-product-handle]");
+    const handle = pdp ? pdp.getAttribute("data-product-handle") : "";
+
+    let selectedIndexes = [0, 1, 2, 3, 4, 5, 6];
+    if (handle === "aloe-vera-shampoo") {
+      selectedIndexes = [2, 6, 0];
+    } else if (handle === "mask-pouss-2-in-1") {
+      selectedIndexes = [0, 6, 2];
+    } else if (handle === "hair-milk") {
+      selectedIndexes = [5, 6, 2];
+    } else if (handle === "yiri-soap") {
+      selectedIndexes = [3, 1, 4];
+    } else if (handle === "facial-spray") {
+      selectedIndexes = [4, 3, 1];
+    } else if (
+      handle === "detangling-cream" ||
+      handle === "queeny-lotion" ||
+      handle === "xtremely-pretty-spray" ||
+      handle === "rajel-beard-spray"
+    ) {
+      selectedIndexes = [5, 2, 6];
+    } else if (handle === "moisturizing-balm") {
+      selectedIndexes = [4, 1, 5];
+    }
+
+    cards.forEach((card, index) => {
+      const testimonial =
+        testimonials[selectedIndexes[index] ?? selectedIndexes[index % selectedIndexes.length]];
+      if (!testimonial) return;
+
+      const name = card.querySelector(".review-card-name");
+      const title = card.querySelector(".review-card-title");
+      const body = card.querySelector(".review-card-body");
+      const badge = card.querySelector(".review-verified span");
+
+      if (name) name.textContent = testimonial.name;
+      if (title) title.textContent = testimonial.title;
+      if (body) body.textContent = testimonial.body;
+      if (badge) badge.textContent = lang === "fr" ? "Temoignage client" : "Customer testimonial";
+    });
+
+    document.querySelectorAll(".reviews-meta").forEach((meta) => {
+      const metaText = meta.querySelector("[data-i18n]");
+      if (metaText) {
+        metaText.textContent =
+          lang === "fr" ? "5,0 · 7 temoignages" : "5.0 · 7 testimonials";
+      }
+    });
+  }
+
   function applyLanguage(lang) {
     const pack = T[lang] || T.en;
     document.documentElement.lang = lang;
@@ -1401,6 +1531,8 @@
       const active = btn.getAttribute("data-set-lang") === lang;
       btn.setAttribute("aria-current", active ? "true" : "false");
     });
+
+    applyRealCustomerTestimonials(lang);
 
     try {
       localStorage.setItem(STORAGE_KEY, lang);
