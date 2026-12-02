@@ -539,6 +539,28 @@
       letter-spacing: 0.02em;
     }
 
+    .uniko-display-price--card {
+      display: block;
+      width: 100%;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .uniko-display-price {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      line-height: 1.45;
+      color: #1f1c19;
+    }
+
+    .uniko-pdp-price-block .uniko-display-price {
+      font-size: 15px;
+      margin: 0 0 6px;
+    }
+
     .category-card-price-was {
       font-family: var(--font-sans);
       font-size: 14px;

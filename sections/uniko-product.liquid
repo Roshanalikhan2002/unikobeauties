@@ -379,8 +379,9 @@
         {% endif %}
         <div>
           <p class="uniko-pdp-sticky-title">{{ product.title }}</p>
-          {% if product.price > 0 %}
-            <p class="uniko-pdp-sticky-price" data-pdp-sticky-price>{{ product.selected_or_first_available_variant.price | money }}</p>
+          {% capture uniko_sticky_price %}{% render 'uniko-product-price-text', product: product, raw: true %}{% endcapture %}
+          {% if uniko_sticky_price != blank %}
+            <p class="uniko-pdp-sticky-price" data-pdp-sticky-price>{{ uniko_sticky_price | strip }}</p>
           {% endif %}
         </div>
       </div>

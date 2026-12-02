@@ -1,4 +1,6 @@
 {% assign selected_variant = product.selected_or_first_available_variant %}
+{% capture uniko_display_price %}{% render 'uniko-product-price-text', product: product, raw: true %}{% endcapture %}
+{% assign uniko_display_price = uniko_display_price | strip %}
 {% if product.variants.size > 1 %}
   <div class="uniko-pdp-variant-picker">
     <p id="uniko-pdp-variant-label" class="uniko-pdp-variant-label" data-pdp-selected-variant aria-live="polite">
@@ -12,7 +14,7 @@
           class="uniko-pdp-variant-option"
           data-pdp-variant-option
           data-variant-id="{{ variant.id }}"
-          data-price="{{ variant.price | money | escape }}"
+          data-price="{{ uniko_display_price | escape }}"
           data-compare-price="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
           data-available="{{ variant.available }}"
           data-variant-title="{{ variant.title | escape }}"
