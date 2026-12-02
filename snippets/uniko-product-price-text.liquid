@@ -1,9 +1,8 @@
 {% comment %}
-  Fixed multi-currency display prices (checkout may still use Shopify Markets).
   @param product {Product}
-  @param handle {String} optional handle override
-  @param card {Boolean} wrap for category carousel / collection card
-  @param raw {Boolean} output text only (no HTML wrapper)
+  @param handle {String}
+  @param card {Boolean}
+  @param raw {Boolean}
 {% endcomment %}
 {% liquid
   if handle != blank
@@ -12,32 +11,12 @@
     assign price_handle = product.handle
   endif
 %}
-{% case price_handle %}
-  {% when 'aloe-vera-shampoo' %}
-    {% assign uniko_price_display = '10.85$ (USD) / 5000 Fcfa / 8,90€ / 75 Dh (Moroccan)' %}
-  {% when 'hair-milk' %}
-    {% assign uniko_price_display = '13.49$ (USD) / 6500 Fcfa / 13€ / 130 Dh (Moroccan)' %}
-  {% when 'mask-pouss-2-in-1' %}
-    {% assign uniko_price_display = '13.49$ (USD) / 6000 Fcfa / 12€ / 130 Dh (Moroccan)' %}
-  {% when 'xtremely-pretty-spray' %}
-    {% assign uniko_price_display = '9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)' %}
-  {% when 'detangling-cream' %}
-    {% assign uniko_price_display = '12.60$ (USD) / 5500 Fcfa / 9,99€ / 110 Dh (Moroccan)' %}
-  {% when 'queeny-lotion' %}
-    {% assign uniko_price_display = '9.99$ (USD) / 4500 Fcfa / 9,50€ / 90 Dh (Moroccan)' %}
-  {% when 'yiri-soap' %}
-    {% assign uniko_price_display = '6.50$ (USD) / 2500 Fcfa / 5,90€ / 50 Dh (Moroccan)' %}
-  {% when 'facial-spray' %}
-    {% assign uniko_price_display = '9.10$ (USD) / 4000 Fcfa / 7,50€ / 70 Dh (Moroccan)' %}
-  {% when 'moisturizing-balm' %}
-    {% assign uniko_price_display = '13.45$ (USD) / 6000 Fcfa / 13€ / 130 Dh (Moroccan)' %}
-{% endcase %}
-{% if uniko_price_display == blank %}{% elsif raw %}
-  {{- uniko_price_display -}}
-{% elsif card %}
+{% capture display_full %}{% render 'uniko-price-by-handle', handle: price_handle, format: 'display_full' %}{% endcapture %}
+{% assign display_full = display_full | strip %}
+{% if display_full == blank %}{% elsif raw %}{{ display_full }}{% elsif card %}
   <p class="category-card-price-row">
-    <span class="category-card-price-now uniko-display-price uniko-display-price--card">{{ uniko_price_display }}</span>
+    <span class="category-card-price-now uniko-display-price uniko-display-price--card">{{ display_full }}</span>
   </p>
 {% else %}
-  <p class="uniko-display-price uniko-pdp-price" data-pdp-current-price>{{ uniko_price_display }}</p>
+  <p class="uniko-display-price uniko-pdp-price" data-pdp-current-price>{{ display_full }}</p>
 {% endif %}

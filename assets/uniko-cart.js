@@ -2,9 +2,24 @@
   const searchOverlay = document.getElementById("uniko-search-overlay");
   const cartDrawer = document.getElementById("uniko-cart-drawer");
   const searchInput = document.getElementById("uniko-search-input");
-  const moneyFormat = cartDrawer?.getAttribute("data-money-format") || "{{amount}}";
+
+  const priceGuide = (() => {
+    const el = document.getElementById("uniko-price-guide");
+    if (!el) return {};
+    try {
+      return JSON.parse(el.textContent);
+    } catch {
+      return {};
+    }
+  })();
+
+  const regionalCurrency =
+    cartDrawer?.getAttribute("data-regional-currency") ||
+    cartDrawer?.dataset.regionalCurrency ||
+    "USD";
+
   const escapeHtml = (value) =>
-    String(value).replace(/[&<>"']/g, (character) => {
+    String(value).replace(/[&<>'"]/g, (character) => {
       const entities = {
         "&": "&amp;",
         "<": "&lt;",
@@ -15,16 +30,57 @@
       return entities[character];
     });
 
-  const formatMoney = (cents, currency) => {
-    if (currency) {
-      const locale = document.documentElement.lang.startsWith("fr") ? "fr-FR" : "en-US";
-      return new Intl.NumberFormat(locale, { style: "currency", currency }).format(Number(cents) / 100);
+  const productHandleFromUrl = (url) => {
+    const match = String(url || "").match(/\/products\/([^/?#]+)/i);
+    return match ? match[1] : "";
+  };
+
+  const unitAmount = (handle) => {
+    const row = priceGuide[handle];
+    if (!row) return null;
+    const key = ["USD", "XOF", "EUR", "MAD"].includes(regionalCurrency)
+      ? regionalCurrency
+      : "USD";
+    const value = row[key];
+    return typeof value === "number" ? value : null;
+  };
+
+  const formatRegionalMoney = (amount) => {
+    if (amount == null || Number.isNaN(amount)) return "";
+    const n = Number(amount);
+    switch (regionalCurrency) {
+      case "XOF":
+        return `${Math.round(n).toLocaleString("fr-FR")} Fcfa`;
+      case "EUR":
+        return `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}€`;
+      case "MAD":
+        return `${Math.round(n)} Dh`;
+      default:
+        return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
-    const value = (Number(cents) / 100).toFixed(2);
-    return moneyFormat
-      .replace(/\{\{\s*amount\s*\}\}/g, value)
-      .replace(/\{\{\s*amount_no_decimals\s*\}\}/g, String(Math.round(Number(cents) / 100)))
-      .replace(/\{\{\s*amount_with_comma_separator\s*\}\}/g, value.replace(".", ","));
+  };
+
+  const lineRegionalPrice = (item) => {
+    const handle = item.handle || productHandleFromUrl(item.url);
+    const unit = unitAmount(handle);
+    if (unit == null) return null;
+    return formatRegionalMoney(unit * (item.quantity || 1));
+  };
+
+  const cartRegionalSubtotal = (items) => {
+    let total = 0;
+    let missing = false;
+    items.forEach((item) => {
+      const handle = item.handle || productHandleFromUrl(item.url);
+      const unit = unitAmount(handle);
+      if (unit == null) {
+        missing = true;
+        return;
+      }
+      total += unit * (item.quantity || 1);
+    });
+    if (missing && items.length > 0) return null;
+    return formatRegionalMoney(total);
   };
 
   const setOpen = (el, open, bodyClass) => {
@@ -64,7 +120,8 @@
       return;
     }
     if (foot) foot.hidden = false;
-    if (subtotal) subtotal.textContent = formatMoney(cart.total_price, cart.currency);
+    const sub = cartRegionalSubtotal(cart.items);
+    if (subtotal) subtotal.textContent = sub || "—";
     wrap.innerHTML = cart.items
       .map((item) => {
         const img = item.image
@@ -74,12 +131,13 @@
           item.variant_title && item.variant_title !== "Default Title"
             ? `<p class="uniko-cart-line-variant">${escapeHtml(item.variant_title)}</p>`
             : "";
+        const regional = lineRegionalPrice(item) || "—";
         return `<article class="uniko-cart-line" data-key="${item.key}">
           <a class="uniko-cart-thumb" href="${item.url || "#"}">${img}</a>
           <div class="uniko-cart-line-info">
             <a class="uniko-cart-line-title" href="${item.url || "#"}">${item.product_title || item.title}</a>
             ${variantTitle}
-            <p class="uniko-cart-line-price">${formatMoney(item.final_line_price, cart.currency)}</p>
+            <p class="uniko-cart-line-price" data-uniko-regional-price>${escapeHtml(regional)}</p>
             <div class="uniko-cart-line-qty">
               <button type="button" data-cart-qty="-1" data-key="${item.key}" aria-label="Decrease quantity">−</button>
               <span>${item.quantity}</span>

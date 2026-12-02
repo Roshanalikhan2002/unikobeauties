@@ -1,0 +1,31 @@
+{% liquid
+  assign subtotal_usd = 0
+  assign subtotal_xof = 0
+  assign subtotal_eur = 0
+  assign subtotal_mad = 0
+  assign iso = localization.country.currency.iso_code | default: shop.currency
+%}
+{% for item in cart.items %}
+  {% capture amt %}{% render 'uniko-price-by-handle', handle: item.product.handle, format: 'amount', quantity: item.quantity %}{% endcapture %}
+  {% assign line = amt | strip | plus: 0 %}
+  {% case iso %}
+    {% when 'XOF' %}
+      {% assign subtotal_xof = subtotal_xof | plus: line %}
+    {% when 'EUR' %}
+      {% assign subtotal_eur = subtotal_eur | plus: line %}
+    {% when 'MAD' %}
+      {% assign subtotal_mad = subtotal_mad | plus: line %}
+    {% else %}
+      {% assign subtotal_usd = subtotal_usd | plus: line %}
+  {% endcase %}
+{% endfor %}
+{% case iso %}
+  {% when 'XOF' %}
+    {{ subtotal_xof }} Fcfa
+  {% when 'EUR' %}
+    {{ subtotal_eur | replace: '.', ',' }}€
+  {% when 'MAD' %}
+    {{ subtotal_mad }} Dh
+  {% else %}
+    ${{ subtotal_usd }}
+{% endcase %}
