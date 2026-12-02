@@ -18,7 +18,7 @@
     <h2 data-i18n="returns_h_how">How to ask for a return</h2>
     <p data-i18n="returns_how">Send your order number by email or WhatsApp. We confirm whether the return is accepted and tell you the next step. Do not post the parcel until we confirm.</p>
     <p class="uniko-policy-contact">
-      <a href="mailto:unikobeautie@gmail.com">unikobeautie@gmail.com</a>
+      {% render 'uniko-contact-email' %}
       <a href="https://wa.me/22390358545" target="_blank" rel="noopener">+223 90 35 85 45</a>
     </p>
 
@@ -32,7 +32,7 @@
     <h2 data-i18n="terms_h_store">The store</h2>
     <p data-i18n="terms_store">Uniko Beauties sells botanical hair, face, beard and body products. Questions go to the email or WhatsApp below.</p>
     <p class="uniko-policy-contact">
-      <a href="mailto:unikobeautie@gmail.com">unikobeautie@gmail.com</a>
+      {% render 'uniko-contact-email' %}
       <a href="https://wa.me/22390358545" target="_blank" rel="noopener">+223 90 35 85 45</a>
     </p>
 
@@ -64,7 +64,7 @@
     <h1 data-i18n="contact_title">Contact</h1>
     <p data-i18n="contact_intro">Write to us about an order, a product or a return. We reply by email.</p>
     <p class="uniko-policy-contact">
-      <a href="mailto:unikobeautie@gmail.com">unikobeautie@gmail.com</a>
+      {% render 'uniko-contact-email' %}
       <a href="https://wa.me/22390358545" target="_blank" rel="noopener">+223 90 35 85 45</a>
     </p>
     {% form 'contact', class: 'uniko-contact-form' %}
@@ -112,7 +112,7 @@
     <p data-i18n="shipping_problem">If the parcel arrives damaged, leaking, or with the wrong product, contact us within 2 days with your order number and photos. We replace it or refund it.</p>
     <p><a href="/pages/return-and-refund" data-i18n="footer_returns">Returns & refunds</a></p>
     <p class="uniko-policy-contact">
-      <a href="mailto:unikobeautie@gmail.com">unikobeautie@gmail.com</a>
+      {% render 'uniko-contact-email' %}
       <a href="https://wa.me/22390358545" target="_blank" rel="noopener">+223 90 35 85 45</a>
     </p>
   {% else %}

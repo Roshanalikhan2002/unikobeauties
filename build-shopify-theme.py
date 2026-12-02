@@ -749,6 +749,18 @@ def main() -> None:
     "theme_author": "Uniko Beauties",
     "theme_documentation_url": "https://github.com/Roshanalikhan2002/unikobeauties",
     "theme_support_url": "https://github.com/Roshanalikhan2002/unikobeauties/issues"
+  },
+  {
+    "name": "Contact",
+    "settings": [
+      {
+        "type": "text",
+        "id": "uniko_contact_email",
+        "label": "Store contact email",
+        "default": "unikobeauties@gmail.com",
+        "info": "Used in footer, Contact page, and policies. Must match your Shopify store email if possible."
+      }
+    ]
   }
 ]
 """,

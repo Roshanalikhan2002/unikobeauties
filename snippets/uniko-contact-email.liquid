@@ -1,0 +1,22 @@
+{% comment %}
+  Canonical store email — Theme settings → Contact, else shop.email, else default.
+  Usage:
+    {% render 'uniko-contact-email' %}
+    {% render 'uniko-contact-email', style: 'icon' %}
+{% endcomment %}
+{% liquid
+  if settings.uniko_contact_email != blank
+    assign uniko_contact_email = settings.uniko_contact_email
+  elsif shop.email != blank
+    assign uniko_contact_email = shop.email
+  else
+    assign uniko_contact_email = 'unikobeauties@gmail.com'
+  endif
+%}
+{% if style == 'icon' %}
+  <a href="mailto:{{ uniko_contact_email | escape }}" aria-label="Email {{ uniko_contact_email | escape }}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </a>
+{% else %}
+  <a href="mailto:{{ uniko_contact_email | escape }}">{{ uniko_contact_email | escape }}</a>
+{% endif %}

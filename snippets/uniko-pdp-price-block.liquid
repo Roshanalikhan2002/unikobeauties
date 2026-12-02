@@ -46,19 +46,37 @@
     {% assign pdp_eur = '13' %}
     {% assign pdp_mad = '130' %}
 {% endcase %}
+{% liquid
+  assign pdp_currency = cart.currency.iso_code
+  if pdp_currency == blank
+    assign pdp_currency = localization.country.currency.iso_code
+  endif
+  if pdp_currency == blank
+    assign pdp_currency = shop.currency
+  endif
+%}
 <div class="uniko-pdp-price-block">
   {% if pdp_variant.price > 0 %}
-    <p class="uniko-pdp-price" data-pdp-current-price>{{ pdp_variant.price | money }}</p>
+    <p class="uniko-pdp-price" data-pdp-current-price>{{ pdp_variant.price | money_with_currency }}</p>
     <p class="uniko-pdp-compare" data-pdp-compare-price{% unless pdp_variant.compare_at_price > pdp_variant.price %} hidden{% endunless %}>
-      <s>{% if pdp_variant.compare_at_price > pdp_variant.price %}{{ pdp_variant.compare_at_price | money }}{% endif %}</s>
+      <s>{% if pdp_variant.compare_at_price > pdp_variant.price %}{{ pdp_variant.compare_at_price | money_with_currency }}{% endif %}</s>
     </p>
   {% endif %}
   {% if pdp_usd != blank %}
-    <div class="uniko-pdp-currency-prices" aria-label="Prices in USD, FCFA, EUR, and MAD">
-      <span>USD ${{ pdp_usd }}</span>
-      <span>FCFA {{ pdp_fcfa }}</span>
-      <span>EUR €{{ pdp_eur }}</span>
-      <span>MAD {{ pdp_mad }}</span>
+    {% comment %}Reference line matches visitor market; checkout uses Shopify market price above.{% endcomment %}
+    <div class="uniko-pdp-currency-prices" aria-label="Reference price for this market">
+      {% case pdp_currency %}
+        {% when 'USD' %}
+          <span>USD ${{ pdp_usd }}</span>
+        {% when 'XOF' %}
+          <span>FCFA {{ pdp_fcfa }}</span>
+        {% when 'EUR' %}
+          <span>EUR €{{ pdp_eur }}</span>
+        {% when 'MAD' %}
+          <span>MAD {{ pdp_mad }} Dh</span>
+        {% else %}
+          <span data-i18n="pdp_price_note">Also: {{ pdp_fcfa }} Fcfa / {{ pdp_eur }} € / {{ pdp_usd }} $ (USD) / {{ pdp_mad }} Dh (Morocco)</span>
+      {% endcase %}
     </div>
   {% endif %}
 </div>
