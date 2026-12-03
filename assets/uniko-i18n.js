@@ -651,8 +651,9 @@
       cart_subtotal: "Subtotal",
       currency_label: "Pay in",
       manual_pay_note:
-        "Prices are a guide in the currency you choose. Checkout confirms your order only — pay manually (PayPal, Orange Money, or as instructed) for the cart total shown. Send your order number with payment.",
-      cart_pay_note: "Pay the amount shown in your chosen currency (manual PayPal / Orange Money). Checkout confirms the order only.",
+        "Checkout will not show product pricing. Pay manually the same total you see in your cart (in the currency you chose), plus any delivery charges shown at checkout. Use PayPal, Orange Money, or our payment instructions and send your order number with payment.",
+      cart_pay_note:
+        "Checkout will not show product prices. Pay the same amount as your cart total (your chosen currency), plus delivery charges shown at checkout — manual PayPal / Orange Money.",
       cart_checkout: "Checkout",
       cart_view: "View cart",
       cart_update: "Update cart",
@@ -1310,8 +1311,9 @@
       cart_subtotal: "Sous-total",
       currency_label: "Payer en",
       manual_pay_note:
-        "Les prix sont indicatifs dans la devise choisie. Le paiement confirme la commande — réglez manuellement (PayPal, Orange Money, etc.) le total du panier. Envoyez le numéro de commande.",
-      cart_pay_note: "Réglez le montant affiché dans votre devise (PayPal / Orange Money manuel). La commande est confirmée au checkout.",
+        "Le paiement n’affiche pas le prix des produits. Réglez manuellement le même total que votre panier (devise choisie), plus les frais de livraison affichés au checkout. PayPal, Orange Money ou nos consignes — envoyez le numéro de commande.",
+      cart_pay_note:
+        "Le checkout n’affiche pas les prix produits. Payez le même montant que le panier (votre devise), plus les frais de livraison au checkout — PayPal / Orange Money manuel.",
       cart_checkout: "Paiement",
       cart_view: "Voir le panier",
       cart_update: "Mettre à jour",
