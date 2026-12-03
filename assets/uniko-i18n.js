@@ -649,7 +649,10 @@
       cart_title: "Your cart",
       cart_empty: "Your cart is empty.",
       cart_subtotal: "Subtotal",
-      cart_pay_note: "Pay the regional amount shown (manual PayPal / Orange Money). Checkout confirms your order — we verify payment before shipping.",
+      currency_label: "Pay in",
+      manual_pay_note:
+        "Prices are a guide in the currency you choose. Checkout confirms your order only — pay manually (PayPal, Orange Money, or as instructed) for the cart total shown. Send your order number with payment.",
+      cart_pay_note: "Pay the amount shown in your chosen currency (manual PayPal / Orange Money). Checkout confirms the order only.",
       cart_checkout: "Checkout",
       cart_view: "View cart",
       cart_update: "Update cart",
@@ -1305,7 +1308,10 @@
       cart_title: "Votre panier",
       cart_empty: "Votre panier est vide.",
       cart_subtotal: "Sous-total",
-      cart_pay_note: "Réglez le montant indiqué pour votre région (PayPal / Orange Money manuel). Le paiement confirme la commande — nous validons avant l’expédition.",
+      currency_label: "Payer en",
+      manual_pay_note:
+        "Les prix sont indicatifs dans la devise choisie. Le paiement confirme la commande — réglez manuellement (PayPal, Orange Money, etc.) le total du panier. Envoyez le numéro de commande.",
+      cart_pay_note: "Réglez le montant affiché dans votre devise (PayPal / Orange Money manuel). La commande est confirmée au checkout.",
       cart_checkout: "Paiement",
       cart_view: "Voir le panier",
       cart_update: "Mettre à jour",

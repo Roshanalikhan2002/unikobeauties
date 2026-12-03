@@ -27,7 +27,6 @@
   class="uniko-cart-drawer"
   id="uniko-cart-drawer"
   hidden
-  data-regional-currency="{{ localization.country.currency.iso_code | default: shop.currency }}"
 >
   <button type="button" class="uniko-cart-backdrop" data-uniko-close-cart aria-label="Close cart"></button>
   <aside class="uniko-cart-panel" role="dialog" aria-modal="true" aria-labelledby="uniko-cart-title">
@@ -66,9 +65,10 @@
     <div class="uniko-cart-foot" data-cart-foot {% if cart.item_count == 0 %}hidden{% endif %}>
       <p class="uniko-cart-subtotal">
         <span data-i18n="cart_subtotal">Subtotal</span>
-        <strong data-cart-subtotal>{% render 'uniko-cart-subtotal-regional' %}</strong>
+        <strong data-cart-subtotal>—</strong>
       </p>
-      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Pay the regional amount shown (manual PayPal / Orange Money). Checkout confirms your order — we verify payment before shipping.</p>
+      {% render 'uniko-currency-selector', compact: true %}
+      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Pay the amount shown in your chosen currency (manual PayPal / Orange Money). Checkout confirms the order only.</p>
       <a class="uniko-cart-checkout" href="{{ routes.cart_url }}" data-i18n="cart_view">View cart</a>
       <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="/checkout" data-i18n="cart_checkout">Checkout</a>
     </div>

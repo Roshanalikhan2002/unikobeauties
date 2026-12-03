@@ -13,10 +13,7 @@
     }
   })();
 
-  const regionalCurrency =
-    cartDrawer?.getAttribute("data-regional-currency") ||
-    cartDrawer?.dataset.regionalCurrency ||
-    "USD";
+  const getCurrency = () => (window.UnikoCurrency ? window.UnikoCurrency.get() : "USD");
 
   const escapeHtml = (value) =>
     String(value).replace(/[&<>'"]/g, (character) => {
@@ -35,52 +32,37 @@
     return match ? match[1] : "";
   };
 
-  const unitAmount = (handle) => {
-    const row = priceGuide[handle];
-    if (!row) return null;
-    const key = ["USD", "XOF", "EUR", "MAD"].includes(regionalCurrency)
-      ? regionalCurrency
-      : "USD";
-    const value = row[key];
-    return typeof value === "number" ? value : null;
-  };
-
-  const formatRegionalMoney = (amount) => {
-    if (amount == null || Number.isNaN(amount)) return "";
-    const n = Number(amount);
-    switch (regionalCurrency) {
-      case "XOF":
-        return `${Math.round(n).toLocaleString("fr-FR")} Fcfa`;
-      case "EUR":
-        return `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}€`;
-      case "MAD":
-        return `${Math.round(n)} Dh`;
-      default:
-        return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    }
-  };
-
   const lineRegionalPrice = (item) => {
     const handle = item.handle || productHandleFromUrl(item.url);
-    const unit = unitAmount(handle);
-    if (unit == null) return null;
-    return formatRegionalMoney(unit * (item.quantity || 1));
+    if (window.UnikoCurrency) {
+      return window.UnikoCurrency.linePrice(handle, item.quantity || 1, getCurrency()) || null;
+    }
+    const row = priceGuide[handle];
+    if (!row) return null;
+    const key = getCurrency();
+    const unit = row[key];
+    if (typeof unit !== "number") return null;
+    return String(unit * (item.quantity || 1));
   };
 
   const cartRegionalSubtotal = (items) => {
-    let total = 0;
-    let missing = false;
-    items.forEach((item) => {
-      const handle = item.handle || productHandleFromUrl(item.url);
-      const unit = unitAmount(handle);
-      if (unit == null) {
-        missing = true;
-        return;
-      }
-      total += unit * (item.quantity || 1);
-    });
-    if (missing && items.length > 0) return null;
-    return formatRegionalMoney(total);
+    if (window.UnikoCurrency) {
+      let total = 0;
+      const currency = getCurrency();
+      let missing = false;
+      items.forEach((item) => {
+        const handle = item.handle || productHandleFromUrl(item.url);
+        const unit = window.UnikoCurrency.unitForHandle(handle, currency);
+        if (unit == null) {
+          missing = true;
+          return;
+        }
+        total += unit * (item.quantity || 1);
+      });
+      if (missing && items.length > 0) return null;
+      return window.UnikoCurrency.formatMoney(total, currency);
+    }
+    return null;
   };
 
   const setOpen = (el, open, bodyClass) => {
@@ -131,13 +113,14 @@
           item.variant_title && item.variant_title !== "Default Title"
             ? `<p class="uniko-cart-line-variant">${escapeHtml(item.variant_title)}</p>`
             : "";
+        const handle = item.handle || productHandleFromUrl(item.url);
         const regional = lineRegionalPrice(item) || "—";
         return `<article class="uniko-cart-line" data-key="${item.key}">
           <a class="uniko-cart-thumb" href="${item.url || "#"}">${img}</a>
           <div class="uniko-cart-line-info">
             <a class="uniko-cart-line-title" href="${item.url || "#"}">${item.product_title || item.title}</a>
             ${variantTitle}
-            <p class="uniko-cart-line-price" data-uniko-regional-price>${escapeHtml(regional)}</p>
+            <p class="uniko-cart-line-price" data-uniko-line-price data-handle="${escapeHtml(handle)}" data-qty="${item.quantity}">${escapeHtml(regional)}</p>
             <div class="uniko-cart-line-qty">
               <button type="button" data-cart-qty="-1" data-key="${item.key}" aria-label="Decrease quantity">−</button>
               <span>${item.quantity}</span>
@@ -165,6 +148,18 @@
     })
       .then((r) => r.json())
       .then(renderCart);
+
+  const syncCurrencyBeforeAdd = (currency) =>
+    fetch("/cart/update.js", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ attributes: { payment_currency: currency } }),
+    }).catch(() => {});
+
+  document.addEventListener("uniko-currency-change", () => {
+    fetchCart();
+  });
 
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-uniko-open-search], .mobile-search, .desktop-search")) {
@@ -218,13 +213,18 @@
     e.preventDefault();
     const submitBtn = form.querySelector('[type="submit"], .uniko-pdp-atc');
     if (submitBtn) submitBtn.setAttribute("disabled", "disabled");
+    const currency = getCurrency();
     const data = new FormData(form);
-    fetch("/cart/add.js", {
-      method: "POST",
-      credentials: "same-origin",
-      headers: { Accept: "application/json" },
-      body: data,
-    })
+    data.set("properties[Payment currency]", currency);
+    syncCurrencyBeforeAdd(currency)
+      .then(() =>
+        fetch("/cart/add.js", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+          body: data,
+        })
+      )
       .then((r) => {
         if (!r.ok) throw new Error("add failed");
         return r.json();

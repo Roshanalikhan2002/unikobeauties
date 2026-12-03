@@ -561,11 +561,46 @@
       margin: 0 0 6px;
     }
 
-    .uniko-cart-pay-note {
+    .uniko-cart-pay-note,
+    .uniko-manual-pay-note {
       margin: 0 0 12px;
       font-size: 12px;
       line-height: 1.4;
       color: #5c574f;
+    }
+
+    .uniko-manual-pay-note {
+      margin-top: 8px;
+    }
+
+    .uniko-currency-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .uniko-currency-picker--compact {
+      margin: 0;
+    }
+
+  .header-tools .uniko-currency-picker--compact {
+    margin-left: 4px;
+  }
+
+    .uniko-currency-picker-select {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid #c9c2b8;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    .uniko-cart-foot .uniko-currency-picker {
+      margin-top: 8px;
     }
 
     .category-card-price-was {

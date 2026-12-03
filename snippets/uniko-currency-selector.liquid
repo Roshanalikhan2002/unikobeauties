@@ -1,0 +1,12 @@
+{% comment %}
+  @param compact {Boolean} header style
+{% endcomment %}
+<label class="uniko-currency-picker{% if compact %} uniko-currency-picker--compact{% endif %}">
+  <span class="uniko-currency-picker-label" data-i18n="currency_label">Pay in</span>
+  <select class="uniko-currency-picker-select" data-uniko-currency-select aria-label="Payment currency">
+    <option value="USD">USD ($)</option>
+    <option value="XOF">Fcfa (XOF)</option>
+    <option value="EUR">EUR (€)</option>
+    <option value="MAD">Dh (MAD)</option>
+  </select>
+</label>

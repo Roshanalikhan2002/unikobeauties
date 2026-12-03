@@ -966,13 +966,23 @@
         });
         if (variantIdInput) variantIdInput.value = selected.dataset.variantId;
         if (selectedVariantName) selectedVariantName.textContent = selected.dataset.variantTitle;
-        if (currentPrice) currentPrice.textContent = selected.dataset.price;
+        const handle = root.getAttribute("data-product-handle");
+        const qty = parseInt(form?.querySelector(".uniko-pdp-qty-input")?.value || "1", 10) || 1;
+        if (currentPrice && window.UnikoCurrency && handle) {
+          currentPrice.textContent = window.UnikoCurrency.linePrice(handle, qty, window.UnikoCurrency.get()) || selected.dataset.price;
+        } else if (currentPrice) {
+          currentPrice.textContent = selected.dataset.price;
+        }
         if (comparePrice) {
           const compareAtPrice = selected.dataset.comparePrice || "";
           comparePrice.hidden = !compareAtPrice;
           comparePrice.querySelector("s").textContent = compareAtPrice;
         }
-        if (stickyPrice) stickyPrice.textContent = selected.dataset.price;
+        if (stickyPrice && window.UnikoCurrency && handle) {
+          stickyPrice.textContent = window.UnikoCurrency.linePrice(handle, qty, window.UnikoCurrency.get()) || selected.dataset.price;
+        } else if (stickyPrice) {
+          stickyPrice.textContent = selected.dataset.price;
+        }
         if (addToCart) addToCart.disabled = selected.dataset.available !== "true";
         if (stickyAtc) stickyAtc.disabled = selected.dataset.available !== "true";
       };

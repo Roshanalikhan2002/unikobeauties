@@ -13,10 +13,13 @@
 %}
 {% capture display_full %}{% render 'uniko-price-by-handle', handle: price_handle, format: 'display_full' %}{% endcapture %}
 {% assign display_full = display_full | strip %}
-{% if display_full == blank %}{% elsif raw %}{{ display_full }}{% elsif card %}
+{% if price_handle == blank %}{% elsif raw %}{{ display_full }}{% elsif card %}
   <p class="category-card-price-row">
-    <span class="category-card-price-now uniko-display-price uniko-display-price--card">{{ display_full }}</span>
+    <span
+      class="category-card-price-now uniko-display-price uniko-display-price--card"
+      data-uniko-price-handle="{{ price_handle }}"
+    >—</span>
   </p>
 {% else %}
-  <p class="uniko-display-price uniko-pdp-price" data-pdp-current-price>{{ display_full }}</p>
+  <p class="uniko-display-price uniko-pdp-price" data-uniko-price-handle="{{ price_handle }}" data-pdp-current-price>—</p>
 {% endif %}

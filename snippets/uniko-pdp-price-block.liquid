@@ -1,4 +1,10 @@
 <div class="uniko-pdp-price-block">
-  {% render 'uniko-product-price-text', product: product %}
+  {% render 'uniko-currency-selector' %}
+  <p
+    class="uniko-display-price uniko-pdp-price"
+    data-uniko-price-handle="{{ product.handle }}"
+    data-pdp-current-price
+  >—</p>
+  {% render 'uniko-manual-pay-note' %}
   <p class="uniko-pdp-compare" data-pdp-compare-price hidden><s></s></p>
 </div>

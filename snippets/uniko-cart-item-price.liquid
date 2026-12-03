@@ -1,4 +1,6 @@
-{% comment %}Regional guide price for cart line (not Shopify variant price).{% endcomment %}
-<p class="uniko-cart-line-price" data-uniko-regional-price data-qty="{{ item.quantity }}">
-  {% render 'uniko-price-by-handle', handle: item.product.handle, format: 'display_regional', quantity: item.quantity %}
-</p>
+<p
+  class="uniko-cart-line-price"
+  data-uniko-line-price
+  data-handle="{{ item.product.handle }}"
+  data-qty="{{ item.quantity }}"
+>—</p>
