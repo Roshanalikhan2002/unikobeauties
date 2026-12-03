@@ -651,9 +651,9 @@
       cart_subtotal: "Subtotal",
       currency_label: "Pay in",
       manual_pay_note:
-        "Checkout will not show product pricing. Pay manually the same total you see in your cart (in the currency you chose), plus any delivery charges shown at checkout. Use PayPal, Orange Money, or our payment instructions and send your order number with payment.",
+        "Product prices are not shown at checkout. Pay manually the same total as in your cart (in the currency you chose), plus any delivery charges shown at checkout (PayPal, Orange Money, or as instructed). Send your order number with payment.",
       cart_pay_note:
-        "Checkout will not show product prices. Pay the same amount as your cart total (your chosen currency), plus delivery charges shown at checkout — manual PayPal / Orange Money.",
+        "Product prices are not shown at checkout. Pay the same cart total (your currency) plus delivery charges shown at checkout.",
       cart_checkout: "Checkout",
       cart_view: "View cart",
       cart_update: "Update cart",
@@ -1311,9 +1311,9 @@
       cart_subtotal: "Sous-total",
       currency_label: "Payer en",
       manual_pay_note:
-        "Le paiement n’affiche pas le prix des produits. Réglez manuellement le même total que votre panier (devise choisie), plus les frais de livraison affichés au checkout. PayPal, Orange Money ou nos consignes — envoyez le numéro de commande.",
+        "Les prix produits ne s’affichent pas au paiement. Réglez manuellement le même total que le panier (devise choisie), plus les frais de livraison affichés au paiement (PayPal, Orange Money, etc.). Envoyez le numéro de commande.",
       cart_pay_note:
-        "Le checkout n’affiche pas les prix produits. Payez le même montant que le panier (votre devise), plus les frais de livraison au checkout — PayPal / Orange Money manuel.",
+        "Les prix produits ne s’affichent pas au paiement. Payez le total du panier (votre devise) plus les frais de livraison affichés au paiement.",
       cart_checkout: "Paiement",
       cart_view: "Voir le panier",
       cart_update: "Mettre à jour",
