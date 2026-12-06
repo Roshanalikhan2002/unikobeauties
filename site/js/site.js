@@ -303,41 +303,26 @@
     body.append("_template", "table");
     body.append("_replyto", payload.email || "unikobeauties@gmail.com");
     Object.keys(payload.fields).forEach((key) => body.append(key, payload.fields[key] == null ? "" : String(payload.fields[key])));
+    body.append("_gotcha", "");
     if (payload.file) body.append("attachment", payload.file, payload.file.name);
     let res;
     try {
-      res = await fetch("https://formsubmit.co/ajax/unikobeauties@gmail.com", {
+      res = await fetch("https://flowform.to/unikobeauties@gmail.com", {
         method: "POST",
         headers: { Accept: "application/json" },
         body
       });
     } catch (error) {
-      const err = new Error("Email service is not reachable.");
-      err.offline = true;
-      throw err;
+      throw new Error("Email service is not reachable.");
     }
-    const raw = await res.text();
-    let data = {};
-    try { data = JSON.parse(raw); } catch (error) {}
-    const message = String(data.message || "");
-    if (!res.ok || data.success === false || data.success === "false" || /error code/i.test(raw)) {
-      const err = new Error(message || "Email service did not accept the order.");
-      if (/activat/i.test(message)) err.activation = true;
-      if (res.status >= 500 || /52[0-9]/.test(raw)) err.offline = true;
-      throw err;
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success !== true) {
+      throw new Error(data.message || "Email service did not accept the order.");
     }
-    return { ok: true, order: payload.orderNo, via: "formsubmit" };
+    return { ok: true, order: payload.orderNo, via: "flowform" };
   }
 
-  const mailError = (error) => {
-    if (error && error.activation) {
-      return "The store inbox still needs one confirmation. Open unikobeauties@gmail.com, click Activate Form, then send this again.";
-    }
-    if (error && error.offline) {
-      return "The email service is busy right now. Wait a minute and press the button again.";
-    }
-    return "We could not send the email automatically. Please email unikobeauties@gmail.com.";
-  };
+  const mailError = () => "We could not send the email. Please try again, or email unikobeauties@gmail.com.";
 
   const checkout = document.getElementById("checkout-form");
   checkout?.addEventListener("submit", async (event) => {
@@ -354,9 +339,9 @@
     const data = Object.fromEntries(formData.entries());
     const slip = formData.get("slip");
     const file = slip && slip.size ? slip : null;
-    if (file && file.size > 8 * 1024 * 1024) {
+    if (file && file.size > 1024 * 1024) {
       status.hidden = false;
-      status.textContent = "The payment slip is too large. Use a photo or PDF under 8 MB.";
+      status.textContent = "The payment slip is too large. Use a photo or PDF under 1 MB.";
       status.className = "form-status is-error";
       return;
     }
@@ -435,9 +420,9 @@
       status.className = "form-status is-error";
       return;
     }
-    if (file.size > 8 * 1024 * 1024) {
+    if (file.size > 1024 * 1024) {
       status.hidden = false;
-      status.textContent = "The payment slip is too large. Use a photo or PDF under 8 MB.";
+      status.textContent = "The payment slip is too large. Use a photo or PDF under 1 MB.";
       status.className = "form-status is-error";
       return;
     }
