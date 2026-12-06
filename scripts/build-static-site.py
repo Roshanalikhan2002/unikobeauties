@@ -19,7 +19,8 @@ PRODUCTS = [
         "size": "Size: 500 ml",
         "usd": 10.85, "xof": 5000, "eur": 8.90, "mad": 75,
         "label": "10.85$ (USD) / 5000 Fcfa / 8,90€ / 75 Dh (Moroccan)",
-        "image": "images/aloe-vera-shampoo-studio.jpg",
+        "image": "images/catalog/aloe-vera-shampoo.png",
+        "copy_from": "product images/AloeVeraShampoo.png",
         "desc_en": "A gentle aloe vera shampoo for body and hair (500 ml). Cleanses while helping maintain moisture and comfort for all skin and hair types. Free from sulfates, silicones and parabens.",
         "desc_fr": "Shampoing doux à l'aloe vera pour le corps et les cheveux (500 ml). Nettoie tout en préservant l'hydratation — pour tous types de peau et de cheveux. Sans sulfates, silicones ni parabènes.",
         "how_en": "Shake well and apply the shampoo 1 to 2 times on the entire hair, from the scalp to the tips, then rinse. Repeat if necessary.",
@@ -46,7 +47,7 @@ PRODUCTS = [
         "ing_fr": "Eau, cannelle, clou de girofle.",
         "keys": ("pdp_spray_desc_en", "pdp_spray_desc_fr", "pdp_spray_how_en", "pdp_spray_how_fr", "pdp_spray_ing_en", "pdp_spray_ing_fr"),
         "section": "snippets/uniko-pdp-spray-sections.liquid",
-        "copy_from": "product images/Uniko Beauties Amber Hair Spray Bottle.png",
+        "copy_from": "product images/xtremelypreetyspray.png",
     },
     {
         "handle": "hair-milk",
@@ -65,7 +66,7 @@ PRODUCTS = [
         "ing_fr": "Aloe vera, vitamine E, senteur exotique naturelle, beurre de sésame pur ou beurre de karité, basilique.",
         "keys": ("pdp_milk_desc_en", "pdp_milk_desc_fr", "pdp_milk_how_en", "pdp_milk_how_fr", "pdp_milk_ing_en", "pdp_milk_ing_fr"),
         "section": "snippets/uniko-pdp-hair-milk-sections.liquid",
-        "copy_from": "product images/Uniko Beauties Goldy Treasure Lotion Bottle.png",
+        "copy_from": "product images/hairmalik.png",
     },
     {
         "handle": "mask-pouss-2-in-1",
@@ -84,7 +85,7 @@ PRODUCTS = [
         "ing_fr": "Aloe vera, beurre de karité pur, hibiscus, vitamine E, basilique, huile essentielle de menthe poivrée.",
         "keys": ("pdp_mask_desc_en", "pdp_mask_desc_fr", "pdp_mask_how_en", "pdp_mask_how_fr", "pdp_mask_ing_en", "pdp_mask_ing_fr"),
         "section": "snippets/uniko-pdp-mask-pouss-sections.liquid",
-        "copy_from": "product images/Coco Crunch Hydrator Jar Product Shot.png",
+        "copy_from": "product images/maskpause.png",
     },
     {
         "handle": "detangling-cream",
@@ -94,7 +95,8 @@ PRODUCTS = [
         "size": "",
         "usd": 12.60, "xof": 5500, "eur": 9.99, "mad": 110,
         "label": "12.60$ (USD) / 5500 Fcfa / 9,99€ / 110 Dh (Moroccan)",
-        "image": "images/orbit/detangle.jpg",
+        "image": "images/catalog/detangling-cream.jpg",
+        "copy_from": "product images/detanglingcream.jpg",
         "desc_en": "A family detangling cream that helps slip through knots while nourishing the scalp. Apply a small amount through sectioned hair for softer, easier styling.",
         "desc_fr": "Crème démêlante pour toute la famille : elle facilite le démêlage tout en nourrissant le cuir chevelu. Appliquez une petite quantité sur cheveux sectionnés pour un coiffage plus doux.",
         "how_en": "Section your hair and apply a small amount throughout, focusing on the scalp.",
@@ -121,7 +123,7 @@ PRODUCTS = [
         "ing_fr": "Aloe vera, vitamine E, huile essentielle de tea tree / menthe poivrée.",
         "keys": ("pdp_queeny_desc_en", "pdp_queeny_desc_fr", "pdp_queeny_how_en", "pdp_queeny_how_fr", "pdp_queeny_ing_en", "pdp_queeny_ing_fr"),
         "section": "snippets/uniko-pdp-queeny-sections.liquid",
-        "copy_from": "product images/UNIKO Beauties Cream Jar Product Shot.png",
+        "copy_from": "product images/quennylotion.png",
     },
     {
         "handle": "yiri-soap",
@@ -131,7 +133,8 @@ PRODUCTS = [
         "size": "",
         "usd": 6.50, "xof": 2500, "eur": 5.90, "mad": 50,
         "label": "6.50$ (USD) / 2500 Fcfa / 5,90€ / 50 Dh (Moroccan)",
-        "image": "images/orbit/organic-shea.jpg",
+        "image": "images/catalog/yiri-soap.jpg",
+        "copy_from": "product images/yirisoap.jpg",
         "desc_en": "A botanical face soap with aloe vera, basil and vegetable oils. Apply to the face, leave on for a few minutes, then rinse — and reapply at night before sleeping for best results.",
         "desc_fr": "Savon botanique pour le visage à l'aloe vera, au basilic et aux huiles végétales. Appliquez sur le visage, laissez poser quelques minutes, puis rincez — et réappliquez le soir avant de dormir pour de meilleurs résultats.",
         "how_en": "Apply the soap to the face and leave it on for a few minutes before rinsing. (Reapply at night before sleeping for best results.)",
@@ -149,7 +152,8 @@ PRODUCTS = [
         "size": "",
         "usd": 9.10, "xof": 4000, "eur": 7.50, "mad": 70,
         "label": "9.10$ (USD) / 4000 Fcfa / 7,50€ / 70 Dh (Moroccan)",
-        "image": "images/orbit/spray.jpg",
+        "image": "images/catalog/facial-spray.jpg",
+        "copy_from": "product images/facialspray.jpg",
         "desc_en": "A face spray with aloe vera and vitamin E. Shake well and apply after cleansing with YIRI soap, morning and evening, without adding any other products.",
         "desc_fr": "Brume visage à l'aloe vera et à la vitamine E. Bien agiter et appliquer après le nettoyage au savon YIRI, matin et soir, sans ajouter d'autres produits.",
         "how_en": "Shake well and gently apply the spray after thoroughly cleansing your face with the Yiri soap. It is recommended to use it in the morning and evening without adding any other products.",
@@ -167,7 +171,8 @@ PRODUCTS = [
         "size": "",
         "usd": 9.99, "xof": 4000, "eur": 9.50, "mad": 90,
         "label": "9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)",
-        "image": "images/orbit/organic-mint.jpg",
+        "image": "images/catalog/rajel-beard-spray.png",
+        "copy_from": "product images/rajel beared spray.png",
         "desc_en": "A beard spray with aloe vera, peppermint essential oil and vitamin E. Shake well and apply delicately all over the beard — especially in the morning.",
         "desc_fr": "Spray barbe à l'aloe vera, à l'huile essentielle de menthe poivrée et à la vitamine E. Bien agiter et appliquer délicatement sur toute la barbe — surtout le matin.",
         "how_en": "Shake well and delicately apply all over your beard. It is recommended to use it especially in the morning.",
@@ -186,7 +191,8 @@ PRODUCTS = [
         "size": "",
         "usd": 13.45, "xof": 6000, "eur": 13, "mad": 130,
         "label": "13.45$ (USD) / 6000 Fcfa / 13€ / 130 Dh (Moroccan)",
-        "image": "images/orbit/balm.jpg",
+        "image": "images/catalog/moisturizing-balm.png",
+        "copy_from": "product images/moisturizingbalm.png",
         "desc_en": "A moisturizing balm with aloe vera, vitamin E and cocoa butter or sesame butter. Apply all over the body for deep hydration that enhances the skin, bi idnillah.",
         "desc_fr": "Baume hydratant à l'aloe vera, à la vitamine E et au beurre de cacao ou de sésame. Appliquez sur tout le corps pour une hydratation profonde qui sublime la peau, bi idnillah.",
         "how_en": "Apply the balm all over the body. This balm provides deep hydration and enhances the skin, bi idnillah.",
@@ -219,7 +225,7 @@ EXTRA_CSS = """
 .policy a { color: var(--green); font-weight: 600; }
 .shop-grid, .search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
 .shop-card { display: flex; flex-direction: column; gap: 8px; }
-.shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--card-bg); border-radius: 18px; }
+.shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: contain; background: #fff; border-radius: 18px; padding: 12px; }
 .shop-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink); }
 .shop-price { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.45; }
 .uniko-currency-picker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: Montserrat, Arial, sans-serif; font-size: 13px; color: #1f1c19; }
@@ -405,6 +411,10 @@ def shop_cards(prefix):
 HEADER = extract(INDEX, '<div class="site-top"', "<!-- @uniko-cart-search -->")
 FOOTER = extract(INDEX, '<footer class="site-footer"', "</footer>") + "</footer>"
 MAIN = extract(INDEX, '<main id="accueil">', "</main>") + "</main>"
+MAIN = MAIN.replace(
+    'src="images/aloe-vera-shampoo-studio.jpg"',
+    'src="images/catalog/aloe-vera-shampoo.png"',
+)
 
 empty = '<div class="category-card-media category-card-media--empty" aria-hidden="true"></div>'
 for p in PRODUCTS:
