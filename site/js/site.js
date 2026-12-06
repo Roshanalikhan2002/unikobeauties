@@ -282,33 +282,62 @@
   async function sendMail(payload) {
     const endpoint = root + "send-order.php";
     try {
-      const res = await fetch(endpoint, {
+      const phpRes = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          type: payload.type,
+          orderNo: payload.orderNo,
+          subject: payload.subject,
+          email: payload.email,
+          fields: payload.fields
+        })
       });
-      if (res.ok) return await res.json();
-      if (res.status !== 404) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || "Could not send the order email.");
-      }
-    } catch (error) {
-      if (error.message && error.message.indexOf("Could not") === 0) throw error;
-    }
+      const phpData = await phpRes.json().catch(() => null);
+      if (phpRes.ok && phpData && phpData.ok && !payload.file) return phpData;
+    } catch (error) {}
+
     const body = new FormData();
     body.append("_subject", payload.subject);
     body.append("_captcha", "false");
     body.append("_template", "table");
-    body.append("_replyto", payload.email);
-    Object.keys(payload.fields).forEach((key) => body.append(key, payload.fields[key]));
-    const res = await fetch("https://formsubmit.co/ajax/unikobeauties@gmail.com", {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body
-    });
-    if (!res.ok) throw new Error("Email service did not accept the order.");
+    body.append("_replyto", payload.email || "unikobeauties@gmail.com");
+    Object.keys(payload.fields).forEach((key) => body.append(key, payload.fields[key] == null ? "" : String(payload.fields[key])));
+    if (payload.file) body.append("attachment", payload.file, payload.file.name);
+    let res;
+    try {
+      res = await fetch("https://formsubmit.co/ajax/unikobeauties@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body
+      });
+    } catch (error) {
+      const err = new Error("Email service is not reachable.");
+      err.offline = true;
+      throw err;
+    }
+    const raw = await res.text();
+    let data = {};
+    try { data = JSON.parse(raw); } catch (error) {}
+    const message = String(data.message || "");
+    if (!res.ok || data.success === false || data.success === "false" || /error code/i.test(raw)) {
+      const err = new Error(message || "Email service did not accept the order.");
+      if (/activat/i.test(message)) err.activation = true;
+      if (res.status >= 500 || /52[0-9]/.test(raw)) err.offline = true;
+      throw err;
+    }
     return { ok: true, order: payload.orderNo, via: "formsubmit" };
   }
+
+  const mailError = (error) => {
+    if (error && error.activation) {
+      return "The store inbox still needs one confirmation. Open unikobeauties@gmail.com, click Activate Form, then send this again.";
+    }
+    if (error && error.offline) {
+      return "The email service is busy right now. Wait a minute and press the button again.";
+    }
+    return "We could not send the email automatically. Please email unikobeauties@gmail.com.";
+  };
 
   const checkout = document.getElementById("checkout-form");
   checkout?.addEventListener("submit", async (event) => {
@@ -321,7 +350,16 @@
       status.className = "form-status is-error";
       return;
     }
-    const data = Object.fromEntries(new FormData(checkout).entries());
+    const formData = new FormData(checkout);
+    const data = Object.fromEntries(formData.entries());
+    const slip = formData.get("slip");
+    const file = slip && slip.size ? slip : null;
+    if (file && file.size > 8 * 1024 * 1024) {
+      status.hidden = false;
+      status.textContent = "The payment slip is too large. Use a photo or PDF under 8 MB.";
+      status.className = "form-status is-error";
+      return;
+    }
     const orderNo = "UB" + Date.now().toString().slice(-10);
     const text = summaryOf(items) + "\nDelivery: confirmed by email after the order.";
     status.hidden = false;
@@ -333,6 +371,7 @@
         orderNo,
         subject: "Uniko Beauties order " + orderNo,
         email: data.email,
+        file,
         fields: {
           order_number: orderNo,
           name: data.name,
@@ -343,15 +382,16 @@
           country: data.country,
           payment: data.payment,
           notes: data.notes || "",
+          payment_slip: file ? file.name : "Not attached yet",
           order_details: text
         }
       });
-      sessionStorage.setItem("uniko-last-order", JSON.stringify({ orderNo: result.order || orderNo, text, name: data.name }));
+      sessionStorage.setItem("uniko-last-order", JSON.stringify({ orderNo: result.order || orderNo, text, name: data.name, email: data.email }));
       writeCart([]);
       window.location.href = root + "thank-you.html";
     } catch (error) {
       status.hidden = false;
-      status.innerHTML = "We could not send the email automatically. Please email <a href=\"mailto:unikobeauties@gmail.com\">unikobeauties@gmail.com</a> with this order:<br><pre>" + text.replace(/</g, "") + "</pre>";
+      status.textContent = mailError(error);
       status.className = "form-status is-error";
     }
   });
@@ -377,7 +417,54 @@
       status.className = "form-status";
     } catch (error) {
       status.hidden = false;
-      status.textContent = "Message was not sent. Email unikobeauties@gmail.com directly.";
+      status.textContent = mailError(error);
+      status.className = "form-status is-error";
+    }
+  });
+
+  const slipForm = document.getElementById("slip-form");
+  slipForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const status = document.getElementById("slip-status");
+    const formData = new FormData(slipForm);
+    const data = Object.fromEntries(formData.entries());
+    const file = formData.get("slip");
+    if (!file || !file.size) {
+      status.hidden = false;
+      status.textContent = "Choose the payment slip photo or PDF first.";
+      status.className = "form-status is-error";
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      status.hidden = false;
+      status.textContent = "The payment slip is too large. Use a photo or PDF under 8 MB.";
+      status.className = "form-status is-error";
+      return;
+    }
+    status.hidden = false;
+    status.textContent = "Sending your payment slip…";
+    status.className = "form-status";
+    try {
+      await sendMail({
+        type: "slip",
+        orderNo: data.order_number,
+        subject: "Uniko Beauties payment slip " + data.order_number,
+        email: data.email,
+        file,
+        fields: {
+          order_number: data.order_number,
+          email: data.email,
+          payment_slip: file.name,
+          message: "Customer says this order is paid. The receipt is attached."
+        }
+      });
+      slipForm.reset();
+      if (data.order_number) document.getElementById("slip-order").value = data.order_number;
+      status.textContent = "Payment slip sent. We will confirm the payment by email.";
+      status.className = "form-status";
+    } catch (error) {
+      status.hidden = false;
+      status.textContent = mailError(error);
       status.className = "form-status is-error";
     }
   });
@@ -395,7 +482,11 @@
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem("uniko-last-order") || "null"); } catch (e) {}
     if (saved) {
-      thanks.innerHTML = "<p>Order <strong>" + saved.orderNo + "</strong> for " + saved.name + ".</p><p>A copy was sent to unikobeauties@gmail.com. We will reply with delivery charges and payment steps (PayPal, Orange Money, or another method we confirm).</p>";
+      thanks.innerHTML = "<p>Order <strong>" + saved.orderNo + "</strong> for " + saved.name + ".</p><p>A copy was sent to unikobeauties@gmail.com. We will reply with delivery charges and payment steps (PayPal, Orange Money, or another method we confirm).</p><p>After you pay, send the receipt with the button below.</p>";
+      const slipOrder = document.getElementById("slip-order");
+      const slipEmail = document.getElementById("slip-email");
+      if (slipOrder) slipOrder.value = saved.orderNo || "";
+      if (slipEmail && saved.email) slipEmail.value = saved.email;
     }
   }
 

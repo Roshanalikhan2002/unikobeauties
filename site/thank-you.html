@@ -2929,6 +2929,7 @@ body.uniko-cart-open { overflow: hidden; }
 .cart-qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
 .cart-qty button, .cart-remove { border: 1px solid var(--line); background: #fff; border-radius: 999px; min-width: 32px; height: 32px; cursor: pointer; }
 .cart-total { margin: 18px 0; font-weight: 700; color: var(--green); }
+.field-hint { font-weight: 500; color: #5c564e; font-size: 12px; }
 .order-note, .form-status { background: #f6f3ef; border-radius: 14px; padding: 14px 16px; margin: 14px 0; font-size: 14px; line-height: 1.6; }
 .form-status.is-error { background: #fdecec; color: #8a2b2b; }
 .about-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
@@ -3047,6 +3048,15 @@ body.uniko-cart-open { overflow: hidden; }
 <main class="page-wrap">
           <h1 class="page-title">Order sent</h1>
           <div id="thank-you-copy" class="order-note"><p>Thank you. If this page was opened directly, go back to the shop and place the order from checkout.</p></div>
+          <h2 class="page-title" style="font-size:28px;margin-top:28px">Send payment slip</h2>
+          <p class="page-lead">After you pay, send a photo of the receipt so we can see the order is paid.</p>
+          <form id="slip-form" class="checkout-grid">
+            <label>Order number<input id="slip-order" name="order_number" required></label>
+            <label>Your email<input id="slip-email" name="email" type="email" required></label>
+            <label>Payment slip<input name="slip" type="file" accept="image/*,.pdf" required></label>
+            <button type="submit">Send payment slip</button>
+          </form>
+          <p id="slip-status" class="form-status" hidden></p>
           <p><a href="index.html">Back home</a></p>
         </main>
 <footer class="site-footer" id="pied-de-page">
