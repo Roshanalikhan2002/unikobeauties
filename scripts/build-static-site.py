@@ -474,12 +474,7 @@ def drawer_html(prefix):
 
 
 def chrome(prefix):
-    header = rewrite(HEADER, prefix)
-    needle = '</nav>\n        <button class="icon-btn mobile-search"'
-    if needle not in header:
-        raise SystemExit("header currency slot missing")
-    header = header.replace(needle, "</nav>\n        " + PICKER + '\n        <button class="icon-btn mobile-search"', 1)
-    return header + drawer_html(prefix)
+    return rewrite(HEADER, prefix) + drawer_html(prefix)
 
 
 def copy_assets():
