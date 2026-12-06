@@ -83,6 +83,113 @@
     });
   });
 
+  const CURRENCY_KEY = "uniko_payment_currency";
+  const ALLOWED = ["USD", "XOF", "EUR", "MAD"];
+  const getCurrency = () => {
+    const saved = localStorage.getItem(CURRENCY_KEY);
+    return ALLOWED.indexOf(saved) >= 0 ? saved : "USD";
+  };
+  const formatMoney = (amount, currency) => {
+    const n = Number(amount);
+    if (currency === "XOF") return Math.round(n).toLocaleString("fr-FR") + " Fcfa";
+    if (currency === "EUR") return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "€";
+    if (currency === "MAD") return Math.round(n) + " Dh";
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  const unitOf = (item, currency) => {
+    const map = { USD: item.usd, XOF: item.xof, EUR: item.eur, MAD: item.mad };
+    return Number(map[currency] || 0);
+  };
+  const priceGuide = (() => {
+    const el = document.getElementById("uniko-price-guide");
+    if (!el) return {};
+    try { return JSON.parse(el.textContent); } catch (e) { return {}; }
+  })();
+  const updatePriceNodes = () => {
+    const currency = getCurrency();
+    document.querySelectorAll("[data-uniko-price-handle]").forEach((node) => {
+      const row = priceGuide[node.getAttribute("data-uniko-price-handle")];
+      const qty = parseInt(node.getAttribute("data-qty") || "1", 10) || 1;
+      if (row && typeof row[currency] === "number") node.textContent = formatMoney(row[currency] * qty, currency);
+    });
+    document.querySelectorAll("[data-uniko-currency-select]").forEach((select) => {
+      if (select.value !== currency) select.value = currency;
+    });
+  };
+  const subtotalOf = (items) => items.reduce((sum, item) => sum + unitOf(item, getCurrency()) * item.qty, 0);
+
+  const changeQty = (handle, delta) => {
+    const next = readCart().flatMap((item) => {
+      if (item.handle !== handle) return [item];
+      if (delta === null) return [];
+      item.qty += delta;
+      return item.qty > 0 ? [item] : [];
+    });
+    writeCart(next);
+    renderDrawer();
+    renderCart();
+    renderCheckout();
+  };
+
+  const renderDrawer = () => {
+    const wrap = document.querySelector("[data-cart-items]");
+    const foot = document.querySelector("[data-cart-foot]");
+    const subtotal = document.querySelector("[data-cart-subtotal]");
+    if (!wrap) return;
+    const items = readCart();
+    const currency = getCurrency();
+    if (!items.length) {
+      wrap.innerHTML = '<p class="uniko-cart-empty">Your cart is empty.</p>';
+      if (foot) foot.hidden = true;
+      return;
+    }
+    if (foot) foot.hidden = false;
+    if (subtotal) subtotal.textContent = formatMoney(subtotalOf(items), currency);
+    wrap.innerHTML = items.map((item) => `
+      <article class="uniko-cart-line">
+        <a class="uniko-cart-thumb" href="${root}products/${item.handle}.html"><img src="${root}${item.image}" alt=""></a>
+        <div>
+          <a class="uniko-cart-line-title" href="${root}products/${item.handle}.html">${item.title}</a>
+          <p class="uniko-cart-line-price">${formatMoney(unitOf(item, currency) * item.qty, currency)}</p>
+          <div class="uniko-cart-line-qty">
+            <button type="button" data-drawer-dec="${item.handle}" aria-label="Decrease quantity">−</button>
+            <span>${item.qty}</span>
+            <button type="button" data-drawer-inc="${item.handle}" aria-label="Increase quantity">+</button>
+            <button type="button" class="uniko-cart-remove" data-drawer-remove="${item.handle}">Remove</button>
+          </div>
+        </div>
+      </article>`).join("");
+    wrap.querySelectorAll("[data-drawer-inc], [data-drawer-dec], [data-drawer-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const handle = btn.getAttribute("data-drawer-inc") || btn.getAttribute("data-drawer-dec") || btn.getAttribute("data-drawer-remove");
+        changeQty(handle, btn.hasAttribute("data-drawer-remove") ? null : (btn.hasAttribute("data-drawer-inc") ? 1 : -1));
+      });
+    });
+  };
+
+  const cartDrawer = document.getElementById("uniko-cart-drawer");
+  const openCart = () => {
+    renderDrawer();
+    if (!cartDrawer) return;
+    cartDrawer.hidden = false;
+    document.body.classList.add("uniko-cart-open");
+  };
+  const closeCart = () => {
+    if (!cartDrawer) return;
+    cartDrawer.hidden = true;
+    document.body.classList.remove("uniko-cart-open");
+  };
+  document.querySelectorAll("[data-uniko-close-cart]").forEach((btn) => btn.addEventListener("click", closeCart));
+  document.querySelectorAll("[data-uniko-open-cart]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      openCart();
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeCart();
+  });
+
   document.querySelectorAll("[data-add-to-cart]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -103,16 +210,15 @@
         qty
       });
       writeCart(items);
-      window.location.href = root + "cart.html";
+      openCart();
     });
   });
-
-  const money = (n) => "$" + n.toFixed(2);
 
   const renderCart = () => {
     const box = document.getElementById("cart-lines");
     if (!box) return;
     const items = readCart();
+    const currency = getCurrency();
     if (!items.length) {
       box.innerHTML = '<p>Your cart is empty.</p>';
       document.getElementById("cart-total").textContent = "";
@@ -123,7 +229,7 @@
         <img src="${root}${item.image}" alt="">
         <div>
           <h2>${item.title}</h2>
-          <p class="shop-price">${item.label}</p>
+          <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} each</p>
           <div class="cart-qty">
             <button type="button" data-cart-dec="${item.handle}">−</button>
             <span>${item.qty}</span>
@@ -131,33 +237,24 @@
             <button type="button" class="cart-remove" data-cart-remove="${item.handle}">Remove</button>
           </div>
         </div>
-        <strong>${money(item.usd * item.qty)}</strong>
+        <strong>${formatMoney(unitOf(item, currency) * item.qty, currency)}</strong>
       </article>`).join("");
-    const usd = items.reduce((s, i) => s + i.usd * i.qty, 0);
-    const xof = items.reduce((s, i) => s + i.xof * i.qty, 0);
-    const eur = items.reduce((s, i) => s + i.eur * i.qty, 0);
-    const mad = items.reduce((s, i) => s + i.mad * i.qty, 0);
-    document.getElementById("cart-total").textContent =
-      "Subtotal: " + money(usd) + " / " + xof.toLocaleString() + " Fcfa / " + eur.toFixed(2) + "€ / " + mad.toLocaleString() + " Dh";
+    document.getElementById("cart-total").textContent = "Subtotal: " + formatMoney(subtotalOf(items), currency);
     box.querySelectorAll("[data-cart-inc], [data-cart-dec], [data-cart-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const handle = btn.getAttribute("data-cart-inc") || btn.getAttribute("data-cart-dec") || btn.getAttribute("data-cart-remove");
-        const next = readCart().flatMap((item) => {
-          if (item.handle !== handle) return [item];
-          if (btn.hasAttribute("data-cart-remove")) return [];
-          item.qty += btn.hasAttribute("data-cart-inc") ? 1 : -1;
-          return item.qty > 0 ? [item] : [];
-        });
-        writeCart(next);
-        renderCart();
+        changeQty(handle, btn.hasAttribute("data-cart-remove") ? null : (btn.hasAttribute("data-cart-inc") ? 1 : -1));
       });
     });
   };
 
-  const summaryOf = (items) => items.map((item) =>
-    item.title + " x " + item.qty + "\n  " + item.label + "\n  Line: $" + (item.usd * item.qty).toFixed(2)
-    + " / " + (item.xof * item.qty) + " Fcfa / " + (item.eur * item.qty).toFixed(2) + "€ / " + (item.mad * item.qty) + " Dh"
-  ).join("\n\n");
+  const summaryOf = (items) => {
+    const currency = getCurrency();
+    const lines = items.map((item) =>
+      item.title + " x " + item.qty + "\n  " + formatMoney(unitOf(item, currency) * item.qty, currency) + "\n  Guide: " + item.label
+    );
+    return lines.join("\n\n") + "\n\nPay in: " + currency + "\nSubtotal: " + formatMoney(subtotalOf(items), currency);
+  };
 
   const renderCheckout = () => {
     const box = document.getElementById("checkout-summary");
@@ -167,9 +264,20 @@
       box.innerHTML = '<p>Your cart is empty. <a href="' + root + 'shop.html">Shop products</a></p>';
       return;
     }
-    const usd = items.reduce((s, i) => s + i.usd * i.qty, 0);
-    box.innerHTML = "<pre>" + summaryOf(items) + "\n\nUSD subtotal: $" + usd.toFixed(2) + "</pre>";
+    box.innerHTML = "<pre>" + summaryOf(items) + "\nDelivery: confirmed by email after the order.</pre>";
   };
+
+  const setCurrency = (currency) => {
+    const next = ALLOWED.indexOf(currency) >= 0 ? currency : "USD";
+    localStorage.setItem(CURRENCY_KEY, next);
+    updatePriceNodes();
+    renderDrawer();
+    renderCart();
+    renderCheckout();
+  };
+  document.querySelectorAll("[data-uniko-currency-select]").forEach((select) => {
+    select.addEventListener("change", () => setCurrency(select.value));
+  });
 
   async function sendMail(payload) {
     const endpoint = root + "send-order.php";
@@ -215,8 +323,7 @@
     }
     const data = Object.fromEntries(new FormData(checkout).entries());
     const orderNo = "UB" + Date.now().toString().slice(-10);
-    const usd = items.reduce((s, i) => s + i.usd * i.qty, 0);
-    const text = summaryOf(items) + "\n\nUSD subtotal: $" + usd.toFixed(2) + "\nDelivery: confirmed by email after the order.";
+    const text = summaryOf(items) + "\nDelivery: confirmed by email after the order.";
     status.hidden = false;
     status.textContent = "Sending your order…";
     status.className = "form-status";
@@ -293,6 +400,8 @@
   }
 
   paintCount();
+  updatePriceNodes();
+  renderDrawer();
   renderCart();
   renderCheckout();
 })();

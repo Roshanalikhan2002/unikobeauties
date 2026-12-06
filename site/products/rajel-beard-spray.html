@@ -2908,8 +2908,14 @@
 .shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--card-bg); border-radius: 18px; }
 .shop-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink); }
 .shop-price { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.45; }
+.uniko-currency-picker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: Montserrat, Arial, sans-serif; font-size: 13px; color: #1f1c19; }
+.uniko-currency-picker--compact { margin: 0; }
+.header-tools .uniko-currency-picker--compact { margin-left: 4px; }
+.uniko-currency-picker-select { font-family: Montserrat, Arial, sans-serif; font-size: 12px; padding: 4px 8px; border: 1px solid #c9c2b8; border-radius: 4px; background: #fff; color: #1f1c19; }
+.uniko-cart-drawer[hidden] { display: none !important; }
+body.uniko-cart-open { overflow: hidden; }
+.category-card-price-now { margin-top: 6px; font-size: 13px; font-weight: 700; color: #0d3d24; }
 .shop-card .category-card-shop-btn { align-self: flex-start; }
-.uniko-pdp-price { font-size: 15px; font-weight: 700; color: var(--green); margin: 8px 0 14px; line-height: 1.45; }
 .form-grid, .checkout-grid { display: grid; gap: 14px; max-width: 680px; margin-top: 18px; }
 .form-grid label, .checkout-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--green); }
 .form-grid input, .form-grid textarea, .checkout-grid input, .checkout-grid textarea, .checkout-grid select, .search-box input {
@@ -2954,6 +2960,15 @@
           <span aria-hidden="true">·</span>
           <button type="button" class="lang-set" data-set-lang="fr" hreflang="fr" lang="fr" title="Français">FR</button>
         </nav>
+        <label class="uniko-currency-picker uniko-currency-picker--compact">
+          <span class="uniko-currency-picker-label" data-i18n="currency_label">Pay in</span>
+          <select class="uniko-currency-picker-select" data-uniko-currency-select aria-label="Payment currency">
+            <option value="USD">USD ($)</option>
+            <option value="XOF">Fcfa (XOF)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="MAD">Dh (MAD)</option>
+          </select>
+        </label>
         <button class="icon-btn mobile-search" type="button" data-uniko-open-search aria-label="Search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="6.25" stroke="currentColor" stroke-width="1.6"/>
@@ -3011,6 +3026,33 @@
     <p class="mobile-drawer-note" data-i18n="drawer_note">Hair, face, beard and body</p>
   </aside>
   
+<script type="application/json" id="uniko-price-guide">{"aloe-vera-shampoo": {"USD": 10.85, "XOF": 5000, "EUR": 8.9, "MAD": 75}, "xtremely-pretty-spray": {"USD": 9.99, "XOF": 4000, "EUR": 9.5, "MAD": 90}, "hair-milk": {"USD": 13.49, "XOF": 6500, "EUR": 13, "MAD": 130}, "mask-pouss-2-in-1": {"USD": 13.49, "XOF": 6000, "EUR": 12, "MAD": 130}, "detangling-cream": {"USD": 12.6, "XOF": 5500, "EUR": 9.99, "MAD": 110}, "queeny-lotion": {"USD": 9.99, "XOF": 4500, "EUR": 9.5, "MAD": 90}, "yiri-soap": {"USD": 6.5, "XOF": 2500, "EUR": 5.9, "MAD": 50}, "facial-spray": {"USD": 9.1, "XOF": 4000, "EUR": 7.5, "MAD": 70}, "rajel-beard-spray": {"USD": 9.99, "XOF": 4000, "EUR": 9.5, "MAD": 90}, "moisturizing-balm": {"USD": 13.45, "XOF": 6000, "EUR": 13, "MAD": 130}}</script>
+<div class="uniko-cart-drawer" id="uniko-cart-drawer" hidden>
+  <button type="button" class="uniko-cart-backdrop" data-uniko-close-cart aria-label="Close cart"></button>
+  <aside class="uniko-cart-panel" role="dialog" aria-modal="true" aria-labelledby="uniko-cart-title">
+    <div class="uniko-cart-head">
+      <h2 id="uniko-cart-title" data-i18n="cart_title">Your cart</h2>
+      <button type="button" class="uniko-cart-close" data-uniko-close-cart aria-label="Close cart">×</button>
+    </div>
+    <div class="uniko-cart-body" data-cart-items></div>
+    <div class="uniko-cart-foot" data-cart-foot hidden>
+      <p class="uniko-cart-subtotal"><span data-i18n="cart_subtotal">Subtotal</span> <strong data-cart-subtotal>—</strong></p>
+      <label class="uniko-currency-picker uniko-currency-picker--compact">
+          <span class="uniko-currency-picker-label" data-i18n="currency_label">Pay in</span>
+          <select class="uniko-currency-picker-select" data-uniko-currency-select aria-label="Payment currency">
+            <option value="USD">USD ($)</option>
+            <option value="XOF">Fcfa (XOF)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="MAD">Dh (MAD)</option>
+          </select>
+        </label>
+      <p class="uniko-cart-pay-note">Pay the same cart total in the currency you chose, plus delivery charges we confirm by email (PayPal, Orange Money, or as instructed).</p>
+      <a class="uniko-cart-checkout" href="../cart.html" data-i18n="cart_view">View cart</a>
+      <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="../checkout.html" data-i18n="cart_checkout">Checkout</a>
+    </div>
+  </aside>
+</div>
+
 <main class="uniko-pdp" id="product" data-uniko-pdp data-product-handle="rajel-beard-spray">
           <div class="uniko-pdp-wrap">
             <div class="uniko-pdp-gallery-col">
@@ -3033,14 +3075,26 @@
         <p class="uniko-pdp-lead-fr" lang="fr" data-i18n="pdp_rajel_desc_fr">Spray barbe à l'aloe vera, à l'huile essentielle de menthe poivrée et à la vitamine E. Bien agiter et appliquer délicatement sur toute la barbe — surtout le matin.</p>
       </div>
       
-      <p class="uniko-pdp-price">9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)</p>
+      <div class="uniko-pdp-price-block">
+        <label class="uniko-currency-picker">
+          <span class="uniko-currency-picker-label" data-i18n="currency_label">Pay in</span>
+          <select class="uniko-currency-picker-select" data-uniko-currency-select aria-label="Payment currency">
+            <option value="USD">USD ($)</option>
+            <option value="XOF">Fcfa (XOF)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="MAD">Dh (MAD)</option>
+          </select>
+        </label>
+        <p class="uniko-display-price uniko-pdp-price" data-uniko-price-handle="rajel-beard-spray" data-pdp-current-price>—</p>
+        <p class="uniko-manual-pay-note">Product prices are not shown at checkout. Pay manually the same total as in your cart (in the currency you chose), plus any delivery charges shown at checkout (PayPal, Orange Money, or as instructed). Send your order number with payment.</p>
+      </div>
       <p class="order-note">Theme had no stored Rajel price. This page uses the same band as Xtremely Pretty Spray until you confirm the real price.</p>
       <form class="uniko-pdp-form" data-add-to-cart data-handle="rajel-beard-spray" data-title="Rajel Beard Spray" data-usd="9.99" data-xof="4000" data-eur="9.5" data-mad="90" data-label="9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)" data-image="images/orbit/organic-mint.jpg">
         <div class="uniko-pdp-buy">
           <div class="uniko-pdp-qty">
-            <button type="button" data-qty-minus aria-label="Decrease quantity">−</button>
+            <button type="button" class="uniko-pdp-qty-btn" data-qty-minus aria-label="Decrease quantity">−</button>
             <input type="number" value="1" min="1" class="uniko-pdp-qty-input" aria-label="Quantity">
-            <button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+            <button type="button" class="uniko-pdp-qty-btn" data-qty-plus aria-label="Increase quantity">+</button>
           </div>
           <button type="submit" class="uniko-pdp-atc"><span data-i18n="pdp_atc">Add to cart</span></button>
         </div>

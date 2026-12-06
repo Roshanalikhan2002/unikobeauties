@@ -2908,8 +2908,14 @@
 .shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--card-bg); border-radius: 18px; }
 .shop-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink); }
 .shop-price { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.45; }
+.uniko-currency-picker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: Montserrat, Arial, sans-serif; font-size: 13px; color: #1f1c19; }
+.uniko-currency-picker--compact { margin: 0; }
+.header-tools .uniko-currency-picker--compact { margin-left: 4px; }
+.uniko-currency-picker-select { font-family: Montserrat, Arial, sans-serif; font-size: 12px; padding: 4px 8px; border: 1px solid #c9c2b8; border-radius: 4px; background: #fff; color: #1f1c19; }
+.uniko-cart-drawer[hidden] { display: none !important; }
+body.uniko-cart-open { overflow: hidden; }
+.category-card-price-now { margin-top: 6px; font-size: 13px; font-weight: 700; color: #0d3d24; }
 .shop-card .category-card-shop-btn { align-self: flex-start; }
-.uniko-pdp-price { font-size: 15px; font-weight: 700; color: var(--green); margin: 8px 0 14px; line-height: 1.45; }
 .form-grid, .checkout-grid { display: grid; gap: 14px; max-width: 680px; margin-top: 18px; }
 .form-grid label, .checkout-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--green); }
 .form-grid input, .form-grid textarea, .checkout-grid input, .checkout-grid textarea, .checkout-grid select, .search-box input {
@@ -2954,6 +2960,15 @@
           <span aria-hidden="true">·</span>
           <button type="button" class="lang-set" data-set-lang="fr" hreflang="fr" lang="fr" title="Français">FR</button>
         </nav>
+        <label class="uniko-currency-picker uniko-currency-picker--compact">
+          <span class="uniko-currency-picker-label" data-i18n="currency_label">Pay in</span>
+          <select class="uniko-currency-picker-select" data-uniko-currency-select aria-label="Payment currency">
+            <option value="USD">USD ($)</option>
+            <option value="XOF">Fcfa (XOF)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="MAD">Dh (MAD)</option>
+          </select>
+        </label>
         <button class="icon-btn mobile-search" type="button" data-uniko-open-search aria-label="Search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="6.25" stroke="currentColor" stroke-width="1.6"/>
@@ -3011,74 +3026,101 @@
     <p class="mobile-drawer-note" data-i18n="drawer_note">Hair, face, beard and body</p>
   </aside>
   
+<script type="application/json" id="uniko-price-guide">{"aloe-vera-shampoo": {"USD": 10.85, "XOF": 5000, "EUR": 8.9, "MAD": 75}, "xtremely-pretty-spray": {"USD": 9.99, "XOF": 4000, "EUR": 9.5, "MAD": 90}, "hair-milk": {"USD": 13.49, "XOF": 6500, "EUR": 13, "MAD": 130}, "mask-pouss-2-in-1": {"USD": 13.49, "XOF": 6000, "EUR": 12, "MAD": 130}, "detangling-cream": {"USD": 12.6, "XOF": 5500, "EUR": 9.99, "MAD": 110}, "queeny-lotion": {"USD": 9.99, "XOF": 4500, "EUR": 9.5, "MAD": 90}, "yiri-soap": {"USD": 6.5, "XOF": 2500, "EUR": 5.9, "MAD": 50}, "facial-spray": {"USD": 9.1, "XOF": 4000, "EUR": 7.5, "MAD": 70}, "rajel-beard-spray": {"USD": 9.99, "XOF": 4000, "EUR": 9.5, "MAD": 90}, "moisturizing-balm": {"USD": 13.45, "XOF": 6000, "EUR": 13, "MAD": 130}}</script>
+<div class="uniko-cart-drawer" id="uniko-cart-drawer" hidden>
+  <button type="button" class="uniko-cart-backdrop" data-uniko-close-cart aria-label="Close cart"></button>
+  <aside class="uniko-cart-panel" role="dialog" aria-modal="true" aria-labelledby="uniko-cart-title">
+    <div class="uniko-cart-head">
+      <h2 id="uniko-cart-title" data-i18n="cart_title">Your cart</h2>
+      <button type="button" class="uniko-cart-close" data-uniko-close-cart aria-label="Close cart">×</button>
+    </div>
+    <div class="uniko-cart-body" data-cart-items></div>
+    <div class="uniko-cart-foot" data-cart-foot hidden>
+      <p class="uniko-cart-subtotal"><span data-i18n="cart_subtotal">Subtotal</span> <strong data-cart-subtotal>—</strong></p>
+      <label class="uniko-currency-picker uniko-currency-picker--compact">
+          <span class="uniko-currency-picker-label" data-i18n="currency_label">Pay in</span>
+          <select class="uniko-currency-picker-select" data-uniko-currency-select aria-label="Payment currency">
+            <option value="USD">USD ($)</option>
+            <option value="XOF">Fcfa (XOF)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="MAD">Dh (MAD)</option>
+          </select>
+        </label>
+      <p class="uniko-cart-pay-note">Pay the same cart total in the currency you chose, plus delivery charges we confirm by email (PayPal, Orange Money, or as instructed).</p>
+      <a class="uniko-cart-checkout" href="cart.html" data-i18n="cart_view">View cart</a>
+      <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="checkout.html" data-i18n="cart_checkout">Checkout</a>
+    </div>
+  </aside>
+</div>
+
 <main class="page-wrap"><h1 class="page-title">Search</h1><div class="search-box"><input id="site-search" type="search" placeholder="Search products" aria-label="Search products"></div><div class="search-grid shop-grid">
         <article class="shop-card" data-search="aloe vera shampoo aloe-vera-shampoo">
           <a href="products/aloe-vera-shampoo.html"><img src="images/aloe-vera-shampoo-studio.jpg" alt="Aloe vera shampoo"></a>
           <h2><a href="products/aloe-vera-shampoo.html" data-product-title="aloe-vera-shampoo">Aloe vera shampoo</a></h2>
-          <p class="shop-price">10.85$ (USD) / 5000 Fcfa / 8,90€ / 75 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="aloe-vera-shampoo">—</p>
           <a class="category-card-shop-btn" href="products/aloe-vera-shampoo.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="xtremely pretty spray xtremely-pretty-spray">
           <a href="products/xtremely-pretty-spray.html"><img src="images/catalog/xtremely-pretty-spray.png" alt="Xtremely Pretty Spray"></a>
           <h2><a href="products/xtremely-pretty-spray.html" data-product-title="xtremely-pretty-spray">Xtremely Pretty Spray</a></h2>
-          <p class="shop-price">9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="xtremely-pretty-spray">—</p>
           <a class="category-card-shop-btn" href="products/xtremely-pretty-spray.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="hair milk goldy treasure hair-milk">
           <a href="products/hair-milk.html"><img src="images/catalog/hair-milk.png" alt="Hair Milk Goldy Treasure"></a>
           <h2><a href="products/hair-milk.html" data-product-title="hair-milk">Hair Milk Goldy Treasure</a></h2>
-          <p class="shop-price">13.49$ (USD) / 6500 Fcfa / 13€ / 130 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="hair-milk">—</p>
           <a class="category-card-shop-btn" href="products/hair-milk.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="mask pouss+ 2 in 1 mask-pouss-2-in-1">
           <a href="products/mask-pouss-2-in-1.html"><img src="images/catalog/mask-pouss-2-in-1.png" alt="Mask Pouss+ 2 in 1"></a>
           <h2><a href="products/mask-pouss-2-in-1.html" data-product-title="mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a></h2>
-          <p class="shop-price">13.49$ (USD) / 6000 Fcfa / 12€ / 130 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="mask-pouss-2-in-1">—</p>
           <a class="category-card-shop-btn" href="products/mask-pouss-2-in-1.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="detangling cream detangling-cream">
           <a href="products/detangling-cream.html"><img src="images/orbit/detangle.jpg" alt="Detangling cream"></a>
           <h2><a href="products/detangling-cream.html" data-product-title="detangling-cream">Detangling cream</a></h2>
-          <p class="shop-price">12.60$ (USD) / 5500 Fcfa / 9,99€ / 110 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="detangling-cream">—</p>
           <a class="category-card-shop-btn" href="products/detangling-cream.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="queeny lotion queeny-lotion">
           <a href="products/queeny-lotion.html"><img src="images/catalog/queeny-lotion.png" alt="Queeny Lotion"></a>
           <h2><a href="products/queeny-lotion.html" data-product-title="queeny-lotion">Queeny Lotion</a></h2>
-          <p class="shop-price">9.99$ (USD) / 4500 Fcfa / 9,50€ / 90 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="queeny-lotion">—</p>
           <a class="category-card-shop-btn" href="products/queeny-lotion.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="yiri soap yiri-soap">
           <a href="products/yiri-soap.html"><img src="images/orbit/organic-shea.jpg" alt="YIRI Soap"></a>
           <h2><a href="products/yiri-soap.html" data-product-title="yiri-soap">YIRI Soap</a></h2>
-          <p class="shop-price">6.50$ (USD) / 2500 Fcfa / 5,90€ / 50 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="yiri-soap">—</p>
           <a class="category-card-shop-btn" href="products/yiri-soap.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="facial spray facial-spray">
           <a href="products/facial-spray.html"><img src="images/orbit/spray.jpg" alt="Facial Spray"></a>
           <h2><a href="products/facial-spray.html" data-product-title="facial-spray">Facial Spray</a></h2>
-          <p class="shop-price">9.10$ (USD) / 4000 Fcfa / 7,50€ / 70 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="facial-spray">—</p>
           <a class="category-card-shop-btn" href="products/facial-spray.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="rajel beard spray rajel-beard-spray">
           <a href="products/rajel-beard-spray.html"><img src="images/orbit/organic-mint.jpg" alt="Rajel Beard Spray"></a>
           <h2><a href="products/rajel-beard-spray.html" data-product-title="rajel-beard-spray">Rajel Beard Spray</a></h2>
-          <p class="shop-price">9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="rajel-beard-spray">—</p>
           <a class="category-card-shop-btn" href="products/rajel-beard-spray.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="moisturizing balm moisturizing-balm">
           <a href="products/moisturizing-balm.html"><img src="images/orbit/balm.jpg" alt="Moisturizing Balm"></a>
           <h2><a href="products/moisturizing-balm.html" data-product-title="moisturizing-balm">Moisturizing Balm</a></h2>
-          <p class="shop-price">13.45$ (USD) / 6000 Fcfa / 13€ / 130 Dh (Moroccan)</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="moisturizing-balm">—</p>
           <a class="category-card-shop-btn" href="products/moisturizing-balm.html" data-i18n="shop_now">Shop now</a>
         </article></div></main>
 <footer class="site-footer" id="pied-de-page">

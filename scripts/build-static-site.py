@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build the Shopify-free static site into site/ (one HTML file per page, inline CSS)."""
 from pathlib import Path
+import json
 import re
 import shutil
 
@@ -221,8 +222,14 @@ EXTRA_CSS = """
 .shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--card-bg); border-radius: 18px; }
 .shop-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink); }
 .shop-price { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.45; }
+.uniko-currency-picker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: Montserrat, Arial, sans-serif; font-size: 13px; color: #1f1c19; }
+.uniko-currency-picker--compact { margin: 0; }
+.header-tools .uniko-currency-picker--compact { margin-left: 4px; }
+.uniko-currency-picker-select { font-family: Montserrat, Arial, sans-serif; font-size: 12px; padding: 4px 8px; border: 1px solid #c9c2b8; border-radius: 4px; background: #fff; color: #1f1c19; }
+.uniko-cart-drawer[hidden] { display: none !important; }
+body.uniko-cart-open { overflow: hidden; }
+.category-card-price-now { margin-top: 6px; font-size: 13px; font-weight: 700; color: #0d3d24; }
 .shop-card .category-card-shop-btn { align-self: flex-start; }
-.uniko-pdp-price { font-size: 15px; font-weight: 700; color: var(--green); margin: 8px 0 14px; line-height: 1.45; }
 .form-grid, .checkout-grid { display: grid; gap: 14px; max-width: 680px; margin-top: 18px; }
 .form-grid label, .checkout-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--green); }
 .form-grid input, .form-grid textarea, .checkout-grid input, .checkout-grid textarea, .checkout-grid select, .search-box input {
@@ -306,14 +313,26 @@ def product_info(p, prefix):
         <p class="uniko-pdp-lead-fr" lang="fr" data-i18n="{k[1]}">{p["desc_fr"]}</p>
       </div>
       {size}
-      <p class="uniko-pdp-price">{p["label"]}</p>
+      <div class="uniko-pdp-price-block">
+        <label class="uniko-currency-picker">
+          <span class="uniko-currency-picker-label" data-i18n="currency_label">Pay in</span>
+          <select class="uniko-currency-picker-select" data-uniko-currency-select aria-label="Payment currency">
+            <option value="USD">USD ($)</option>
+            <option value="XOF">Fcfa (XOF)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="MAD">Dh (MAD)</option>
+          </select>
+        </label>
+        <p class="uniko-display-price uniko-pdp-price" data-uniko-price-handle="{p["handle"]}" data-pdp-current-price>—</p>
+        <p class="uniko-manual-pay-note">Product prices are not shown at checkout. Pay manually the same total as in your cart (in the currency you chose), plus any delivery charges shown at checkout (PayPal, Orange Money, or as instructed). Send your order number with payment.</p>
+      </div>
       {note}
       <form class="uniko-pdp-form" data-add-to-cart data-handle="{p["handle"]}" data-title="{p["title"]}" data-usd="{p["usd"]}" data-xof="{p["xof"]}" data-eur="{p["eur"]}" data-mad="{p["mad"]}" data-label="{p["label"]}" data-image="{p["image"]}">
         <div class="uniko-pdp-buy">
           <div class="uniko-pdp-qty">
-            <button type="button" data-qty-minus aria-label="Decrease quantity">−</button>
+            <button type="button" class="uniko-pdp-qty-btn" data-qty-minus aria-label="Decrease quantity">−</button>
             <input type="number" value="1" min="1" class="uniko-pdp-qty-input" aria-label="Quantity">
-            <button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+            <button type="button" class="uniko-pdp-qty-btn" data-qty-plus aria-label="Increase quantity">+</button>
           </div>
           <button type="submit" class="uniko-pdp-atc"><span data-i18n="pdp_atc">Add to cart</span></button>
         </div>
@@ -360,7 +379,7 @@ def shell(title, body, prefix, desc):
   </style>
 </head>
 <body class="uniko-body" data-root="{prefix}">
-{rewrite(HEADER, prefix)}
+{chrome(prefix)}
 {body}
 {rewrite(FOOTER, prefix)}
 <script src="{prefix}js/uniko-i18n.js" defer></script>
@@ -377,7 +396,7 @@ def shop_cards(prefix):
         <article class="shop-card" data-search="{p["title"].lower()} {p["handle"]}">
           <a href="{prefix}products/{p["handle"]}.html"><img src="{prefix}{p["image"]}" alt="{p["title"]}"></a>
           <h2><a href="{prefix}products/{p["handle"]}.html" data-product-title="{p["handle"]}">{p["title"]}</a></h2>
-          <p class="shop-price">{p["label"]}</p>
+          <p class="shop-price uniko-display-price" data-uniko-price-handle="{p["handle"]}">—</p>
           <a class="category-card-shop-btn" href="{prefix}products/{p["handle"]}.html" data-i18n="shop_now">Shop now</a>
         </article>""")
     return "\n".join(cards)
@@ -399,12 +418,64 @@ for p in PRODUCTS:
         1,
     )
 
+MAIN = re.sub(
+    r'(<a class="category-card-product-title" href="[^"]*" data-product-title="([^"]+)">.*?</a>)',
+    r'\1<p class="category-card-price-now uniko-display-price" data-uniko-price-handle="\2">—</p>',
+    MAIN,
+    flags=re.S,
+)
+
+PICKER = """<label class="uniko-currency-picker uniko-currency-picker--compact">
+          <span class="uniko-currency-picker-label" data-i18n="currency_label">Pay in</span>
+          <select class="uniko-currency-picker-select" data-uniko-currency-select aria-label="Payment currency">
+            <option value="USD">USD ($)</option>
+            <option value="XOF">Fcfa (XOF)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="MAD">Dh (MAD)</option>
+          </select>
+        </label>"""
+
+
+def drawer_html(prefix):
+    guide = {
+        p["handle"]: {"USD": p["usd"], "XOF": p["xof"], "EUR": p["eur"], "MAD": p["mad"]}
+        for p in PRODUCTS
+    }
+    return f"""
+<script type="application/json" id="uniko-price-guide">{json.dumps(guide)}</script>
+<div class="uniko-cart-drawer" id="uniko-cart-drawer" hidden>
+  <button type="button" class="uniko-cart-backdrop" data-uniko-close-cart aria-label="Close cart"></button>
+  <aside class="uniko-cart-panel" role="dialog" aria-modal="true" aria-labelledby="uniko-cart-title">
+    <div class="uniko-cart-head">
+      <h2 id="uniko-cart-title" data-i18n="cart_title">Your cart</h2>
+      <button type="button" class="uniko-cart-close" data-uniko-close-cart aria-label="Close cart">×</button>
+    </div>
+    <div class="uniko-cart-body" data-cart-items></div>
+    <div class="uniko-cart-foot" data-cart-foot hidden>
+      <p class="uniko-cart-subtotal"><span data-i18n="cart_subtotal">Subtotal</span> <strong data-cart-subtotal>—</strong></p>
+      {PICKER}
+      <p class="uniko-cart-pay-note">Pay the same cart total in the currency you chose, plus delivery charges we confirm by email (PayPal, Orange Money, or as instructed).</p>
+      <a class="uniko-cart-checkout" href="{prefix}cart.html" data-i18n="cart_view">View cart</a>
+      <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="{prefix}checkout.html" data-i18n="cart_checkout">Checkout</a>
+    </div>
+  </aside>
+</div>
+"""
+
+
+def chrome(prefix):
+    header = rewrite(HEADER, prefix)
+    needle = '</nav>\n        <button class="icon-btn mobile-search"'
+    if needle not in header:
+        raise SystemExit("header currency slot missing")
+    header = header.replace(needle, "</nav>\n        " + PICKER + '\n        <button class="icon-btn mobile-search"', 1)
+    return header + drawer_html(prefix)
+
 
 def copy_assets():
-    if SITE.exists():
-        shutil.rmtree(SITE)
-    SITE.mkdir(parents=True)
-    shutil.copytree(ROOT / "images", SITE / "images")
+    SITE.mkdir(parents=True, exist_ok=True)
+    if not (SITE / "images").exists():
+        shutil.copytree(ROOT / "images", SITE / "images")
     posters = SITE / "images" / "posters"
     posters.mkdir(exist_ok=True)
     home = ROOT / "Home page images"
@@ -431,10 +502,10 @@ def copy_assets():
             dest_name = f'{p["handle"]}{ext}'
             shutil.copy2(source, catalog / dest_name)
             p["image"] = f"images/catalog/{dest_name}"
-    (SITE / "js").mkdir()
+    (SITE / "js").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "assets" / "uniko-i18n.js", SITE / "js" / "uniko-i18n.js")
     orders = SITE / "orders"
-    orders.mkdir()
+    orders.mkdir(exist_ok=True)
     (orders / ".htaccess").write_text("Require all denied\n", encoding="utf-8")
     (orders / ".gitkeep").write_text("", encoding="utf-8")
 
@@ -525,6 +596,113 @@ def write_js():
     });
   });
 
+  const CURRENCY_KEY = "uniko_payment_currency";
+  const ALLOWED = ["USD", "XOF", "EUR", "MAD"];
+  const getCurrency = () => {
+    const saved = localStorage.getItem(CURRENCY_KEY);
+    return ALLOWED.indexOf(saved) >= 0 ? saved : "USD";
+  };
+  const formatMoney = (amount, currency) => {
+    const n = Number(amount);
+    if (currency === "XOF") return Math.round(n).toLocaleString("fr-FR") + " Fcfa";
+    if (currency === "EUR") return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "€";
+    if (currency === "MAD") return Math.round(n) + " Dh";
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  const unitOf = (item, currency) => {
+    const map = { USD: item.usd, XOF: item.xof, EUR: item.eur, MAD: item.mad };
+    return Number(map[currency] || 0);
+  };
+  const priceGuide = (() => {
+    const el = document.getElementById("uniko-price-guide");
+    if (!el) return {};
+    try { return JSON.parse(el.textContent); } catch (e) { return {}; }
+  })();
+  const updatePriceNodes = () => {
+    const currency = getCurrency();
+    document.querySelectorAll("[data-uniko-price-handle]").forEach((node) => {
+      const row = priceGuide[node.getAttribute("data-uniko-price-handle")];
+      const qty = parseInt(node.getAttribute("data-qty") || "1", 10) || 1;
+      if (row && typeof row[currency] === "number") node.textContent = formatMoney(row[currency] * qty, currency);
+    });
+    document.querySelectorAll("[data-uniko-currency-select]").forEach((select) => {
+      if (select.value !== currency) select.value = currency;
+    });
+  };
+  const subtotalOf = (items) => items.reduce((sum, item) => sum + unitOf(item, getCurrency()) * item.qty, 0);
+
+  const changeQty = (handle, delta) => {
+    const next = readCart().flatMap((item) => {
+      if (item.handle !== handle) return [item];
+      if (delta === null) return [];
+      item.qty += delta;
+      return item.qty > 0 ? [item] : [];
+    });
+    writeCart(next);
+    renderDrawer();
+    renderCart();
+    renderCheckout();
+  };
+
+  const renderDrawer = () => {
+    const wrap = document.querySelector("[data-cart-items]");
+    const foot = document.querySelector("[data-cart-foot]");
+    const subtotal = document.querySelector("[data-cart-subtotal]");
+    if (!wrap) return;
+    const items = readCart();
+    const currency = getCurrency();
+    if (!items.length) {
+      wrap.innerHTML = '<p class="uniko-cart-empty">Your cart is empty.</p>';
+      if (foot) foot.hidden = true;
+      return;
+    }
+    if (foot) foot.hidden = false;
+    if (subtotal) subtotal.textContent = formatMoney(subtotalOf(items), currency);
+    wrap.innerHTML = items.map((item) => `
+      <article class="uniko-cart-line">
+        <a class="uniko-cart-thumb" href="${root}products/${item.handle}.html"><img src="${root}${item.image}" alt=""></a>
+        <div>
+          <a class="uniko-cart-line-title" href="${root}products/${item.handle}.html">${item.title}</a>
+          <p class="uniko-cart-line-price">${formatMoney(unitOf(item, currency) * item.qty, currency)}</p>
+          <div class="uniko-cart-line-qty">
+            <button type="button" data-drawer-dec="${item.handle}" aria-label="Decrease quantity">−</button>
+            <span>${item.qty}</span>
+            <button type="button" data-drawer-inc="${item.handle}" aria-label="Increase quantity">+</button>
+            <button type="button" class="uniko-cart-remove" data-drawer-remove="${item.handle}">Remove</button>
+          </div>
+        </div>
+      </article>`).join("");
+    wrap.querySelectorAll("[data-drawer-inc], [data-drawer-dec], [data-drawer-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const handle = btn.getAttribute("data-drawer-inc") || btn.getAttribute("data-drawer-dec") || btn.getAttribute("data-drawer-remove");
+        changeQty(handle, btn.hasAttribute("data-drawer-remove") ? null : (btn.hasAttribute("data-drawer-inc") ? 1 : -1));
+      });
+    });
+  };
+
+  const cartDrawer = document.getElementById("uniko-cart-drawer");
+  const openCart = () => {
+    renderDrawer();
+    if (!cartDrawer) return;
+    cartDrawer.hidden = false;
+    document.body.classList.add("uniko-cart-open");
+  };
+  const closeCart = () => {
+    if (!cartDrawer) return;
+    cartDrawer.hidden = true;
+    document.body.classList.remove("uniko-cart-open");
+  };
+  document.querySelectorAll("[data-uniko-close-cart]").forEach((btn) => btn.addEventListener("click", closeCart));
+  document.querySelectorAll("[data-uniko-open-cart]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      openCart();
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeCart();
+  });
+
   document.querySelectorAll("[data-add-to-cart]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -545,16 +723,15 @@ def write_js():
         qty
       });
       writeCart(items);
-      window.location.href = root + "cart.html";
+      openCart();
     });
   });
-
-  const money = (n) => "$" + n.toFixed(2);
 
   const renderCart = () => {
     const box = document.getElementById("cart-lines");
     if (!box) return;
     const items = readCart();
+    const currency = getCurrency();
     if (!items.length) {
       box.innerHTML = '<p>Your cart is empty.</p>';
       document.getElementById("cart-total").textContent = "";
@@ -565,7 +742,7 @@ def write_js():
         <img src="${root}${item.image}" alt="">
         <div>
           <h2>${item.title}</h2>
-          <p class="shop-price">${item.label}</p>
+          <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} each</p>
           <div class="cart-qty">
             <button type="button" data-cart-dec="${item.handle}">−</button>
             <span>${item.qty}</span>
@@ -573,33 +750,24 @@ def write_js():
             <button type="button" class="cart-remove" data-cart-remove="${item.handle}">Remove</button>
           </div>
         </div>
-        <strong>${money(item.usd * item.qty)}</strong>
+        <strong>${formatMoney(unitOf(item, currency) * item.qty, currency)}</strong>
       </article>`).join("");
-    const usd = items.reduce((s, i) => s + i.usd * i.qty, 0);
-    const xof = items.reduce((s, i) => s + i.xof * i.qty, 0);
-    const eur = items.reduce((s, i) => s + i.eur * i.qty, 0);
-    const mad = items.reduce((s, i) => s + i.mad * i.qty, 0);
-    document.getElementById("cart-total").textContent =
-      "Subtotal: " + money(usd) + " / " + xof.toLocaleString() + " Fcfa / " + eur.toFixed(2) + "€ / " + mad.toLocaleString() + " Dh";
+    document.getElementById("cart-total").textContent = "Subtotal: " + formatMoney(subtotalOf(items), currency);
     box.querySelectorAll("[data-cart-inc], [data-cart-dec], [data-cart-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const handle = btn.getAttribute("data-cart-inc") || btn.getAttribute("data-cart-dec") || btn.getAttribute("data-cart-remove");
-        const next = readCart().flatMap((item) => {
-          if (item.handle !== handle) return [item];
-          if (btn.hasAttribute("data-cart-remove")) return [];
-          item.qty += btn.hasAttribute("data-cart-inc") ? 1 : -1;
-          return item.qty > 0 ? [item] : [];
-        });
-        writeCart(next);
-        renderCart();
+        changeQty(handle, btn.hasAttribute("data-cart-remove") ? null : (btn.hasAttribute("data-cart-inc") ? 1 : -1));
       });
     });
   };
 
-  const summaryOf = (items) => items.map((item) =>
-    item.title + " x " + item.qty + "\n  " + item.label + "\n  Line: $" + (item.usd * item.qty).toFixed(2)
-    + " / " + (item.xof * item.qty) + " Fcfa / " + (item.eur * item.qty).toFixed(2) + "€ / " + (item.mad * item.qty) + " Dh"
-  ).join("\n\n");
+  const summaryOf = (items) => {
+    const currency = getCurrency();
+    const lines = items.map((item) =>
+      item.title + " x " + item.qty + "\n  " + formatMoney(unitOf(item, currency) * item.qty, currency) + "\n  Guide: " + item.label
+    );
+    return lines.join("\n\n") + "\n\nPay in: " + currency + "\nSubtotal: " + formatMoney(subtotalOf(items), currency);
+  };
 
   const renderCheckout = () => {
     const box = document.getElementById("checkout-summary");
@@ -609,9 +777,20 @@ def write_js():
       box.innerHTML = '<p>Your cart is empty. <a href="' + root + 'shop.html">Shop products</a></p>';
       return;
     }
-    const usd = items.reduce((s, i) => s + i.usd * i.qty, 0);
-    box.innerHTML = "<pre>" + summaryOf(items) + "\n\nUSD subtotal: $" + usd.toFixed(2) + "</pre>";
+    box.innerHTML = "<pre>" + summaryOf(items) + "\nDelivery: confirmed by email after the order.</pre>";
   };
+
+  const setCurrency = (currency) => {
+    const next = ALLOWED.indexOf(currency) >= 0 ? currency : "USD";
+    localStorage.setItem(CURRENCY_KEY, next);
+    updatePriceNodes();
+    renderDrawer();
+    renderCart();
+    renderCheckout();
+  };
+  document.querySelectorAll("[data-uniko-currency-select]").forEach((select) => {
+    select.addEventListener("change", () => setCurrency(select.value));
+  });
 
   async function sendMail(payload) {
     const endpoint = root + "send-order.php";
@@ -657,8 +836,7 @@ def write_js():
     }
     const data = Object.fromEntries(new FormData(checkout).entries());
     const orderNo = "UB" + Date.now().toString().slice(-10);
-    const usd = items.reduce((s, i) => s + i.usd * i.qty, 0);
-    const text = summaryOf(items) + "\n\nUSD subtotal: $" + usd.toFixed(2) + "\nDelivery: confirmed by email after the order.";
+    const text = summaryOf(items) + "\nDelivery: confirmed by email after the order.";
     status.hidden = false;
     status.textContent = "Sending your order…";
     status.className = "form-status";
@@ -735,6 +913,8 @@ def write_js():
   }
 
   paintCount();
+  updatePriceNodes();
+  renderDrawer();
   renderCart();
   renderCheckout();
 })();
@@ -947,7 +1127,7 @@ def main():
             encoding="utf-8",
         )
 
-    (SITE / "products").mkdir()
+    (SITE / "products").mkdir(exist_ok=True)
     aloe_raw = PRODUCT_LIQUID.split('<div class="uniko-pdp-keys"', 1)[1]
     aloe_raw = '<div class="uniko-pdp-keys"' + aloe_raw.split('<div class="uniko-pdp-sticky"', 1)[0]
     for p in PRODUCTS:
