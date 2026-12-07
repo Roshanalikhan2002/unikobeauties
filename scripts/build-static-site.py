@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import re
 import shutil
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -225,7 +226,7 @@ EXTRA_CSS = """
 .policy a { color: var(--green); font-weight: 600; }
 .shop-grid, .search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
 .shop-card { display: flex; flex-direction: column; gap: 8px; }
-.shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: contain; background: #fff; border-radius: 18px; padding: 12px; }
+.shop-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 18px; padding: 0; }
 .shop-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink); }
 .shop-price { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.45; }
 .uniko-currency-picker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: Montserrat, Arial, sans-serif; font-size: 13px; color: #1f1c19; }
@@ -235,6 +236,25 @@ EXTRA_CSS = """
 .uniko-cart-drawer[hidden] { display: none !important; }
 body.uniko-cart-open { overflow: hidden; }
 .category-card-price-now { margin-top: 6px; font-size: 13px; font-weight: 700; color: #0d3d24; }
+.category-product-item { width: 280px; }
+.category-product-visual .category-card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  padding: 0;
+}
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+}
 .shop-card .category-card-shop-btn { align-self: flex-start; }
 .form-grid, .checkout-grid { display: grid; gap: 14px; max-width: 680px; margin-top: 18px; }
 .form-grid label, .checkout-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--green); }
@@ -488,6 +508,46 @@ def chrome(prefix):
     return rewrite(HEADER, prefix) + drawer_html(prefix)
 
 
+def square_product(source, dest):
+    im = Image.open(source).convert("RGB")
+    pixels = im.load()
+    w, h = im.size
+    min_x, min_y, max_x, max_y = w, h, 0, 0
+    found = False
+    for y in range(0, h, 2):
+        for x in range(0, w, 2):
+            r, g, b = pixels[x, y]
+            if r < 246 or g < 246 or b < 246:
+                found = True
+                if x < min_x:
+                    min_x = x
+                if y < min_y:
+                    min_y = y
+                if x > max_x:
+                    max_x = x
+                if y > max_y:
+                    max_y = y
+    if not found:
+        crop = im
+    else:
+        pad = 8
+        crop = im.crop((
+            max(0, min_x - pad),
+            max(0, min_y - pad),
+            min(w, max_x + pad + 1),
+            min(h, max_y + pad + 1),
+        ))
+    side = 1100
+    fit = int(side * 0.88)
+    crop.thumbnail((fit, fit), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGB", (side, side), (255, 255, 255))
+    canvas.paste(crop, ((side - crop.width) // 2, (side - crop.height) // 2))
+    if dest.suffix.lower() in {".jpg", ".jpeg"}:
+        canvas.save(dest, quality=92, optimize=True)
+    else:
+        canvas.save(dest, optimize=True)
+
+
 def copy_assets():
     SITE.mkdir(parents=True, exist_ok=True)
     if not (SITE / "images").exists():
@@ -517,6 +577,7 @@ def copy_assets():
             ext = source.suffix.lower()
             dest_name = f'{p["handle"]}{ext}'
             shutil.copy2(source, catalog / dest_name)
+            square_product(catalog / dest_name, catalog / dest_name)
             p["image"] = f"images/catalog/{dest_name}"
     (SITE / "js").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "assets" / "uniko-i18n.js", SITE / "js" / "uniko-i18n.js")
