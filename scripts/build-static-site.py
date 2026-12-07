@@ -244,6 +244,16 @@ body.uniko-cart-open { overflow: hidden; }
 .form-grid button, .checkout-grid button, .cart-checkout {
   display: inline-block; border: 0; border-radius: 999px; padding: 12px 28px; background: var(--green); color: #fff; font-family: Montserrat, Arial, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer;
 }
+.checkout-steps { margin: 10px 0 0; padding-left: 18px; max-width: 680px; }
+.checkout-steps li { margin: 6px 0; }
+.pay-accounts { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pay-accounts legend { font-size: 13px; font-weight: 700; color: var(--green); padding: 0; }
+.pay-account { display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; row-gap: 2px; align-items: center; border: 1px solid #d9d3cc; border-radius: 14px; padding: 12px 14px; background: #fff; cursor: pointer; }
+.checkout-grid .pay-account input { width: 18px; height: 18px; margin: 0; padding: 0; grid-row: 1 / span 2; }
+.pay-account strong { font-size: 14px; }
+.pay-account span { font-weight: 600; color: #1f1c19; }
+.pay-account:has(input:checked) { border-color: #0d3d24; background: #f3f7f4; }
+.checkout-totals .is-total { margin-top: 8px; font-size: 18px; font-weight: 700; color: #0d3d24; }
 .cart-line { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .cart-line img { width: 84px; height: 104px; object-fit: cover; border-radius: 12px; background: var(--card-bg); }
 .cart-qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -636,6 +646,28 @@ def write_js():
     });
   };
   const subtotalOf = (items) => items.reduce((sum, item) => sum + unitOf(item, getCurrency()) * item.qty, 0);
+  const SHIP_USD = {
+    "Mali": 5,
+    "Burkina Faso": 6, "Senegal": 6, "Côte d'Ivoire": 6, "Guinea": 6, "Niger": 6, "Benin": 6, "Togo": 6, "Mauritania": 6,
+    "Morocco": 7,
+    "France": 8, "Belgium": 8, "Spain": 8, "Germany": 8, "Italy": 8, "Netherlands": 8, "United Kingdom": 8,
+    "United States": 10, "Canada": 10, "United Arab Emirates": 10, "Saudi Arabia": 10, "Other": 10
+  };
+  const PAY_TO = {
+    "Orange Money": "+223 90 35 85 45",
+    "Bank account": "4862 0800 2504 6856",
+    "PayPal": "amirtech754@gmail.com"
+  };
+  const shipMoney = (usd, currency) => {
+    if (currency === "XOF") return Math.round(usd * 5000 / 10.85);
+    if (currency === "EUR") return Math.round(usd * 8.9 / 10.85 * 100) / 100;
+    if (currency === "MAD") return Math.round(usd * 75 / 10.85);
+    return usd;
+  };
+  const deliveryCountry = () => {
+    const el = document.getElementById("delivery-country");
+    return el && SHIP_USD[el.value] != null ? el.value : "";
+  };
 
   const changeQty = (handle, delta) => {
     const next = readCart().flatMap((item) => {
@@ -767,12 +799,23 @@ def write_js():
     });
   };
 
-  const summaryOf = (items) => {
+  const quoteOf = (items) => {
     const currency = getCurrency();
+    const country = deliveryCountry();
+    const sub = subtotalOf(items);
+    const shipUsd = country ? SHIP_USD[country] : null;
+    const ship = shipUsd == null ? null : shipMoney(shipUsd, currency);
+    return { currency, country, sub, ship, total: ship == null ? null : sub + ship };
+  };
+
+  const summaryOf = (items) => {
+    const quote = quoteOf(items);
     const lines = items.map((item) =>
-      item.title + " x " + item.qty + "\n  " + formatMoney(unitOf(item, currency) * item.qty, currency) + "\n  Guide: " + item.label
+      item.title + " x " + item.qty + "\n  " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "\n  Guide: " + item.label
     );
-    return lines.join("\n\n") + "\n\nPay in: " + currency + "\nSubtotal: " + formatMoney(subtotalOf(items), currency);
+    let text = lines.join("\n\n") + "\n\nPay in: " + quote.currency + "\nProducts: " + formatMoney(quote.sub, quote.currency);
+    if (quote.ship == null) return text + "\nDelivery: country not selected";
+    return text + "\nDelivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "\nTotal to pay: " + formatMoney(quote.total, quote.currency);
   };
 
   const renderCheckout = () => {
@@ -783,8 +826,14 @@ def write_js():
       box.innerHTML = '<p>Your cart is empty. <a href="' + root + 'shop.html">Shop products</a></p>';
       return;
     }
-    box.innerHTML = "<pre>" + summaryOf(items) + "\nDelivery: confirmed by email after the order.</pre>";
+    const quote = quoteOf(items);
+    const rows = items.map((item) => "<p><strong>" + item.title + "</strong> × " + item.qty + " — " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "</p>").join("");
+    const totals = quote.ship == null
+      ? "<p>Choose your delivery country to see the delivery fee and the total.</p>"
+      : "<p>Products: " + formatMoney(quote.sub, quote.currency) + "</p><p>Delivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">Total to pay: " + formatMoney(quote.total, quote.currency) + "</p>";
+    box.innerHTML = rows + totals;
   };
+  document.getElementById("delivery-country")?.addEventListener("change", renderCheckout);
 
   const setCurrency = (currency) => {
     const next = ALLOWED.indexOf(currency) >= 0 ? currency : "USD";
@@ -858,14 +907,27 @@ def write_js():
     const data = Object.fromEntries(formData.entries());
     const slip = formData.get("slip");
     const file = slip && slip.size ? slip : null;
-    if (file && file.size > 1024 * 1024) {
+    if (!file || !file.size) {
+      status.hidden = false;
+      status.textContent = "Pay the total first, then upload a photo of the receipt.";
+      status.className = "form-status is-error";
+      return;
+    }
+    if (file.size > 1024 * 1024) {
       status.hidden = false;
       status.textContent = "The payment slip is too large. Use a photo or PDF under 1 MB.";
       status.className = "form-status is-error";
       return;
     }
+    const quote = quoteOf(items);
+    if (quote.ship == null) {
+      status.hidden = false;
+      status.textContent = "Choose the delivery country so the total can be calculated.";
+      status.className = "form-status is-error";
+      return;
+    }
     const orderNo = "UB" + Date.now().toString().slice(-10);
-    const text = summaryOf(items) + "\nDelivery: confirmed by email after the order.";
+    const text = summaryOf(items);
     status.hidden = false;
     status.textContent = "Sending your order…";
     status.className = "form-status";
@@ -885,8 +947,11 @@ def write_js():
           city: data.city,
           country: data.country,
           payment: data.payment,
+          paid_to: PAY_TO[data.payment] || "",
+          delivery_fee: formatMoney(quote.ship, quote.currency),
+          total_paid: formatMoney(quote.total, quote.currency),
           notes: data.notes || "",
-          payment_slip: file ? file.name : "Not attached yet",
+          payment_slip: file.name,
           order_details: text
         }
       });
@@ -986,7 +1051,7 @@ def write_js():
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem("uniko-last-order") || "null"); } catch (e) {}
     if (saved) {
-      thanks.innerHTML = "<p>Order <strong>" + saved.orderNo + "</strong> for " + saved.name + ".</p><p>A copy was sent to unikobeauties@gmail.com. We will reply with delivery charges and payment steps (PayPal, Orange Money, or another method we confirm).</p><p>After you pay, send the receipt with the button below.</p>";
+      thanks.innerHTML = "<p>Order <strong>" + saved.orderNo + "</strong> for " + saved.name + ".</p><p>We received your details and payment receipt. We will email you when the payment is confirmed and the parcel is prepared.</p><p>If the receipt photo did not go through, send it again below.</p>";
       const slipOrder = document.getElementById("slip-order");
       const slipEmail = document.getElementById("slip-email");
       if (slipOrder) slipOrder.value = saved.orderNo || "";
@@ -1118,7 +1183,7 @@ def main():
           <h1 class="page-title">Shipping</h1>
           <p>We send Uniko Beauties orders to the address you enter at checkout.</p>
           <h2>Delivery charges</h2>
-          <p>Delivery charges apply to all orders. The fee is confirmed by email after you place the order, before you pay.</p>
+          <p>Delivery is shown at checkout and depends on the country. It is never more than $10. Mali is $5, nearby West Africa is $6, Morocco is $7, Europe and the United Kingdom are $8, and other countries are $10. The checkout total is the amount to pay.</p>
           <h2>Delivery time</h2>
           <p>We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.</p>
           <h2>Tracking</h2>
@@ -1155,7 +1220,7 @@ def main():
           <h2>Orders</h2>
           <p>An order is confirmed when you receive the order email. We may cancel an order if a product is out of stock, the payment does not go through, or the details look incorrect. If we cancel, you are not charged, or any payment already taken is refunded.</p>
           <h2>Prices and payment</h2>
-          <p>The price on the product page is the product price. Delivery is extra and confirmed by email before you pay. Payment is manual: PayPal, Orange Money, or another method we confirm in the order email. Send the order number with the payment.</p>
+          <p>The checkout total is the product price plus delivery. Delivery depends on the country and is never more than $10. Payment is manual: Orange Money +223 90 35 85 45, bank account 4862 0800 2504 6856, or PayPal amirtech754@gmail.com. Pay that total yourself, then upload the receipt on the checkout page.</p>
           <h2>Delivery</h2>
           <p>Delivery charges apply to all orders. Delivery times on the site are estimates, not a guaranteed date. Risk in the parcel passes to you when the carrier marks it delivered to the address you gave.</p>
           <h2>How to use the products</h2>
@@ -1171,33 +1236,64 @@ def main():
           <h1 class="page-title">Cart</h1>
           <div id="cart-lines"></div>
           <p id="cart-total" class="cart-total"></p>
-          <p class="order-note">Delivery charges are confirmed by email after you place the order. Payment is manual (PayPal, Orange Money, or as we instruct).</p>
+          <p class="order-note">Delivery is added at checkout from your country, and it is never more than $10. You pay that total yourself, then upload the receipt.</p>
           <a class="cart-checkout" href="checkout.html">Place order</a>
         </main>"""),
         "checkout.html": ("Checkout", """<main class="page-wrap">
           <h1 class="page-title">Place your order</h1>
-          <p class="page-lead">Your name, phone, email and address are emailed to unikobeauties@gmail.com. We reply with the delivery fee and how to pay.</p>
-          <div id="checkout-summary" class="order-note"></div>
+          <p class="page-lead">This website does not take the payment. You send the total yourself, then upload the receipt.</p>
+          <ol class="checkout-steps">
+            <li>Choose the delivery country. The total appears below.</li>
+            <li>Pay that exact total by Orange Money, bank transfer, or PayPal.</li>
+            <li>Photograph the receipt and upload it here.</li>
+            <li>Press send. We check the receipt, then prepare the parcel.</li>
+          </ol>
+          <div id="checkout-summary" class="order-note checkout-totals"></div>
           <form id="checkout-form" class="checkout-grid">
+            <label>Delivery country
+              <select id="delivery-country" name="country" required>
+                <option value="" selected disabled>Select your country</option>
+                <option value="Mali">Mali — $5</option>
+                <option value="Burkina Faso">Burkina Faso — $6</option>
+                <option value="Senegal">Senegal — $6</option>
+                <option value="Côte d'Ivoire">Côte d'Ivoire — $6</option>
+                <option value="Guinea">Guinea — $6</option>
+                <option value="Niger">Niger — $6</option>
+                <option value="Benin">Benin — $6</option>
+                <option value="Togo">Togo — $6</option>
+                <option value="Mauritania">Mauritania — $6</option>
+                <option value="Morocco">Morocco — $7</option>
+                <option value="France">France — $8</option>
+                <option value="Belgium">Belgium — $8</option>
+                <option value="Spain">Spain — $8</option>
+                <option value="Germany">Germany — $8</option>
+                <option value="Italy">Italy — $8</option>
+                <option value="Netherlands">Netherlands — $8</option>
+                <option value="United Kingdom">United Kingdom — $8</option>
+                <option value="United States">United States — $10</option>
+                <option value="Canada">Canada — $10</option>
+                <option value="United Arab Emirates">United Arab Emirates — $10</option>
+                <option value="Saudi Arabia">Saudi Arabia — $10</option>
+                <option value="Other">Other countries — $10</option>
+              </select>
+            </label>
             <label>Full name<input name="name" required autocomplete="name"></label>
             <label>Email<input name="email" type="email" required autocomplete="email"></label>
             <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
             <label>Address<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
             <label>City<input name="city" required autocomplete="address-level2"></label>
-            <label>Country<input name="country" required autocomplete="country-name"></label>
-            <label>How you prefer to pay
-              <select name="payment" required>
-                <option value="PayPal">PayPal</option>
-                <option value="Orange Money">Orange Money</option>
-                <option value="Ask Uniko how to pay">Ask Uniko how to pay</option>
-              </select>
-            </label>
+            <fieldset class="pay-accounts">
+              <legend>Where to send the payment</legend>
+              <label class="pay-account"><input type="radio" name="payment" value="Orange Money" required checked><strong>Orange Money</strong><span>+223 90 35 85 45</span></label>
+              <label class="pay-account"><input type="radio" name="payment" value="Bank account"><strong>Bank account</strong><span>4862 0800 2504 6856</span></label>
+              <label class="pay-account"><input type="radio" name="payment" value="PayPal"><strong>PayPal</strong><span>amirtech754@gmail.com</span></label>
+            </fieldset>
             <label>Notes<textarea name="notes" rows="3"></textarea></label>
-            <label>Payment slip, if you already paid
-              <input name="slip" type="file" accept="image/*,.pdf">
-              <span class="field-hint">Photo or PDF of the transfer. You can also send it after the order.</span>
+            <label>Payment receipt
+              <input name="slip" type="file" accept="image/*,.pdf" required>
+              <span class="field-hint">Photo or PDF under 1 MB. This is required so we can see that you paid.</span>
             </label>
-            <button type="submit">Send order</button>
+            <button type="submit">Send order and receipt</button>
           </form>
           <p id="checkout-status" class="form-status" hidden></p>
         </main>"""),

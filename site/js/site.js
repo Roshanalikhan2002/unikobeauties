@@ -117,6 +117,28 @@
     });
   };
   const subtotalOf = (items) => items.reduce((sum, item) => sum + unitOf(item, getCurrency()) * item.qty, 0);
+  const SHIP_USD = {
+    "Mali": 5,
+    "Burkina Faso": 6, "Senegal": 6, "Côte d'Ivoire": 6, "Guinea": 6, "Niger": 6, "Benin": 6, "Togo": 6, "Mauritania": 6,
+    "Morocco": 7,
+    "France": 8, "Belgium": 8, "Spain": 8, "Germany": 8, "Italy": 8, "Netherlands": 8, "United Kingdom": 8,
+    "United States": 10, "Canada": 10, "United Arab Emirates": 10, "Saudi Arabia": 10, "Other": 10
+  };
+  const PAY_TO = {
+    "Orange Money": "+223 90 35 85 45",
+    "Bank account": "4862 0800 2504 6856",
+    "PayPal": "amirtech754@gmail.com"
+  };
+  const shipMoney = (usd, currency) => {
+    if (currency === "XOF") return Math.round(usd * 5000 / 10.85);
+    if (currency === "EUR") return Math.round(usd * 8.9 / 10.85 * 100) / 100;
+    if (currency === "MAD") return Math.round(usd * 75 / 10.85);
+    return usd;
+  };
+  const deliveryCountry = () => {
+    const el = document.getElementById("delivery-country");
+    return el && SHIP_USD[el.value] != null ? el.value : "";
+  };
 
   const changeQty = (handle, delta) => {
     const next = readCart().flatMap((item) => {
@@ -248,12 +270,23 @@
     });
   };
 
-  const summaryOf = (items) => {
+  const quoteOf = (items) => {
     const currency = getCurrency();
+    const country = deliveryCountry();
+    const sub = subtotalOf(items);
+    const shipUsd = country ? SHIP_USD[country] : null;
+    const ship = shipUsd == null ? null : shipMoney(shipUsd, currency);
+    return { currency, country, sub, ship, total: ship == null ? null : sub + ship };
+  };
+
+  const summaryOf = (items) => {
+    const quote = quoteOf(items);
     const lines = items.map((item) =>
-      item.title + " x " + item.qty + "\n  " + formatMoney(unitOf(item, currency) * item.qty, currency) + "\n  Guide: " + item.label
+      item.title + " x " + item.qty + "\n  " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "\n  Guide: " + item.label
     );
-    return lines.join("\n\n") + "\n\nPay in: " + currency + "\nSubtotal: " + formatMoney(subtotalOf(items), currency);
+    let text = lines.join("\n\n") + "\n\nPay in: " + quote.currency + "\nProducts: " + formatMoney(quote.sub, quote.currency);
+    if (quote.ship == null) return text + "\nDelivery: country not selected";
+    return text + "\nDelivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "\nTotal to pay: " + formatMoney(quote.total, quote.currency);
   };
 
   const renderCheckout = () => {
@@ -264,8 +297,14 @@
       box.innerHTML = '<p>Your cart is empty. <a href="' + root + 'shop.html">Shop products</a></p>';
       return;
     }
-    box.innerHTML = "<pre>" + summaryOf(items) + "\nDelivery: confirmed by email after the order.</pre>";
+    const quote = quoteOf(items);
+    const rows = items.map((item) => "<p><strong>" + item.title + "</strong> × " + item.qty + " — " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "</p>").join("");
+    const totals = quote.ship == null
+      ? "<p>Choose your delivery country to see the delivery fee and the total.</p>"
+      : "<p>Products: " + formatMoney(quote.sub, quote.currency) + "</p><p>Delivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">Total to pay: " + formatMoney(quote.total, quote.currency) + "</p>";
+    box.innerHTML = rows + totals;
   };
+  document.getElementById("delivery-country")?.addEventListener("change", renderCheckout);
 
   const setCurrency = (currency) => {
     const next = ALLOWED.indexOf(currency) >= 0 ? currency : "USD";
@@ -339,14 +378,27 @@
     const data = Object.fromEntries(formData.entries());
     const slip = formData.get("slip");
     const file = slip && slip.size ? slip : null;
-    if (file && file.size > 1024 * 1024) {
+    if (!file || !file.size) {
+      status.hidden = false;
+      status.textContent = "Pay the total first, then upload a photo of the receipt.";
+      status.className = "form-status is-error";
+      return;
+    }
+    if (file.size > 1024 * 1024) {
       status.hidden = false;
       status.textContent = "The payment slip is too large. Use a photo or PDF under 1 MB.";
       status.className = "form-status is-error";
       return;
     }
+    const quote = quoteOf(items);
+    if (quote.ship == null) {
+      status.hidden = false;
+      status.textContent = "Choose the delivery country so the total can be calculated.";
+      status.className = "form-status is-error";
+      return;
+    }
     const orderNo = "UB" + Date.now().toString().slice(-10);
-    const text = summaryOf(items) + "\nDelivery: confirmed by email after the order.";
+    const text = summaryOf(items);
     status.hidden = false;
     status.textContent = "Sending your order…";
     status.className = "form-status";
@@ -366,8 +418,11 @@
           city: data.city,
           country: data.country,
           payment: data.payment,
+          paid_to: PAY_TO[data.payment] || "",
+          delivery_fee: formatMoney(quote.ship, quote.currency),
+          total_paid: formatMoney(quote.total, quote.currency),
           notes: data.notes || "",
-          payment_slip: file ? file.name : "Not attached yet",
+          payment_slip: file.name,
           order_details: text
         }
       });
@@ -467,7 +522,7 @@
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem("uniko-last-order") || "null"); } catch (e) {}
     if (saved) {
-      thanks.innerHTML = "<p>Order <strong>" + saved.orderNo + "</strong> for " + saved.name + ".</p><p>A copy was sent to unikobeauties@gmail.com. We will reply with delivery charges and payment steps (PayPal, Orange Money, or another method we confirm).</p><p>After you pay, send the receipt with the button below.</p>";
+      thanks.innerHTML = "<p>Order <strong>" + saved.orderNo + "</strong> for " + saved.name + ".</p><p>We received your details and payment receipt. We will email you when the payment is confirmed and the parcel is prepared.</p><p>If the receipt photo did not go through, send it again below.</p>";
       const slipOrder = document.getElementById("slip-order");
       const slipEmail = document.getElementById("slip-email");
       if (slipOrder) slipOrder.value = saved.orderNo || "";

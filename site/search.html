@@ -2924,6 +2924,16 @@ body.uniko-cart-open { overflow: hidden; }
 .form-grid button, .checkout-grid button, .cart-checkout {
   display: inline-block; border: 0; border-radius: 999px; padding: 12px 28px; background: var(--green); color: #fff; font-family: Montserrat, Arial, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer;
 }
+.checkout-steps { margin: 10px 0 0; padding-left: 18px; max-width: 680px; }
+.checkout-steps li { margin: 6px 0; }
+.pay-accounts { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pay-accounts legend { font-size: 13px; font-weight: 700; color: var(--green); padding: 0; }
+.pay-account { display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; row-gap: 2px; align-items: center; border: 1px solid #d9d3cc; border-radius: 14px; padding: 12px 14px; background: #fff; cursor: pointer; }
+.checkout-grid .pay-account input { width: 18px; height: 18px; margin: 0; padding: 0; grid-row: 1 / span 2; }
+.pay-account strong { font-size: 14px; }
+.pay-account span { font-weight: 600; color: #1f1c19; }
+.pay-account:has(input:checked) { border-color: #0d3d24; background: #f3f7f4; }
+.checkout-totals .is-total { margin-top: 8px; font-size: 18px; font-weight: 700; color: #0d3d24; }
 .cart-line { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .cart-line img { width: 84px; height: 104px; object-fit: cover; border-radius: 12px; background: var(--card-bg); }
 .cart-qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }

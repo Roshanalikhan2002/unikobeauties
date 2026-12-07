@@ -2924,6 +2924,16 @@ body.uniko-cart-open { overflow: hidden; }
 .form-grid button, .checkout-grid button, .cart-checkout {
   display: inline-block; border: 0; border-radius: 999px; padding: 12px 28px; background: var(--green); color: #fff; font-family: Montserrat, Arial, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer;
 }
+.checkout-steps { margin: 10px 0 0; padding-left: 18px; max-width: 680px; }
+.checkout-steps li { margin: 6px 0; }
+.pay-accounts { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pay-accounts legend { font-size: 13px; font-weight: 700; color: var(--green); padding: 0; }
+.pay-account { display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; row-gap: 2px; align-items: center; border: 1px solid #d9d3cc; border-radius: 14px; padding: 12px 14px; background: #fff; cursor: pointer; }
+.checkout-grid .pay-account input { width: 18px; height: 18px; margin: 0; padding: 0; grid-row: 1 / span 2; }
+.pay-account strong { font-size: 14px; }
+.pay-account span { font-weight: 600; color: #1f1c19; }
+.pay-account:has(input:checked) { border-color: #0d3d24; background: #f3f7f4; }
+.checkout-totals .is-total { margin-top: 8px; font-size: 18px; font-weight: 700; color: #0d3d24; }
 .cart-line { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .cart-line img { width: 84px; height: 104px; object-fit: cover; border-radius: 12px; background: var(--card-bg); }
 .cart-qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -3054,7 +3064,7 @@ body.uniko-cart-open { overflow: hidden; }
           <h2>Orders</h2>
           <p>An order is confirmed when you receive the order email. We may cancel an order if a product is out of stock, the payment does not go through, or the details look incorrect. If we cancel, you are not charged, or any payment already taken is refunded.</p>
           <h2>Prices and payment</h2>
-          <p>The price on the product page is the product price. Delivery is extra and confirmed by email before you pay. Payment is manual: PayPal, Orange Money, or another method we confirm in the order email. Send the order number with the payment.</p>
+          <p>The checkout total is the product price plus delivery. Delivery depends on the country and is never more than $10. Payment is manual: Orange Money +223 90 35 85 45, bank account 4862 0800 2504 6856, or PayPal amirtech754@gmail.com. Pay that total yourself, then upload the receipt on the checkout page.</p>
           <h2>Delivery</h2>
           <p>Delivery charges apply to all orders. Delivery times on the site are estimates, not a guaranteed date. Risk in the parcel passes to you when the carrier marks it delivered to the address you gave.</p>
           <h2>How to use the products</h2>
