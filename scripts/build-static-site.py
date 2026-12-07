@@ -475,7 +475,7 @@ def drawer_html(prefix):
     <div class="uniko-cart-foot" data-cart-foot hidden>
       <p class="uniko-cart-subtotal"><span data-i18n="cart_subtotal">Subtotal</span> <strong data-cart-subtotal>—</strong></p>
       {PICKER}
-      <p class="uniko-cart-pay-note">Pay the same cart total in the currency you chose, plus delivery charges we confirm by email (PayPal, Orange Money, or as instructed).</p>
+      <p class="uniko-cart-pay-note">Delivery is added at checkout from your country (never more than $10). Pay that total yourself, then upload the receipt.</p>
       <a class="uniko-cart-checkout" href="{prefix}cart.html" data-i18n="cart_view">View cart</a>
       <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="{prefix}checkout.html" data-i18n="cart_checkout">Checkout</a>
     </div>
