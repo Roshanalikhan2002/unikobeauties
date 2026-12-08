@@ -16,7 +16,8 @@ PRODUCTS = [
         "handle": "aloe-vera-shampoo",
         "title": "Aloe vera shampoo",
         "eyebrow": "Uniko Beauties",
-        "who": "For all skin and hair types",
+        "who": "For who: Men, Women, Kids — the whole family",
+        "intro": "Shampoo for natural hair and locks",
         "size": "Size: 500 ml",
         "usd": 10.85, "xof": 5000, "eur": 8.90, "mad": 75,
         "label": "10.85$ (USD) / 5000 Fcfa / 8,90€ / 75 Dh (Moroccan)",
@@ -342,6 +343,7 @@ def product_info(p, prefix):
         "For who: Women (not for pregnant women)": "who_pregnant",
         "For who: Men, Boys": "who_men",
     }
+    intro = f'<p class="uniko-pdp-audience" data-i18n="aloe_for">{p["intro"]}</p>' if p.get("intro") else ""
     who = f'<p class="uniko-pdp-audience" data-i18n="{who_keys[p["who"]]}">{p["who"]}</p>' if p["who"] else ""
     size = f'<p class="uniko-pdp-size" data-i18n="pdp_size">{p["size"]}</p>' if p["size"] else ""
     note = f'<p class="order-note">{p["price_note"]}</p>' if p.get("price_note") else ""
@@ -369,6 +371,7 @@ def product_info(p, prefix):
       <a class="uniko-pdp-back" href="{prefix}shop.html">← <span data-i18n="pdp_back">Back to shop</span></a>
       <p class="uniko-pdp-eyebrow">{p["eyebrow"]}</p>
       <h1 class="uniko-pdp-title" data-product-title="{p["handle"]}">{p["title"]}</h1>
+      {intro}
       {who}
       <div class="uniko-pdp-rating" role="img" aria-label="5 out of 5 stars">
         <span class="uniko-pdp-stars" aria-hidden="true">★★★★★</span>
