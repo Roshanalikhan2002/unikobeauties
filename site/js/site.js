@@ -2,6 +2,10 @@
 (function () {
   const KEY = "uniko-cart";
   const root = document.body.getAttribute("data-root") || "";
+  const uiLang = () => {
+    try { return localStorage.getItem("uniko-lang") === "fr" ? "fr" : "en"; } catch (e) { return "en"; }
+  };
+  const tr = (en, fr) => uiLang() === "fr" ? fr : en;
 
   const readCart = () => {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; }
@@ -118,11 +122,11 @@
   };
   const subtotalOf = (items) => items.reduce((sum, item) => sum + unitOf(item, getCurrency()) * item.qty, 0);
   const SHIP_USD = {
-    "Mali": 5,
-    "Burkina Faso": 6, "Senegal": 6, "Côte d'Ivoire": 6, "Guinea": 6, "Niger": 6, "Benin": 6, "Togo": 6, "Mauritania": 6,
-    "Morocco": 7,
-    "France": 8, "Belgium": 8, "Spain": 8, "Germany": 8, "Italy": 8, "Netherlands": 8, "United Kingdom": 8,
-    "United States": 10, "Canada": 10, "United Arab Emirates": 10, "Saudi Arabia": 10, "Other": 10
+    "Mali": 8,
+    "Burkina Faso": 12, "Senegal": 12, "Côte d'Ivoire": 12, "Guinea": 12, "Niger": 12, "Benin": 12, "Togo": 12, "Mauritania": 12,
+    "Morocco": 14,
+    "France": 16, "Belgium": 16, "Spain": 16, "Germany": 16, "Italy": 16, "Netherlands": 16, "United Kingdom": 16,
+    "United States": 20, "Canada": 20, "United Arab Emirates": 20, "Saudi Arabia": 20, "Other": 20
   };
   const PAY_TO = {
     "Orange Money": "+223 90 35 85 45",
@@ -161,7 +165,7 @@
     const items = readCart();
     const currency = getCurrency();
     if (!items.length) {
-      wrap.innerHTML = '<p class="uniko-cart-empty">Your cart is empty.</p>';
+      wrap.innerHTML = '<p class="uniko-cart-empty">' + tr("Your cart is empty.", "Votre panier est vide.") + '</p>';
       if (foot) foot.hidden = true;
       return;
     }
@@ -177,7 +181,7 @@
             <button type="button" data-drawer-dec="${item.handle}" aria-label="Decrease quantity">−</button>
             <span>${item.qty}</span>
             <button type="button" data-drawer-inc="${item.handle}" aria-label="Increase quantity">+</button>
-            <button type="button" class="uniko-cart-remove" data-drawer-remove="${item.handle}">Remove</button>
+            <button type="button" class="uniko-cart-remove" data-drawer-remove="${item.handle}">${tr("Remove", "Retirer")}</button>
           </div>
         </div>
       </article>`).join("");
@@ -242,7 +246,7 @@
     const items = readCart();
     const currency = getCurrency();
     if (!items.length) {
-      box.innerHTML = '<p>Your cart is empty.</p>';
+      box.innerHTML = '<p>' + tr("Your cart is empty.", "Votre panier est vide.") + '</p>';
       document.getElementById("cart-total").textContent = "";
       return;
     }
@@ -251,17 +255,17 @@
         <img src="${root}${item.image}" alt="">
         <div>
           <h2>${item.title}</h2>
-          <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} each</p>
+          <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} ${tr("each", "l'unité")}</p>
           <div class="cart-qty">
             <button type="button" data-cart-dec="${item.handle}">−</button>
             <span>${item.qty}</span>
             <button type="button" data-cart-inc="${item.handle}">+</button>
-            <button type="button" class="cart-remove" data-cart-remove="${item.handle}">Remove</button>
+            <button type="button" class="cart-remove" data-cart-remove="${item.handle}">${tr("Remove", "Retirer")}</button>
           </div>
         </div>
         <strong>${formatMoney(unitOf(item, currency) * item.qty, currency)}</strong>
       </article>`).join("");
-    document.getElementById("cart-total").textContent = "Subtotal: " + formatMoney(subtotalOf(items), currency);
+    document.getElementById("cart-total").textContent = tr("Subtotal", "Sous-total") + ": " + formatMoney(subtotalOf(items), currency);
     box.querySelectorAll("[data-cart-inc], [data-cart-dec], [data-cart-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const handle = btn.getAttribute("data-cart-inc") || btn.getAttribute("data-cart-dec") || btn.getAttribute("data-cart-remove");
@@ -294,14 +298,14 @@
     if (!box) return;
     const items = readCart();
     if (!items.length) {
-      box.innerHTML = '<p>Your cart is empty. <a href="' + root + 'shop.html">Shop products</a></p>';
+      box.innerHTML = '<p>' + tr("Your cart is empty.", "Votre panier est vide.") + ' <a href="' + root + 'shop.html">' + tr("Shop products", "Voir la boutique") + '</a></p>';
       return;
     }
     const quote = quoteOf(items);
     const rows = items.map((item) => "<p><strong>" + item.title + "</strong> × " + item.qty + " — " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "</p>").join("");
     const totals = quote.ship == null
-      ? "<p>Choose your delivery country to see the delivery fee and the total.</p>"
-      : "<p>Products: " + formatMoney(quote.sub, quote.currency) + "</p><p>Delivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">Total to pay: " + formatMoney(quote.total, quote.currency) + "</p>";
+      ? "<p>" + tr("Choose your delivery country to see the delivery fee and the total.", "Choisissez le pays de livraison pour voir les frais et le total.") + "</p>"
+      : "<p>" + tr("Products", "Produits") + ": " + formatMoney(quote.sub, quote.currency) + "</p><p>" + tr("Delivery to", "Livraison vers") + " " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">" + tr("Total to pay", "Total à payer") + ": " + formatMoney(quote.total, quote.currency) + "</p>";
     box.innerHTML = rows + totals;
   };
   document.getElementById("delivery-country")?.addEventListener("change", renderCheckout);
@@ -361,7 +365,7 @@
     return { ok: true, order: payload.orderNo, via: "flowform" };
   }
 
-  const mailError = () => "We could not send the email. Please try again, or email unikobeauties@gmail.com.";
+  const mailError = () => tr("We could not send the email. Please try again, or email unikobeauties@gmail.com.", "L'e-mail n'a pas pu être envoyé. Réessayez, ou écrivez à unikobeauties@gmail.com.");
 
   const checkout = document.getElementById("checkout-form");
   checkout?.addEventListener("submit", async (event) => {
@@ -370,7 +374,7 @@
     const items = readCart();
     if (!items.length) {
       status.hidden = false;
-      status.textContent = "Add a product before placing an order.";
+      status.textContent = tr("Add a product before placing an order.", "Ajoutez un produit avant de commander.");
       status.className = "form-status is-error";
       return;
     }
@@ -380,27 +384,27 @@
     const file = slip && slip.size ? slip : null;
     if (!file || !file.size) {
       status.hidden = false;
-      status.textContent = "Pay the total first, then upload a photo of the receipt.";
+      status.textContent = tr("Pay the total first, then upload a photo of the receipt.", "Payez d'abord le total, puis téléversez une photo du reçu.");
       status.className = "form-status is-error";
       return;
     }
     if (file.size > 1024 * 1024) {
       status.hidden = false;
-      status.textContent = "The payment slip is too large. Use a photo or PDF under 1 MB.";
+      status.textContent = tr("The payment slip is too large. Use a photo or PDF under 1 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 1 Mo.");
       status.className = "form-status is-error";
       return;
     }
     const quote = quoteOf(items);
     if (quote.ship == null) {
       status.hidden = false;
-      status.textContent = "Choose the delivery country so the total can be calculated.";
+      status.textContent = tr("Choose the delivery country so the total can be calculated.", "Choisissez le pays de livraison pour calculer le total.");
       status.className = "form-status is-error";
       return;
     }
     const orderNo = "UB" + Date.now().toString().slice(-10);
     const text = summaryOf(items);
     status.hidden = false;
-    status.textContent = "Sending your order…";
+    status.textContent = tr("Sending your order…", "Envoi de la commande…");
     status.className = "form-status";
     try {
       const result = await sendMail({
@@ -442,7 +446,7 @@
     const status = document.getElementById("contact-status");
     const data = Object.fromEntries(new FormData(contact).entries());
     status.hidden = false;
-    status.textContent = "Sending…";
+    status.textContent = tr("Sending…", "Envoi…");
     status.className = "form-status";
     try {
       await sendMail({
@@ -453,7 +457,7 @@
         fields: data
       });
       contact.reset();
-      status.textContent = "Thank you. Your message has been sent.";
+      status.textContent = tr("Thank you. Your message has been sent.", "Merci. Votre message a été envoyé.");
       status.className = "form-status";
     } catch (error) {
       status.hidden = false;
@@ -471,18 +475,18 @@
     const file = formData.get("slip");
     if (!file || !file.size) {
       status.hidden = false;
-      status.textContent = "Choose the payment slip photo or PDF first.";
+      status.textContent = tr("Choose the payment slip photo or PDF first.", "Choisissez d'abord la photo ou le PDF du reçu.");
       status.className = "form-status is-error";
       return;
     }
     if (file.size > 1024 * 1024) {
       status.hidden = false;
-      status.textContent = "The payment slip is too large. Use a photo or PDF under 1 MB.";
+      status.textContent = tr("The payment slip is too large. Use a photo or PDF under 1 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 1 Mo.");
       status.className = "form-status is-error";
       return;
     }
     status.hidden = false;
-    status.textContent = "Sending your payment slip…";
+    status.textContent = tr("Sending your payment slip…", "Envoi du reçu…");
     status.className = "form-status";
     try {
       await sendMail({
@@ -500,7 +504,7 @@
       });
       slipForm.reset();
       if (data.order_number) document.getElementById("slip-order").value = data.order_number;
-      status.textContent = "Payment slip sent. We will confirm the payment by email.";
+      status.textContent = tr("Payment slip sent. We will confirm the payment by email.", "Reçu envoyé. Nous confirmerons le paiement par e-mail.");
       status.className = "form-status";
     } catch (error) {
       status.hidden = false;
@@ -518,21 +522,27 @@
   });
 
   const thanks = document.getElementById("thank-you-copy");
-  if (thanks) {
-    let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("uniko-last-order") || "null"); } catch (e) {}
-    if (saved) {
-      thanks.innerHTML = "<p>Order <strong>" + saved.orderNo + "</strong> for " + saved.name + ".</p><p>We received your details and payment receipt. We will email you when the payment is confirmed and the parcel is prepared.</p><p>If the receipt photo did not go through, send it again below.</p>";
-      const slipOrder = document.getElementById("slip-order");
-      const slipEmail = document.getElementById("slip-email");
-      if (slipOrder) slipOrder.value = saved.orderNo || "";
-      if (slipEmail && saved.email) slipEmail.value = saved.email;
-    }
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem("uniko-last-order") || "null"); } catch (e) {}
+  if (thanks && saved) {
+    const slipOrder = document.getElementById("slip-order");
+    const slipEmail = document.getElementById("slip-email");
+    if (slipOrder) slipOrder.value = saved.orderNo || "";
+    if (slipEmail && saved.email) slipEmail.value = saved.email;
   }
+  const paintThanks = () => {
+    if (!thanks || !saved) return;
+    thanks.innerHTML = "<p>" + tr("Order", "Commande") + " <strong>" + saved.orderNo + "</strong> " + tr("for", "pour") + " " + saved.name + ".</p><p>" + tr("We received your details and payment receipt. We will email you when the payment is confirmed and the parcel is prepared.", "Nous avons reçu vos informations et le reçu. Nous vous écrirons quand le paiement sera confirmé et le colis préparé.") + "</p><p>" + tr("If the receipt photo did not go through, send it again below.", "Si la photo du reçu n'est pas partie, renvoyez-la ci-dessous.") + "</p>";
+  };
 
-  paintCount();
-  updatePriceNodes();
-  renderDrawer();
-  renderCart();
-  renderCheckout();
+  const refresh = () => {
+    paintCount();
+    updatePriceNodes();
+    renderDrawer();
+    renderCart();
+    renderCheckout();
+    paintThanks();
+  };
+  refresh();
+  document.addEventListener("uniko-lang", refresh);
 })();

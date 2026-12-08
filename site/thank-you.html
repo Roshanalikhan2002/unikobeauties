@@ -2905,7 +2905,7 @@
 .policy a { color: var(--green); font-weight: 600; }
 .shop-grid, .search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
 .shop-card { display: flex; flex-direction: column; gap: 8px; }
-.shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: contain; background: #fff; border-radius: 18px; padding: 12px; }
+.shop-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 18px; padding: 0; }
 .shop-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink); }
 .shop-price { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.45; }
 .uniko-currency-picker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: Montserrat, Arial, sans-serif; font-size: 13px; color: #1f1c19; }
@@ -2915,6 +2915,25 @@
 .uniko-cart-drawer[hidden] { display: none !important; }
 body.uniko-cart-open { overflow: hidden; }
 .category-card-price-now { margin-top: 6px; font-size: 13px; font-weight: 700; color: #0d3d24; }
+.category-product-item { width: 280px; }
+.category-product-visual .category-card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  padding: 0;
+}
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+}
 .shop-card .category-card-shop-btn { align-self: flex-start; }
 .form-grid, .checkout-grid { display: grid; gap: 14px; max-width: 680px; margin-top: 18px; }
 .form-grid label, .checkout-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--green); }
@@ -3048,7 +3067,7 @@ body.uniko-cart-open { overflow: hidden; }
             <option value="MAD">Dh (MAD)</option>
           </select>
         </label>
-      <p class="uniko-cart-pay-note">Delivery is added at checkout from your country (never more than $10). Pay that total yourself, then upload the receipt.</p>
+      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is never more than $20. You pay that total yourself, then upload the receipt.</p>
       <a class="uniko-cart-checkout" href="cart.html" data-i18n="cart_view">View cart</a>
       <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="checkout.html" data-i18n="cart_checkout">Checkout</a>
     </div>
@@ -3056,18 +3075,18 @@ body.uniko-cart-open { overflow: hidden; }
 </div>
 
 <main class="page-wrap">
-          <h1 class="page-title">Order sent</h1>
-          <div id="thank-you-copy" class="order-note"><p>Thank you. If this page was opened directly, go back to the shop and place the order from checkout.</p></div>
-          <h2 class="page-title" style="font-size:28px;margin-top:28px">Send payment slip</h2>
-          <p class="page-lead">After you pay, send a photo of the receipt so we can see the order is paid.</p>
+          <h1 class="page-title" data-i18n="ty_h1">Order sent</h1>
+          <div id="thank-you-copy" class="order-note"><p data-i18n="ty_fallback">Thank you. If this page was opened directly, go back to the shop and place the order from checkout.</p></div>
+          <h2 class="page-title" style="font-size:28px;margin-top:28px" data-i18n="ty_slip_h">Send payment slip</h2>
+          <p class="page-lead" data-i18n="ty_slip_lead">After you pay, send a photo of the receipt so we can see the order is paid.</p>
           <form id="slip-form" class="checkout-grid">
-            <label>Order number<input id="slip-order" name="order_number" required></label>
-            <label>Your email<input id="slip-email" name="email" type="email" required></label>
-            <label>Payment slip<input name="slip" type="file" accept="image/*,.pdf" required></label>
-            <button type="submit">Send payment slip</button>
+            <label><span data-i18n="ty_order">Order number</span><input id="slip-order" name="order_number" required></label>
+            <label><span data-i18n="ty_email">Your email</span><input id="slip-email" name="email" type="email" required></label>
+            <label><span data-i18n="ty_slip">Payment slip</span><input name="slip" type="file" accept="image/*,.pdf" required></label>
+            <button type="submit" data-i18n="ty_send">Send payment slip</button>
           </form>
           <p id="slip-status" class="form-status" hidden></p>
-          <p><a href="index.html">Back home</a></p>
+          <p><a href="index.html" data-i18n="ty_home">Back home</a></p>
         </main>
 <footer class="site-footer" id="pied-de-page">
     <div class="footer-grid">

@@ -331,8 +331,15 @@ def clean_section(text, title, image):
 
 def product_info(p, prefix):
     k = p["keys"]
-    who = f'<p class="uniko-pdp-audience">{p["who"]}</p>' if p["who"] else ""
-    size = f'<p class="uniko-pdp-size">{p["size"]}</p>' if p["size"] else ""
+    who_keys = {
+        "For all skin and hair types": "who_all",
+        "For who: Women, Girls": "who_women",
+        "For who: Men, Women, Kids — the whole family": "who_family",
+        "For who: Women (not for pregnant women)": "who_pregnant",
+        "For who: Men, Boys": "who_men",
+    }
+    who = f'<p class="uniko-pdp-audience" data-i18n="{who_keys[p["who"]]}">{p["who"]}</p>' if p["who"] else ""
+    size = f'<p class="uniko-pdp-size" data-i18n="pdp_size">{p["size"]}</p>' if p["size"] else ""
     note = f'<p class="order-note">{p["price_note"]}</p>' if p.get("price_note") else ""
     img = prefix + p["image"]
     return f"""
@@ -344,10 +351,6 @@ def product_info(p, prefix):
       <div class="uniko-pdp-rating" role="img" aria-label="5 out of 5 stars">
         <span class="uniko-pdp-stars" aria-hidden="true">★★★★★</span>
         <span class="uniko-pdp-rating-val">5.0</span>
-      </div>
-      <div class="uniko-pdp-lead">
-        <p data-i18n="{k[0]}">{p["desc_en"]}</p>
-        <p class="uniko-pdp-lead-fr" lang="fr" data-i18n="{k[1]}">{p["desc_fr"]}</p>
       </div>
       {size}
       <div class="uniko-pdp-price-block">
@@ -361,7 +364,7 @@ def product_info(p, prefix):
           </select>
         </label>
         <p class="uniko-display-price uniko-pdp-price" data-uniko-price-handle="{p["handle"]}" data-pdp-current-price>—</p>
-        <p class="uniko-manual-pay-note">Product prices are not shown at checkout. Pay manually the same total as in your cart (in the currency you chose), plus any delivery charges shown at checkout (PayPal, Orange Money, or as instructed). Send your order number with payment.</p>
+        <p class="uniko-manual-pay-note" data-i18n="manual_pay_note">Pay the checkout total yourself. Delivery depends on the country and is never more than $20. Then upload your receipt.</p>
       </div>
       {note}
       <form class="uniko-pdp-form" data-add-to-cart data-handle="{p["handle"]}" data-title="{p["title"]}" data-usd="{p["usd"]}" data-xof="{p["xof"]}" data-eur="{p["eur"]}" data-mad="{p["mad"]}" data-label="{p["label"]}" data-image="{p["image"]}">
@@ -377,7 +380,7 @@ def product_info(p, prefix):
       <div class="uniko-pdp-accordions">
         <details class="uniko-pdp-acc" open>
           <summary data-i18n="pdp_acc_certs">Certifications</summary>
-          <div class="uniko-pdp-acc-body"><p>Animal test-free and vegan formulas. Sulfate, silicone and paraben free botanical care.</p></div>
+          <div class="uniko-pdp-acc-body"><p data-i18n="pdp_certs_body">Animal test-free and vegan formulas. Sulfate, silicone and paraben free botanical care.</p></div>
         </details>
         <details class="uniko-pdp-acc">
           <summary data-i18n="pdp_acc_how">How to use</summary>
@@ -495,7 +498,7 @@ def drawer_html(prefix):
     <div class="uniko-cart-foot" data-cart-foot hidden>
       <p class="uniko-cart-subtotal"><span data-i18n="cart_subtotal">Subtotal</span> <strong data-cart-subtotal>—</strong></p>
       {PICKER}
-      <p class="uniko-cart-pay-note">Delivery is added at checkout from your country (never more than $10). Pay that total yourself, then upload the receipt.</p>
+      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is never more than $20. You pay that total yourself, then upload the receipt.</p>
       <a class="uniko-cart-checkout" href="{prefix}cart.html" data-i18n="cart_view">View cart</a>
       <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="{prefix}checkout.html" data-i18n="cart_checkout">Checkout</a>
     </div>
@@ -592,6 +595,10 @@ def write_js():
 (function () {
   const KEY = "uniko-cart";
   const root = document.body.getAttribute("data-root") || "";
+  const uiLang = () => {
+    try { return localStorage.getItem("uniko-lang") === "fr" ? "fr" : "en"; } catch (e) { return "en"; }
+  };
+  const tr = (en, fr) => uiLang() === "fr" ? fr : en;
 
   const readCart = () => {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; }
@@ -708,11 +715,11 @@ def write_js():
   };
   const subtotalOf = (items) => items.reduce((sum, item) => sum + unitOf(item, getCurrency()) * item.qty, 0);
   const SHIP_USD = {
-    "Mali": 5,
-    "Burkina Faso": 6, "Senegal": 6, "Côte d'Ivoire": 6, "Guinea": 6, "Niger": 6, "Benin": 6, "Togo": 6, "Mauritania": 6,
-    "Morocco": 7,
-    "France": 8, "Belgium": 8, "Spain": 8, "Germany": 8, "Italy": 8, "Netherlands": 8, "United Kingdom": 8,
-    "United States": 10, "Canada": 10, "United Arab Emirates": 10, "Saudi Arabia": 10, "Other": 10
+    "Mali": 8,
+    "Burkina Faso": 12, "Senegal": 12, "Côte d'Ivoire": 12, "Guinea": 12, "Niger": 12, "Benin": 12, "Togo": 12, "Mauritania": 12,
+    "Morocco": 14,
+    "France": 16, "Belgium": 16, "Spain": 16, "Germany": 16, "Italy": 16, "Netherlands": 16, "United Kingdom": 16,
+    "United States": 20, "Canada": 20, "United Arab Emirates": 20, "Saudi Arabia": 20, "Other": 20
   };
   const PAY_TO = {
     "Orange Money": "+223 90 35 85 45",
@@ -751,7 +758,7 @@ def write_js():
     const items = readCart();
     const currency = getCurrency();
     if (!items.length) {
-      wrap.innerHTML = '<p class="uniko-cart-empty">Your cart is empty.</p>';
+      wrap.innerHTML = '<p class="uniko-cart-empty">' + tr("Your cart is empty.", "Votre panier est vide.") + '</p>';
       if (foot) foot.hidden = true;
       return;
     }
@@ -767,7 +774,7 @@ def write_js():
             <button type="button" data-drawer-dec="${item.handle}" aria-label="Decrease quantity">−</button>
             <span>${item.qty}</span>
             <button type="button" data-drawer-inc="${item.handle}" aria-label="Increase quantity">+</button>
-            <button type="button" class="uniko-cart-remove" data-drawer-remove="${item.handle}">Remove</button>
+            <button type="button" class="uniko-cart-remove" data-drawer-remove="${item.handle}">${tr("Remove", "Retirer")}</button>
           </div>
         </div>
       </article>`).join("");
@@ -832,7 +839,7 @@ def write_js():
     const items = readCart();
     const currency = getCurrency();
     if (!items.length) {
-      box.innerHTML = '<p>Your cart is empty.</p>';
+      box.innerHTML = '<p>' + tr("Your cart is empty.", "Votre panier est vide.") + '</p>';
       document.getElementById("cart-total").textContent = "";
       return;
     }
@@ -841,17 +848,17 @@ def write_js():
         <img src="${root}${item.image}" alt="">
         <div>
           <h2>${item.title}</h2>
-          <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} each</p>
+          <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} ${tr("each", "l'unité")}</p>
           <div class="cart-qty">
             <button type="button" data-cart-dec="${item.handle}">−</button>
             <span>${item.qty}</span>
             <button type="button" data-cart-inc="${item.handle}">+</button>
-            <button type="button" class="cart-remove" data-cart-remove="${item.handle}">Remove</button>
+            <button type="button" class="cart-remove" data-cart-remove="${item.handle}">${tr("Remove", "Retirer")}</button>
           </div>
         </div>
         <strong>${formatMoney(unitOf(item, currency) * item.qty, currency)}</strong>
       </article>`).join("");
-    document.getElementById("cart-total").textContent = "Subtotal: " + formatMoney(subtotalOf(items), currency);
+    document.getElementById("cart-total").textContent = tr("Subtotal", "Sous-total") + ": " + formatMoney(subtotalOf(items), currency);
     box.querySelectorAll("[data-cart-inc], [data-cart-dec], [data-cart-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const handle = btn.getAttribute("data-cart-inc") || btn.getAttribute("data-cart-dec") || btn.getAttribute("data-cart-remove");
@@ -884,14 +891,14 @@ def write_js():
     if (!box) return;
     const items = readCart();
     if (!items.length) {
-      box.innerHTML = '<p>Your cart is empty. <a href="' + root + 'shop.html">Shop products</a></p>';
+      box.innerHTML = '<p>' + tr("Your cart is empty.", "Votre panier est vide.") + ' <a href="' + root + 'shop.html">' + tr("Shop products", "Voir la boutique") + '</a></p>';
       return;
     }
     const quote = quoteOf(items);
     const rows = items.map((item) => "<p><strong>" + item.title + "</strong> × " + item.qty + " — " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "</p>").join("");
     const totals = quote.ship == null
-      ? "<p>Choose your delivery country to see the delivery fee and the total.</p>"
-      : "<p>Products: " + formatMoney(quote.sub, quote.currency) + "</p><p>Delivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">Total to pay: " + formatMoney(quote.total, quote.currency) + "</p>";
+      ? "<p>" + tr("Choose your delivery country to see the delivery fee and the total.", "Choisissez le pays de livraison pour voir les frais et le total.") + "</p>"
+      : "<p>" + tr("Products", "Produits") + ": " + formatMoney(quote.sub, quote.currency) + "</p><p>" + tr("Delivery to", "Livraison vers") + " " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">" + tr("Total to pay", "Total à payer") + ": " + formatMoney(quote.total, quote.currency) + "</p>";
     box.innerHTML = rows + totals;
   };
   document.getElementById("delivery-country")?.addEventListener("change", renderCheckout);
@@ -951,7 +958,7 @@ def write_js():
     return { ok: true, order: payload.orderNo, via: "flowform" };
   }
 
-  const mailError = () => "We could not send the email. Please try again, or email unikobeauties@gmail.com.";
+  const mailError = () => tr("We could not send the email. Please try again, or email unikobeauties@gmail.com.", "L'e-mail n'a pas pu être envoyé. Réessayez, ou écrivez à unikobeauties@gmail.com.");
 
   const checkout = document.getElementById("checkout-form");
   checkout?.addEventListener("submit", async (event) => {
@@ -960,7 +967,7 @@ def write_js():
     const items = readCart();
     if (!items.length) {
       status.hidden = false;
-      status.textContent = "Add a product before placing an order.";
+      status.textContent = tr("Add a product before placing an order.", "Ajoutez un produit avant de commander.");
       status.className = "form-status is-error";
       return;
     }
@@ -970,27 +977,27 @@ def write_js():
     const file = slip && slip.size ? slip : null;
     if (!file || !file.size) {
       status.hidden = false;
-      status.textContent = "Pay the total first, then upload a photo of the receipt.";
+      status.textContent = tr("Pay the total first, then upload a photo of the receipt.", "Payez d'abord le total, puis téléversez une photo du reçu.");
       status.className = "form-status is-error";
       return;
     }
     if (file.size > 1024 * 1024) {
       status.hidden = false;
-      status.textContent = "The payment slip is too large. Use a photo or PDF under 1 MB.";
+      status.textContent = tr("The payment slip is too large. Use a photo or PDF under 1 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 1 Mo.");
       status.className = "form-status is-error";
       return;
     }
     const quote = quoteOf(items);
     if (quote.ship == null) {
       status.hidden = false;
-      status.textContent = "Choose the delivery country so the total can be calculated.";
+      status.textContent = tr("Choose the delivery country so the total can be calculated.", "Choisissez le pays de livraison pour calculer le total.");
       status.className = "form-status is-error";
       return;
     }
     const orderNo = "UB" + Date.now().toString().slice(-10);
     const text = summaryOf(items);
     status.hidden = false;
-    status.textContent = "Sending your order…";
+    status.textContent = tr("Sending your order…", "Envoi de la commande…");
     status.className = "form-status";
     try {
       const result = await sendMail({
@@ -1032,7 +1039,7 @@ def write_js():
     const status = document.getElementById("contact-status");
     const data = Object.fromEntries(new FormData(contact).entries());
     status.hidden = false;
-    status.textContent = "Sending…";
+    status.textContent = tr("Sending…", "Envoi…");
     status.className = "form-status";
     try {
       await sendMail({
@@ -1043,7 +1050,7 @@ def write_js():
         fields: data
       });
       contact.reset();
-      status.textContent = "Thank you. Your message has been sent.";
+      status.textContent = tr("Thank you. Your message has been sent.", "Merci. Votre message a été envoyé.");
       status.className = "form-status";
     } catch (error) {
       status.hidden = false;
@@ -1061,18 +1068,18 @@ def write_js():
     const file = formData.get("slip");
     if (!file || !file.size) {
       status.hidden = false;
-      status.textContent = "Choose the payment slip photo or PDF first.";
+      status.textContent = tr("Choose the payment slip photo or PDF first.", "Choisissez d'abord la photo ou le PDF du reçu.");
       status.className = "form-status is-error";
       return;
     }
     if (file.size > 1024 * 1024) {
       status.hidden = false;
-      status.textContent = "The payment slip is too large. Use a photo or PDF under 1 MB.";
+      status.textContent = tr("The payment slip is too large. Use a photo or PDF under 1 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 1 Mo.");
       status.className = "form-status is-error";
       return;
     }
     status.hidden = false;
-    status.textContent = "Sending your payment slip…";
+    status.textContent = tr("Sending your payment slip…", "Envoi du reçu…");
     status.className = "form-status";
     try {
       await sendMail({
@@ -1090,7 +1097,7 @@ def write_js():
       });
       slipForm.reset();
       if (data.order_number) document.getElementById("slip-order").value = data.order_number;
-      status.textContent = "Payment slip sent. We will confirm the payment by email.";
+      status.textContent = tr("Payment slip sent. We will confirm the payment by email.", "Reçu envoyé. Nous confirmerons le paiement par e-mail.");
       status.className = "form-status";
     } catch (error) {
       status.hidden = false;
@@ -1108,23 +1115,29 @@ def write_js():
   });
 
   const thanks = document.getElementById("thank-you-copy");
-  if (thanks) {
-    let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("uniko-last-order") || "null"); } catch (e) {}
-    if (saved) {
-      thanks.innerHTML = "<p>Order <strong>" + saved.orderNo + "</strong> for " + saved.name + ".</p><p>We received your details and payment receipt. We will email you when the payment is confirmed and the parcel is prepared.</p><p>If the receipt photo did not go through, send it again below.</p>";
-      const slipOrder = document.getElementById("slip-order");
-      const slipEmail = document.getElementById("slip-email");
-      if (slipOrder) slipOrder.value = saved.orderNo || "";
-      if (slipEmail && saved.email) slipEmail.value = saved.email;
-    }
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem("uniko-last-order") || "null"); } catch (e) {}
+  if (thanks && saved) {
+    const slipOrder = document.getElementById("slip-order");
+    const slipEmail = document.getElementById("slip-email");
+    if (slipOrder) slipOrder.value = saved.orderNo || "";
+    if (slipEmail && saved.email) slipEmail.value = saved.email;
   }
+  const paintThanks = () => {
+    if (!thanks || !saved) return;
+    thanks.innerHTML = "<p>" + tr("Order", "Commande") + " <strong>" + saved.orderNo + "</strong> " + tr("for", "pour") + " " + saved.name + ".</p><p>" + tr("We received your details and payment receipt. We will email you when the payment is confirmed and the parcel is prepared.", "Nous avons reçu vos informations et le reçu. Nous vous écrirons quand le paiement sera confirmé et le colis préparé.") + "</p><p>" + tr("If the receipt photo did not go through, send it again below.", "Si la photo du reçu n'est pas partie, renvoyez-la ci-dessous.") + "</p>";
+  };
 
-  paintCount();
-  updatePriceNodes();
-  renderDrawer();
-  renderCart();
-  renderCheckout();
+  const refresh = () => {
+    paintCount();
+    updatePriceNodes();
+    renderDrawer();
+    renderCart();
+    renderCheckout();
+    paintThanks();
+  };
+  refresh();
+  document.addEventListener("uniko-lang", refresh);
 })();
 """, encoding="utf-8")
 
@@ -1214,17 +1227,17 @@ def main():
     (SITE / "index.html").write_text(home, encoding="utf-8")
 
     pages = {
-        "shop.html": ("Shop", f'<main class="page-wrap"><h1 class="page-title">Shop natural products</h1><div class="shop-grid">{shop_cards("")}</div></main>'),
-        "search.html": ("Search", f'<main class="page-wrap"><h1 class="page-title">Search</h1><div class="search-box"><input id="site-search" type="search" placeholder="Search products" aria-label="Search products"></div><div class="search-grid shop-grid">{shop_cards("")}</div></main>'),
+        "shop.html": ("Shop", f'<main class="page-wrap"><h1 class="page-title" data-i18n="shop_h1">Shop natural products</h1><div class="shop-grid">{shop_cards("")}</div></main>'),
+        "search.html": ("Search", f'<main class="page-wrap"><h1 class="page-title" data-i18n="search_h1">Search</h1><div class="search-box"><input id="site-search" type="search" placeholder="Search products" aria-label="Search products" data-i18n-placeholder="page_search_ph" data-i18n-aria="page_search_label"></div><div class="search-grid shop-grid">{shop_cards("")}</div></main>'),
         "about.html": ("About", """<main class="page-wrap policy">
-          <h1 class="page-title">About Uniko Beauties</h1>
-          <p>Uniko Beauties is botanical hair, face, beard and body care built around aloe vera and plant butters. The range includes YIRI Soap, Facial Spray, Rajel Beard Spray, Hair Milk Goldy Treasure, Queeny Lotion, Mask Pouss+ 2 in 1, Detangling cream, Xtremely Pretty Spray, Aloe vera shampoo and Moisturizing Balm.</p>
-          <p>Formulas are made without sulfates, silicones and parabens. Always read the product page: some rituals are for the whole family, some are for women and girls, Rajel Beard Spray is for men and boys, and Queeny Lotion is not for pregnant women.</p>
-          <p>Questions: <a href="mailto:unikobeauties@gmail.com">unikobeauties@gmail.com</a> or <a href="https://wa.me/22390358545">+223 90 35 85 45</a>.</p>
+          <h1 class="page-title" data-i18n="about_h1">About Uniko Beauties</h1>
+          <p data-i18n="about_p1">Uniko Beauties is botanical hair, face, beard and body care built around aloe vera and plant butters. The range includes YIRI Soap, Facial Spray, Rajel Beard Spray, Hair Milk Goldy Treasure, Queeny Lotion, Mask Pouss+ 2 in 1, Detangling cream, Xtremely Pretty Spray, Aloe vera shampoo and Moisturizing Balm.</p>
+          <p data-i18n="about_p2">Formulas are made without sulfates, silicones and parabens. Always read the product page: some rituals are for the whole family, some are for women and girls, Rajel Beard Spray is for men and boys, and Queeny Lotion is not for pregnant women.</p>
+          <p><span data-i18n="about_q">Questions:</span> <a href="mailto:unikobeauties@gmail.com">unikobeauties@gmail.com</a> <span data-i18n="about_or">or</span> <a href="https://wa.me/22390358545">+223 90 35 85 45</a>.</p>
           <div class="about-photos">
-            <img src="images/sustainability-impact-hd.jpg" alt="Botanical leaves and aloe">
-            <img src="images/orbit/organic-aloe-pot.jpg" alt="Aloe vera plant">
-            <img src="images/orbit/organic-wet-leaves.jpg" alt="Fresh aloe leaves">
+            <img src="images/sustainability-impact-hd.jpg" alt="Botanical leaves and aloe" data-i18n-alt="about_alt1">
+            <img src="images/orbit/organic-aloe-pot.jpg" alt="Aloe vera plant" data-i18n-alt="about_alt2">
+            <img src="images/orbit/organic-wet-leaves.jpg" alt="Fresh aloe leaves" data-i18n-alt="about_alt3">
           </div>
         </main>"""),
         "contact.html": ("Contact", """<main class="page-wrap policy">
@@ -1232,145 +1245,145 @@ def main():
           <p data-i18n="contact_intro">Write to us about an order, a product or a return. We reply by email.</p>
           <p><a href="mailto:unikobeauties@gmail.com">unikobeauties@gmail.com</a><br><a href="https://wa.me/22390358545">+223 90 35 85 45</a></p>
           <form id="contact-form" class="form-grid">
-            <label>Name<input name="name" required autocomplete="name"></label>
-            <label>Email<input name="email" type="email" required autocomplete="email"></label>
-            <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-            <label>Message<textarea name="message" rows="6" required></textarea></label>
-            <button type="submit">Send</button>
+            <label><span data-i18n="fld_name">Name</span><input name="name" required autocomplete="name"></label>
+            <label><span data-i18n="fld_email">Email</span><input name="email" type="email" required autocomplete="email"></label>
+            <label><span data-i18n="fld_phone">Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label><span data-i18n="fld_message">Message</span><textarea name="message" rows="6" required></textarea></label>
+            <button type="submit" data-i18n="contact_send">Send</button>
           </form>
           <p id="contact-status" class="form-status" hidden></p>
         </main>"""),
         "shipping.html": ("Shipping", """<main class="page-wrap policy">
-          <h1 class="page-title">Shipping</h1>
-          <p>We send Uniko Beauties orders to the address you enter at checkout.</p>
-          <h2>Delivery charges</h2>
-          <p>Delivery is shown at checkout and depends on the country. It is never more than $10. Mali is $5, nearby West Africa is $6, Morocco is $7, Europe and the United Kingdom are $8, and other countries are $10. The checkout total is the amount to pay.</p>
-          <h2>Delivery time</h2>
-          <p>We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.</p>
-          <h2>Tracking</h2>
-          <p>When the carrier gives a tracking number, it is sent to the email on the order.</p>
-          <h2>Address</h2>
-          <p>Check the name, phone and address before you place the order. If a parcel comes back because the address was wrong, a new delivery fee can apply.</p>
-          <h2>Damaged or missing</h2>
-          <p>If the parcel arrives damaged, leaking, or with the wrong product, contact us within 2 days with your order number and photos. We replace it or refund it.</p>
-          <p><a href="returns.html">Returns &amp; refunds</a></p>
+          <h1 class="page-title" data-i18n="ship_h1">Shipping</h1>
+          <p data-i18n="ship_intro">We send Uniko Beauties orders to the address you enter at checkout.</p>
+          <h2 data-i18n="ship_h_charges">Delivery charges</h2>
+          <p data-i18n="ship_charges">Delivery is shown at checkout and depends on the country. It is never more than $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. The checkout total is the amount to pay.</p>
+          <h2 data-i18n="ship_h_time">Delivery time</h2>
+          <p data-i18n="ship_time">We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.</p>
+          <h2 data-i18n="ship_h_track">Tracking</h2>
+          <p data-i18n="ship_track">When the carrier gives a tracking number, it is sent to the email on the order.</p>
+          <h2 data-i18n="ship_h_address">Address</h2>
+          <p data-i18n="ship_address">Check the name, phone and address before you place the order. If a parcel comes back because the address was wrong, a new delivery fee can apply.</p>
+          <h2 data-i18n="ship_h_damage">Damaged or missing</h2>
+          <p data-i18n="ship_damage">If the parcel arrives damaged, leaking, or with the wrong product, contact us within 2 days with your order number and photos. We replace it or refund it.</p>
+          <p><a href="returns.html" data-i18n="ship_returns_link">Returns &amp; refunds</a></p>
         </main>"""),
         "returns.html": ("Returns", """<main class="page-wrap policy">
-          <h1 class="page-title">Returns &amp; refunds</h1>
-          <p>If an Uniko Beauties order is not right, you can ask for a return within the time below. Write to us before you send anything back.</p>
-          <h2>Time limit</h2>
-          <p>You have 14 days from the day the order arrives to request a return.</p>
-          <h2>What we accept</h2>
-          <p>The product must be unused and unopened, in its original packaging, with the seal intact. Include your order number.</p>
-          <h2>What we cannot take back</h2>
-          <p>Opened or used hair, face, beard and body products cannot be returned, for hygiene. A product damaged by use after opening is not refunded.</p>
-          <h2>Damaged or wrong item</h2>
-          <p>If the parcel arrives damaged or leaking, or the product is not what you ordered, contact us within 2 days with your order number and photos. We replace the item or refund it, and we cover the return.</p>
-          <h2>How to ask for a return</h2>
-          <p>Send your order number by email or WhatsApp. We confirm whether the return is accepted and tell you the next step. Do not post the parcel until we confirm.</p>
+          <h1 class="page-title" data-i18n="ret_h1">Returns &amp; refunds</h1>
+          <p data-i18n="ret_intro">If an Uniko Beauties order is not right, you can ask for a return within the time below. Write to us before you send anything back.</p>
+          <h2 data-i18n="ret_h_time">Time limit</h2>
+          <p data-i18n="ret_time">You have 14 days from the day the order arrives to request a return.</p>
+          <h2 data-i18n="ret_h_accept">What we accept</h2>
+          <p data-i18n="ret_accept">The product must be unused and unopened, in its original packaging, with the seal intact. Include your order number.</p>
+          <h2 data-i18n="ret_h_no">What we cannot take back</h2>
+          <p data-i18n="ret_no">Opened or used hair, face, beard and body products cannot be returned, for hygiene. A product damaged by use after opening is not refunded.</p>
+          <h2 data-i18n="ret_h_damage">Damaged or wrong item</h2>
+          <p data-i18n="ret_damage">If the parcel arrives damaged or leaking, or the product is not what you ordered, contact us within 2 days with your order number and photos. We replace the item or refund it, and we cover the return.</p>
+          <h2 data-i18n="ret_h_how">How to ask for a return</h2>
+          <p data-i18n="ret_how">Send your order number by email or WhatsApp. We confirm whether the return is accepted and tell you the next step. Do not post the parcel until we confirm.</p>
           <p><a href="mailto:unikobeauties@gmail.com">unikobeauties@gmail.com</a> · <a href="https://wa.me/22390358545">+223 90 35 85 45</a></p>
-          <h2>Refunds</h2>
-          <p>After we receive and check the return, the refund goes back to the original payment method within 14 days. Delivery fees you paid are refunded only when the mistake is ours. Return postage is yours to pay, unless the item is damaged, wrong or faulty.</p>
+          <h2 data-i18n="ret_h_refund">Refunds</h2>
+          <p data-i18n="ret_refund">After we receive and check the return, the refund goes back to the original payment method within 14 days. Delivery fees you paid are refunded only when the mistake is ours. Return postage is yours to pay, unless the item is damaged, wrong or faulty.</p>
         </main>"""),
         "terms.html": ("Terms", """<main class="page-wrap policy">
-          <h1 class="page-title">Terms of service</h1>
-          <p>Last updated 25 November 2026.</p>
-          <p>These terms cover shopping on the Uniko Beauties website. By placing an order, you agree to them.</p>
-          <h2>The store</h2>
-          <p>Uniko Beauties sells botanical hair, face, beard and body products. Questions go to <a href="mailto:unikobeauties@gmail.com">unikobeauties@gmail.com</a> or <a href="https://wa.me/22390358545">+223 90 35 85 45</a>.</p>
-          <h2>Orders</h2>
-          <p>An order is confirmed when you receive the order email. We may cancel an order if a product is out of stock, the payment does not go through, or the details look incorrect. If we cancel, you are not charged, or any payment already taken is refunded.</p>
-          <h2>Prices and payment</h2>
-          <p>The checkout total is the product price plus delivery. Delivery depends on the country and is never more than $10. Payment is manual: Orange Money +223 90 35 85 45, bank account 4862 0800 2504 6856, or PayPal amirtech754@gmail.com. Pay that total yourself, then upload the receipt on the checkout page.</p>
-          <h2>Delivery</h2>
-          <p>Delivery charges apply to all orders. Delivery times on the site are estimates, not a guaranteed date. Risk in the parcel passes to you when the carrier marks it delivered to the address you gave.</p>
-          <h2>How to use the products</h2>
-          <p>Read the product page before use. These products are cosmetics, not medicine. Stop using a product if your skin reacts, and contact us. Queeny Lotion is not for pregnant women.</p>
-          <h2>Returns</h2>
-          <p>Returns and refunds follow the <a href="returns.html">returns page</a>. Opened or used products are not taken back, except when the item arrives damaged, wrong or faulty.</p>
-          <h2>The website</h2>
-          <p>Photos, text and the Uniko Beauties name on this site belong to us. You may not copy them for your own shop.</p>
-          <h2>Limits</h2>
-          <p>We prepare products with care and describe them as accurately as we can. We are not responsible for results that depend on how a product is used, or for delays caused by the carrier. Nothing here removes rights you already have under the law where you live.</p>
+          <h1 class="page-title" data-i18n="terms_h1">Terms of service</h1>
+          <p data-i18n="terms_updated">Last updated 25 November 2026.</p>
+          <p data-i18n="terms_intro">These terms cover shopping on the Uniko Beauties website. By placing an order, you agree to them.</p>
+          <h2 data-i18n="terms_h_store">The store</h2>
+          <p><span data-i18n="terms_store">Uniko Beauties sells botanical hair, face, beard and body products. Questions go to</span> <a href="mailto:unikobeauties@gmail.com">unikobeauties@gmail.com</a> <span data-i18n="about_or">or</span> <a href="https://wa.me/22390358545">+223 90 35 85 45</a>.</p>
+          <h2 data-i18n="terms_h_orders">Orders</h2>
+          <p data-i18n="terms_orders">An order is confirmed when you receive the order email. We may cancel an order if a product is out of stock, the payment does not go through, or the details look incorrect. If we cancel, you are not charged, or any payment already taken is refunded.</p>
+          <h2 data-i18n="terms_h_pay">Prices and payment</h2>
+          <p data-i18n="terms_pay">The checkout total is the product price plus delivery. Delivery depends on the country and is never more than $20. Payment is manual: Orange Money +223 90 35 85 45, bank account 4862 0800 2504 6856, or PayPal amirtech754@gmail.com. Pay that total yourself, then upload the receipt on the checkout page.</p>
+          <h2 data-i18n="terms_h_delivery">Delivery</h2>
+          <p data-i18n="terms_delivery">Delivery charges apply to all orders. Delivery times on the site are estimates, not a guaranteed date. Risk in the parcel passes to you when the carrier marks it delivered to the address you gave.</p>
+          <h2 data-i18n="terms_h_use">How to use the products</h2>
+          <p data-i18n="terms_use">Read the product page before use. These products are cosmetics, not medicine. Stop using a product if your skin reacts, and contact us. Queeny Lotion is not for pregnant women.</p>
+          <h2 data-i18n="terms_h_returns">Returns</h2>
+          <p><span data-i18n="terms_returns">Returns and refunds follow the</span> <a href="returns.html" data-i18n="terms_returns_link">returns page</a>. <span data-i18n="terms_returns2">Opened or used products are not taken back, except when the item arrives damaged, wrong or faulty.</span></p>
+          <h2 data-i18n="terms_h_site">The website</h2>
+          <p data-i18n="terms_site">Photos, text and the Uniko Beauties name on this site belong to us. You may not copy them for your own shop.</p>
+          <h2 data-i18n="terms_h_limits">Limits</h2>
+          <p data-i18n="terms_limits">We prepare products with care and describe them as accurately as we can. We are not responsible for results that depend on how a product is used, or for delays caused by the carrier. Nothing here removes rights you already have under the law where you live.</p>
         </main>"""),
         "cart.html": ("Cart", """<main class="page-wrap">
-          <h1 class="page-title">Cart</h1>
+          <h1 class="page-title" data-i18n="cart_page">Cart</h1>
           <div id="cart-lines"></div>
           <p id="cart-total" class="cart-total"></p>
-          <p class="order-note">Delivery is added at checkout from your country, and it is never more than $10. You pay that total yourself, then upload the receipt.</p>
-          <a class="cart-checkout" href="checkout.html">Place order</a>
+          <p class="order-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is never more than $20. You pay that total yourself, then upload the receipt.</p>
+          <a class="cart-checkout" href="checkout.html" data-i18n="cart_place">Place order</a>
         </main>"""),
         "checkout.html": ("Checkout", """<main class="page-wrap">
-          <h1 class="page-title">Place your order</h1>
-          <p class="page-lead">This website does not take the payment. You send the total yourself, then upload the receipt.</p>
+          <h1 class="page-title" data-i18n="co_h1">Place your order</h1>
+          <p class="page-lead" data-i18n="co_lead">This website does not take the payment. You send the total yourself, then upload the receipt.</p>
           <ol class="checkout-steps">
-            <li>Choose the delivery country. The total appears below.</li>
-            <li>Pay that exact total by Orange Money, bank transfer, or PayPal.</li>
-            <li>Photograph the receipt and upload it here.</li>
-            <li>Press send. We check the receipt, then prepare the parcel.</li>
+            <li data-i18n="co_s1">Choose the delivery country. The total appears below.</li>
+            <li data-i18n="co_s2">Pay that exact total by Orange Money, bank transfer, or PayPal.</li>
+            <li data-i18n="co_s3">Photograph the receipt and upload it here.</li>
+            <li data-i18n="co_s4">Press send. We check the receipt, then prepare the parcel.</li>
           </ol>
           <div id="checkout-summary" class="order-note checkout-totals"></div>
           <form id="checkout-form" class="checkout-grid">
-            <label>Delivery country
+            <label><span data-i18n="co_country">Delivery country</span>
               <select id="delivery-country" name="country" required>
-                <option value="" selected disabled>Select your country</option>
-                <option value="Mali">Mali — $5</option>
-                <option value="Burkina Faso">Burkina Faso — $6</option>
-                <option value="Senegal">Senegal — $6</option>
-                <option value="Côte d'Ivoire">Côte d'Ivoire — $6</option>
-                <option value="Guinea">Guinea — $6</option>
-                <option value="Niger">Niger — $6</option>
-                <option value="Benin">Benin — $6</option>
-                <option value="Togo">Togo — $6</option>
-                <option value="Mauritania">Mauritania — $6</option>
-                <option value="Morocco">Morocco — $7</option>
-                <option value="France">France — $8</option>
-                <option value="Belgium">Belgium — $8</option>
-                <option value="Spain">Spain — $8</option>
-                <option value="Germany">Germany — $8</option>
-                <option value="Italy">Italy — $8</option>
-                <option value="Netherlands">Netherlands — $8</option>
-                <option value="United Kingdom">United Kingdom — $8</option>
-                <option value="United States">United States — $10</option>
-                <option value="Canada">Canada — $10</option>
-                <option value="United Arab Emirates">United Arab Emirates — $10</option>
-                <option value="Saudi Arabia">Saudi Arabia — $10</option>
-                <option value="Other">Other countries — $10</option>
+                <option value="" selected disabled data-i18n="co_select">Select your country</option>
+                <option value="Mali" data-i18n="co_ml">Mali — $8</option>
+                <option value="Burkina Faso" data-i18n="co_bf">Burkina Faso — $12</option>
+                <option value="Senegal" data-i18n="co_sn">Senegal — $12</option>
+                <option value="Côte d'Ivoire" data-i18n="co_ci">Côte d'Ivoire — $12</option>
+                <option value="Guinea" data-i18n="co_gn">Guinea — $12</option>
+                <option value="Niger" data-i18n="co_ne">Niger — $12</option>
+                <option value="Benin" data-i18n="co_bj">Benin — $12</option>
+                <option value="Togo" data-i18n="co_tg">Togo — $12</option>
+                <option value="Mauritania" data-i18n="co_mr">Mauritania — $12</option>
+                <option value="Morocco" data-i18n="co_ma">Morocco — $14</option>
+                <option value="France" data-i18n="co_fr">France — $16</option>
+                <option value="Belgium" data-i18n="co_be">Belgium — $16</option>
+                <option value="Spain" data-i18n="co_es">Spain — $16</option>
+                <option value="Germany" data-i18n="co_de">Germany — $16</option>
+                <option value="Italy" data-i18n="co_it">Italy — $16</option>
+                <option value="Netherlands" data-i18n="co_nl">Netherlands — $16</option>
+                <option value="United Kingdom" data-i18n="co_gb">United Kingdom — $16</option>
+                <option value="United States" data-i18n="co_us">United States — $20</option>
+                <option value="Canada" data-i18n="co_ca">Canada — $20</option>
+                <option value="United Arab Emirates" data-i18n="co_ae">United Arab Emirates — $20</option>
+                <option value="Saudi Arabia" data-i18n="co_sa">Saudi Arabia — $20</option>
+                <option value="Other" data-i18n="co_other">Other countries — $20</option>
               </select>
             </label>
-            <label>Full name<input name="name" required autocomplete="name"></label>
-            <label>Email<input name="email" type="email" required autocomplete="email"></label>
-            <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
-            <label>Address<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
-            <label>City<input name="city" required autocomplete="address-level2"></label>
+            <label><span data-i18n="co_name">Full name</span><input name="name" required autocomplete="name"></label>
+            <label><span data-i18n="fld_email">Email</span><input name="email" type="email" required autocomplete="email"></label>
+            <label><span data-i18n="fld_phone">Phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+            <label><span data-i18n="co_address">Address</span><textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
+            <label><span data-i18n="co_city">City</span><input name="city" required autocomplete="address-level2"></label>
             <fieldset class="pay-accounts">
-              <legend>Where to send the payment</legend>
+              <legend data-i18n="co_where">Where to send the payment</legend>
               <label class="pay-account"><input type="radio" name="payment" value="Orange Money" required checked><strong>Orange Money</strong><span>+223 90 35 85 45</span></label>
-              <label class="pay-account"><input type="radio" name="payment" value="Bank account"><strong>Bank account</strong><span>4862 0800 2504 6856</span></label>
+              <label class="pay-account"><input type="radio" name="payment" value="Bank account"><strong data-i18n="co_bank">Bank account</strong><span>4862 0800 2504 6856</span></label>
               <label class="pay-account"><input type="radio" name="payment" value="PayPal"><strong>PayPal</strong><span>amirtech754@gmail.com</span></label>
             </fieldset>
-            <label>Notes<textarea name="notes" rows="3"></textarea></label>
-            <label>Payment receipt
+            <label><span data-i18n="co_notes">Notes</span><textarea name="notes" rows="3"></textarea></label>
+            <label><span data-i18n="co_receipt">Payment receipt</span>
               <input name="slip" type="file" accept="image/*,.pdf" required>
-              <span class="field-hint">Photo or PDF under 1 MB. This is required so we can see that you paid.</span>
+              <span class="field-hint" data-i18n="co_receipt_hint">Photo or PDF under 1 MB. This is required so we can see that you paid.</span>
             </label>
-            <button type="submit">Send order and receipt</button>
+            <button type="submit" data-i18n="co_send">Send order and receipt</button>
           </form>
           <p id="checkout-status" class="form-status" hidden></p>
         </main>"""),
         "thank-you.html": ("Thank you", """<main class="page-wrap">
-          <h1 class="page-title">Order sent</h1>
-          <div id="thank-you-copy" class="order-note"><p>Thank you. If this page was opened directly, go back to the shop and place the order from checkout.</p></div>
-          <h2 class="page-title" style="font-size:28px;margin-top:28px">Send payment slip</h2>
-          <p class="page-lead">After you pay, send a photo of the receipt so we can see the order is paid.</p>
+          <h1 class="page-title" data-i18n="ty_h1">Order sent</h1>
+          <div id="thank-you-copy" class="order-note"><p data-i18n="ty_fallback">Thank you. If this page was opened directly, go back to the shop and place the order from checkout.</p></div>
+          <h2 class="page-title" style="font-size:28px;margin-top:28px" data-i18n="ty_slip_h">Send payment slip</h2>
+          <p class="page-lead" data-i18n="ty_slip_lead">After you pay, send a photo of the receipt so we can see the order is paid.</p>
           <form id="slip-form" class="checkout-grid">
-            <label>Order number<input id="slip-order" name="order_number" required></label>
-            <label>Your email<input id="slip-email" name="email" type="email" required></label>
-            <label>Payment slip<input name="slip" type="file" accept="image/*,.pdf" required></label>
-            <button type="submit">Send payment slip</button>
+            <label><span data-i18n="ty_order">Order number</span><input id="slip-order" name="order_number" required></label>
+            <label><span data-i18n="ty_email">Your email</span><input id="slip-email" name="email" type="email" required></label>
+            <label><span data-i18n="ty_slip">Payment slip</span><input name="slip" type="file" accept="image/*,.pdf" required></label>
+            <button type="submit" data-i18n="ty_send">Send payment slip</button>
           </form>
           <p id="slip-status" class="form-status" hidden></p>
-          <p><a href="index.html">Back home</a></p>
+          <p><a href="index.html" data-i18n="ty_home">Back home</a></p>
         </main>"""),
     }
     for name, (title, body) in pages.items():

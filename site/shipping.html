@@ -2905,7 +2905,7 @@
 .policy a { color: var(--green); font-weight: 600; }
 .shop-grid, .search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
 .shop-card { display: flex; flex-direction: column; gap: 8px; }
-.shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: contain; background: #fff; border-radius: 18px; padding: 12px; }
+.shop-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 18px; padding: 0; }
 .shop-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink); }
 .shop-price { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.45; }
 .uniko-currency-picker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: Montserrat, Arial, sans-serif; font-size: 13px; color: #1f1c19; }
@@ -2915,6 +2915,25 @@
 .uniko-cart-drawer[hidden] { display: none !important; }
 body.uniko-cart-open { overflow: hidden; }
 .category-card-price-now { margin-top: 6px; font-size: 13px; font-weight: 700; color: #0d3d24; }
+.category-product-item { width: 280px; }
+.category-product-visual .category-card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  padding: 0;
+}
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+}
 .shop-card .category-card-shop-btn { align-self: flex-start; }
 .form-grid, .checkout-grid { display: grid; gap: 14px; max-width: 680px; margin-top: 18px; }
 .form-grid label, .checkout-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--green); }
@@ -3048,7 +3067,7 @@ body.uniko-cart-open { overflow: hidden; }
             <option value="MAD">Dh (MAD)</option>
           </select>
         </label>
-      <p class="uniko-cart-pay-note">Delivery is added at checkout from your country (never more than $10). Pay that total yourself, then upload the receipt.</p>
+      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is never more than $20. You pay that total yourself, then upload the receipt.</p>
       <a class="uniko-cart-checkout" href="cart.html" data-i18n="cart_view">View cart</a>
       <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="checkout.html" data-i18n="cart_checkout">Checkout</a>
     </div>
@@ -3056,19 +3075,19 @@ body.uniko-cart-open { overflow: hidden; }
 </div>
 
 <main class="page-wrap policy">
-          <h1 class="page-title">Shipping</h1>
-          <p>We send Uniko Beauties orders to the address you enter at checkout.</p>
-          <h2>Delivery charges</h2>
-          <p>Delivery is shown at checkout and depends on the country. It is never more than $10. Mali is $5, nearby West Africa is $6, Morocco is $7, Europe and the United Kingdom are $8, and other countries are $10. The checkout total is the amount to pay.</p>
-          <h2>Delivery time</h2>
-          <p>We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.</p>
-          <h2>Tracking</h2>
-          <p>When the carrier gives a tracking number, it is sent to the email on the order.</p>
-          <h2>Address</h2>
-          <p>Check the name, phone and address before you place the order. If a parcel comes back because the address was wrong, a new delivery fee can apply.</p>
-          <h2>Damaged or missing</h2>
-          <p>If the parcel arrives damaged, leaking, or with the wrong product, contact us within 2 days with your order number and photos. We replace it or refund it.</p>
-          <p><a href="returns.html">Returns &amp; refunds</a></p>
+          <h1 class="page-title" data-i18n="ship_h1">Shipping</h1>
+          <p data-i18n="ship_intro">We send Uniko Beauties orders to the address you enter at checkout.</p>
+          <h2 data-i18n="ship_h_charges">Delivery charges</h2>
+          <p data-i18n="ship_charges">Delivery is shown at checkout and depends on the country. It is never more than $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. The checkout total is the amount to pay.</p>
+          <h2 data-i18n="ship_h_time">Delivery time</h2>
+          <p data-i18n="ship_time">We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.</p>
+          <h2 data-i18n="ship_h_track">Tracking</h2>
+          <p data-i18n="ship_track">When the carrier gives a tracking number, it is sent to the email on the order.</p>
+          <h2 data-i18n="ship_h_address">Address</h2>
+          <p data-i18n="ship_address">Check the name, phone and address before you place the order. If a parcel comes back because the address was wrong, a new delivery fee can apply.</p>
+          <h2 data-i18n="ship_h_damage">Damaged or missing</h2>
+          <p data-i18n="ship_damage">If the parcel arrives damaged, leaking, or with the wrong product, contact us within 2 days with your order number and photos. We replace it or refund it.</p>
+          <p><a href="returns.html" data-i18n="ship_returns_link">Returns &amp; refunds</a></p>
         </main>
 <footer class="site-footer" id="pied-de-page">
     <div class="footer-grid">

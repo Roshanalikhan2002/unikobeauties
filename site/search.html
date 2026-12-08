@@ -2905,7 +2905,7 @@
 .policy a { color: var(--green); font-weight: 600; }
 .shop-grid, .search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
 .shop-card { display: flex; flex-direction: column; gap: 8px; }
-.shop-card img { width: 100%; aspect-ratio: 4/5; object-fit: contain; background: #fff; border-radius: 18px; padding: 12px; }
+.shop-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; border-radius: 18px; padding: 0; }
 .shop-card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 600; color: var(--ink); }
 .shop-price { color: var(--green); font-size: 13px; font-weight: 600; line-height: 1.45; }
 .uniko-currency-picker { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: Montserrat, Arial, sans-serif; font-size: 13px; color: #1f1c19; }
@@ -2915,6 +2915,25 @@
 .uniko-cart-drawer[hidden] { display: none !important; }
 body.uniko-cart-open { overflow: hidden; }
 .category-card-price-now { margin-top: 6px; font-size: 13px; font-weight: 700; color: #0d3d24; }
+.category-product-item { width: 280px; }
+.category-product-visual .category-card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  padding: 0;
+}
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+}
 .shop-card .category-card-shop-btn { align-self: flex-start; }
 .form-grid, .checkout-grid { display: grid; gap: 14px; max-width: 680px; margin-top: 18px; }
 .form-grid label, .checkout-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--green); }
@@ -3048,14 +3067,14 @@ body.uniko-cart-open { overflow: hidden; }
             <option value="MAD">Dh (MAD)</option>
           </select>
         </label>
-      <p class="uniko-cart-pay-note">Delivery is added at checkout from your country (never more than $10). Pay that total yourself, then upload the receipt.</p>
+      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is never more than $20. You pay that total yourself, then upload the receipt.</p>
       <a class="uniko-cart-checkout" href="cart.html" data-i18n="cart_view">View cart</a>
       <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="checkout.html" data-i18n="cart_checkout">Checkout</a>
     </div>
   </aside>
 </div>
 
-<main class="page-wrap"><h1 class="page-title">Search</h1><div class="search-box"><input id="site-search" type="search" placeholder="Search products" aria-label="Search products"></div><div class="search-grid shop-grid">
+<main class="page-wrap"><h1 class="page-title" data-i18n="search_h1">Search</h1><div class="search-box"><input id="site-search" type="search" placeholder="Search products" aria-label="Search products" data-i18n-placeholder="page_search_ph" data-i18n-aria="page_search_label"></div><div class="search-grid shop-grid">
         <article class="shop-card" data-search="aloe vera shampoo aloe-vera-shampoo">
           <a href="products/aloe-vera-shampoo.html"><img src="images/catalog/aloe-vera-shampoo.png" alt="Aloe vera shampoo"></a>
           <h2><a href="products/aloe-vera-shampoo.html" data-product-title="aloe-vera-shampoo">Aloe vera shampoo</a></h2>
