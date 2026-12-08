@@ -144,9 +144,32 @@
     return el && SHIP_USD[el.value] != null ? el.value : "";
   };
 
-  const changeQty = (handle, delta) => {
+  const lineId = (item) => item.variant ? item.handle + "::" + item.variant : item.handle;
+  const lineTitle = (item) => {
+    if (item.variant === "lock") return item.title + " — " + tr("Shampo For Lock", "Shampoing pour locks");
+    if (item.variant === "natural") return item.title + " — " + tr("Shampo For Natural", "Shampoing pour cheveux naturels");
+    return item.title;
+  };
+  const syncVariantLabel = () => {
+    document.querySelectorAll("[data-pdp-variant-option][aria-pressed='true']").forEach((btn) => {
+      const label = btn.closest(".uniko-pdp-variant-picker")?.querySelector("[data-pdp-selected-variant]");
+      const name = btn.querySelector("span")?.textContent || "";
+      if (label && name) label.textContent = name;
+    });
+  };
+  document.querySelectorAll("[data-pdp-variant-option]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const group = btn.closest(".uniko-pdp-variant-options");
+      group?.querySelectorAll("[data-pdp-variant-option]").forEach((other) => {
+        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+      });
+      syncVariantLabel();
+    });
+  });
+
+  const changeQty = (id, delta) => {
     const next = readCart().flatMap((item) => {
-      if (item.handle !== handle) return [item];
+      if (lineId(item) !== id) return [item];
       if (delta === null) return [];
       item.qty += delta;
       return item.qty > 0 ? [item] : [];
@@ -175,13 +198,13 @@
       <article class="uniko-cart-line">
         <a class="uniko-cart-thumb" href="${root}products/${item.handle}.html"><img src="${root}${item.image}" alt=""></a>
         <div>
-          <a class="uniko-cart-line-title" href="${root}products/${item.handle}.html">${item.title}</a>
+          <a class="uniko-cart-line-title" href="${root}products/${item.handle}.html">${lineTitle(item)}</a>
           <p class="uniko-cart-line-price">${formatMoney(unitOf(item, currency) * item.qty, currency)}</p>
           <div class="uniko-cart-line-qty">
-            <button type="button" data-drawer-dec="${item.handle}" aria-label="Decrease quantity">−</button>
+            <button type="button" data-drawer-dec="${lineId(item)}" aria-label="Decrease quantity">−</button>
             <span>${item.qty}</span>
-            <button type="button" data-drawer-inc="${item.handle}" aria-label="Increase quantity">+</button>
-            <button type="button" class="uniko-cart-remove" data-drawer-remove="${item.handle}">${tr("Remove", "Retirer")}</button>
+            <button type="button" data-drawer-inc="${lineId(item)}" aria-label="Increase quantity">+</button>
+            <button type="button" class="uniko-cart-remove" data-drawer-remove="${lineId(item)}">${tr("Remove", "Retirer")}</button>
           </div>
         </div>
       </article>`).join("");
@@ -219,13 +242,16 @@
   document.querySelectorAll("[data-add-to-cart]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const qty = Math.max(1, Number(form.querySelector("input")?.value || 1));
+      const qty = Math.max(1, Number(form.querySelector(".uniko-pdp-qty-input")?.value || 1));
       const items = readCart();
       const handle = form.getAttribute("data-handle");
-      const found = items.find((item) => item.handle === handle);
+      const picked = form.querySelector("[data-pdp-variant-option][aria-pressed='true']");
+      const variant = picked ? picked.getAttribute("data-variant-id") : "";
+      const found = items.find((item) => item.handle === handle && (item.variant || "") === variant);
       if (found) found.qty += qty;
       else items.push({
         handle,
+        variant,
         title: form.getAttribute("data-title"),
         usd: Number(form.getAttribute("data-usd")),
         xof: Number(form.getAttribute("data-xof")),
@@ -254,13 +280,13 @@
       <article class="cart-line">
         <img src="${root}${item.image}" alt="">
         <div>
-          <h2>${item.title}</h2>
+          <h2>${lineTitle(item)}</h2>
           <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} ${tr("each", "l'unité")}</p>
           <div class="cart-qty">
-            <button type="button" data-cart-dec="${item.handle}">−</button>
+            <button type="button" data-cart-dec="${lineId(item)}">−</button>
             <span>${item.qty}</span>
-            <button type="button" data-cart-inc="${item.handle}">+</button>
-            <button type="button" class="cart-remove" data-cart-remove="${item.handle}">${tr("Remove", "Retirer")}</button>
+            <button type="button" data-cart-inc="${lineId(item)}">+</button>
+            <button type="button" class="cart-remove" data-cart-remove="${lineId(item)}">${tr("Remove", "Retirer")}</button>
           </div>
         </div>
         <strong>${formatMoney(unitOf(item, currency) * item.qty, currency)}</strong>
@@ -286,7 +312,7 @@
   const summaryOf = (items) => {
     const quote = quoteOf(items);
     const lines = items.map((item) =>
-      item.title + " x " + item.qty + "\n  " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "\n  Guide: " + item.label
+      lineTitle(item) + " x " + item.qty + "\n  " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "\n  Guide: " + item.label
     );
     let text = lines.join("\n\n") + "\n\nPay in: " + quote.currency + "\nProducts: " + formatMoney(quote.sub, quote.currency);
     if (quote.ship == null) return text + "\nDelivery: country not selected";
@@ -302,7 +328,7 @@
       return;
     }
     const quote = quoteOf(items);
-    const rows = items.map((item) => "<p><strong>" + item.title + "</strong> × " + item.qty + " — " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "</p>").join("");
+    const rows = items.map((item) => "<p><strong>" + lineTitle(item) + "</strong> × " + item.qty + " — " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "</p>").join("");
     const totals = quote.ship == null
       ? "<p>" + tr("Choose your delivery country to see the delivery fee and the total.", "Choisissez le pays de livraison pour voir les frais et le total.") + "</p>"
       : "<p>" + tr("Products", "Produits") + ": " + formatMoney(quote.sub, quote.currency) + "</p><p>" + tr("Delivery to", "Livraison vers") + " " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">" + tr("Total to pay", "Total à payer") + ": " + formatMoney(quote.total, quote.currency) + "</p>";
@@ -536,6 +562,7 @@
   };
 
   const refresh = () => {
+    syncVariantLabel();
     paintCount();
     updatePriceNodes();
     renderDrawer();

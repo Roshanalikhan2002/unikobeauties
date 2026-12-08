@@ -786,6 +786,8 @@
       who_pregnant: "For who: Women (not for pregnant women)",
       who_men: "For who: Men, Boys",
       pdp_certs_body: "Animal test-free and vegan formulas. Sulfate, silicone and paraben free botanical care.",
+      var_lock: "Shampo For Lock",
+      var_natural: "Shampo For Natural",
     },
     fr: {
       promo: "La beaut\u00e9 botanique au quotidien",
@@ -1567,6 +1569,8 @@
       who_pregnant: "Pour qui : femmes (pas pour les femmes enceintes)",
       who_men: "Pour qui : hommes, garçons",
       pdp_certs_body: "Formules non testées sur les animaux et véganes. Soins botaniques sans sulfate, sans silicone et sans parabène.",
+      var_lock: "Shampoing pour locks",
+      var_natural: "Shampoing pour cheveux naturels",
     },
   };
 
