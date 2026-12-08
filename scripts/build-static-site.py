@@ -352,6 +352,10 @@ def product_info(p, prefix):
         <span class="uniko-pdp-stars" aria-hidden="true">★★★★★</span>
         <span class="uniko-pdp-rating-val">5.0</span>
       </div>
+      <div class="uniko-pdp-lead">
+        <p data-i18n="{k[0]}">{p["desc_en"]}</p>
+        <p class="uniko-pdp-lead-fr" lang="fr" data-i18n="{k[1]}">{p["desc_fr"]}</p>
+      </div>
       {size}
       <div class="uniko-pdp-price-block">
         <label class="uniko-currency-picker">
