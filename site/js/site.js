@@ -2,14 +2,30 @@
 (function () {
   const KEY = "uniko-cart";
   const root = document.body.getAttribute("data-root") || "";
+  const CATALOG = {"aloe-vera-shampoo": "images/catalog/aloe-vera-shampoo.jpg", "xtremely-pretty-spray": "images/catalog/xtremely-pretty-spray.jpg", "hair-milk": "images/catalog/hair-milk.jpg", "mask-pouss-2-in-1": "images/catalog/mask-pouss-2-in-1.jpg", "detangling-cream": "images/catalog/detangling-cream.jpg", "queeny-lotion": "images/catalog/queeny-lotion.jpg", "yiri-soap": "images/catalog/yiri-soap.jpg", "facial-spray": "images/catalog/facial-spray.jpg", "rajel-beard-spray": "images/catalog/rajel-beard-spray.jpg", "moisturizing-balm": "images/catalog/moisturizing-balm.jpg"};
   const uiLang = () => {
     try { return localStorage.getItem("uniko-lang") === "fr" ? "fr" : "en"; } catch (e) { return "en"; }
   };
   const tr = (en, fr) => uiLang() === "fr" ? fr : en;
 
+  const imageSrc = (item) => {
+    const path = (CATALOG[item.handle] || item.image || "").replace(/^\.\.\//, "");
+    return path ? root + path : "";
+  };
   const readCart = () => {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-    catch (e) { return []; }
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY)) || []; }
+    catch (e) { items = []; }
+    let changed = false;
+    items.forEach((item) => {
+      const fresh = CATALOG[item.handle];
+      if (fresh && item.image !== fresh) {
+        item.image = fresh;
+        changed = true;
+      }
+    });
+    if (changed) localStorage.setItem(KEY, JSON.stringify(items));
+    return items;
   };
   const writeCart = (items) => {
     localStorage.setItem(KEY, JSON.stringify(items));
@@ -196,7 +212,7 @@
     if (subtotal) subtotal.textContent = formatMoney(subtotalOf(items), currency);
     wrap.innerHTML = items.map((item) => `
       <article class="uniko-cart-line">
-        <a class="uniko-cart-thumb" href="${root}products/${item.handle}.html"><img src="${root}${item.image}" alt=""></a>
+        <a class="uniko-cart-thumb" href="${root}products/${item.handle}.html"><img src="${imageSrc(item)}" alt="${item.title}"></a>
         <div>
           <a class="uniko-cart-line-title" href="${root}products/${item.handle}.html">${lineTitle(item)}</a>
           <p class="uniko-cart-line-price">${formatMoney(unitOf(item, currency) * item.qty, currency)}</p>
@@ -278,7 +294,7 @@
     }
     box.innerHTML = items.map((item) => `
       <article class="cart-line">
-        <img src="${root}${item.image}" alt="">
+        <img src="${imageSrc(item)}" alt="${item.title}">
         <div>
           <h2>${lineTitle(item)}</h2>
           <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} ${tr("each", "l'unité")}</p>

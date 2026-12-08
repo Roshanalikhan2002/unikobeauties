@@ -295,7 +295,8 @@ img:not(.logo-img):not(.mobile-drawer-brand-img), video { max-width: 100%; }
 .category-product-visual .category-card-img,
 .uniko-pdp-main-img,
 .uniko-pdp-variant-option img { max-width: none; }
-.pay-account span, .policy, .page-lead { overflow-wrap: anywhere; }
+.uniko-cart-thumb img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; background: #fff; }
+.cart-line img { display: block; width: 84px; height: 104px; max-width: none; object-fit: contain; background: #fff; }
 @media (max-width: 700px) {
   .page-wrap { padding: 18px 14px 64px; }
   .page-title { font-size: clamp(32px, 9vw, 44px); }
@@ -666,18 +667,35 @@ def copy_assets():
 
 
 def write_js():
-    (SITE / "js" / "site.js").write_text(r"""
+    catalog = json.dumps({p["handle"]: p["image"] for p in PRODUCTS}, ensure_ascii=False)
+    js = r"""
 (function () {
   const KEY = "uniko-cart";
   const root = document.body.getAttribute("data-root") || "";
+  const CATALOG = __CATALOG__;
   const uiLang = () => {
     try { return localStorage.getItem("uniko-lang") === "fr" ? "fr" : "en"; } catch (e) { return "en"; }
   };
   const tr = (en, fr) => uiLang() === "fr" ? fr : en;
 
+  const imageSrc = (item) => {
+    const path = (CATALOG[item.handle] || item.image || "").replace(/^\.\.\//, "");
+    return path ? root + path : "";
+  };
   const readCart = () => {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-    catch (e) { return []; }
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY)) || []; }
+    catch (e) { items = []; }
+    let changed = false;
+    items.forEach((item) => {
+      const fresh = CATALOG[item.handle];
+      if (fresh && item.image !== fresh) {
+        item.image = fresh;
+        changed = true;
+      }
+    });
+    if (changed) localStorage.setItem(KEY, JSON.stringify(items));
+    return items;
   };
   const writeCart = (items) => {
     localStorage.setItem(KEY, JSON.stringify(items));
@@ -864,7 +882,7 @@ def write_js():
     if (subtotal) subtotal.textContent = formatMoney(subtotalOf(items), currency);
     wrap.innerHTML = items.map((item) => `
       <article class="uniko-cart-line">
-        <a class="uniko-cart-thumb" href="${root}products/${item.handle}.html"><img src="${root}${item.image}" alt=""></a>
+        <a class="uniko-cart-thumb" href="${root}products/${item.handle}.html"><img src="${imageSrc(item)}" alt="${item.title}"></a>
         <div>
           <a class="uniko-cart-line-title" href="${root}products/${item.handle}.html">${lineTitle(item)}</a>
           <p class="uniko-cart-line-price">${formatMoney(unitOf(item, currency) * item.qty, currency)}</p>
@@ -946,7 +964,7 @@ def write_js():
     }
     box.innerHTML = items.map((item) => `
       <article class="cart-line">
-        <img src="${root}${item.image}" alt="">
+        <img src="${imageSrc(item)}" alt="${item.title}">
         <div>
           <h2>${lineTitle(item)}</h2>
           <p class="shop-price">${formatMoney(unitOf(item, currency), currency)} ${tr("each", "l'unité")}</p>
@@ -1241,7 +1259,8 @@ def write_js():
   refresh();
   document.addEventListener("uniko-lang", refresh);
 })();
-""", encoding="utf-8")
+"""
+    (SITE / "js" / "site.js").write_text(js.replace("__CATALOG__", catalog), encoding="utf-8")
 
 
 def write_php():
