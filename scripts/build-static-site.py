@@ -290,6 +290,33 @@ body.uniko-cart-open { overflow: hidden; }
 .about-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
 .about-photos img { width: 100%; border-radius: 16px; }
 .search-box { margin: 8px 0 22px; max-width: 420px; }
+img:not(.logo-img):not(.mobile-drawer-brand-img), video { max-width: 100%; }
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img,
+.uniko-pdp-main-img,
+.uniko-pdp-variant-option img { max-width: none; }
+.pay-account span, .policy, .page-lead { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .page-wrap { padding: 18px 14px 64px; }
+  .page-title { font-size: clamp(32px, 9vw, 44px); }
+  .shop-grid, .search-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .shop-card h2 { font-size: 22px; }
+  .category-product-item { width: min(78vw, 260px); }
+  .cart-line { grid-template-columns: 72px minmax(0, 1fr); }
+  .cart-line strong { grid-column: 2; }
+  .form-grid button, .checkout-grid button, .cart-checkout { width: 100%; text-align: center; box-sizing: border-box; }
+  .form-grid input, .form-grid textarea, .checkout-grid input, .checkout-grid textarea, .checkout-grid select, .search-box input { font-size: 16px; }
+  .uniko-pdp-buy { flex-direction: column; }
+  .uniko-pdp-qty, .uniko-pdp-atc { width: 100%; box-sizing: border-box; }
+  .uniko-pdp-variant-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .uniko-pdp-variant-option { width: 100%; height: auto; min-height: 118px; }
+  .about-photos { grid-template-columns: 1fr; }
+  .uniko-pdp table, .home-compare-section table { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 380px) {
+  .header-tools { gap: 2px; }
+  .promo-bar { letter-spacing: 0.04em; }
+}
 """
 
 
@@ -437,7 +464,7 @@ def shell(title, body, prefix, desc):
 <html lang="en" translate="no">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{title}</title>
   <link rel="icon" type="image/png" href="{prefix}images/brand-logo.png">
   <meta name="description" content="{desc}">
@@ -570,15 +597,26 @@ def square_product(source, dest):
             min(w, max_x + pad + 1),
             min(h, max_y + pad + 1),
         ))
-    side = 1100
+    side = 800
     fit = int(side * 0.88)
     crop.thumbnail((fit, fit), Image.Resampling.LANCZOS)
     canvas = Image.new("RGB", (side, side), (255, 255, 255))
     canvas.paste(crop, ((side - crop.width) // 2, (side - crop.height) // 2))
-    if dest.suffix.lower() in {".jpg", ".jpeg"}:
-        canvas.save(dest, quality=92, optimize=True)
-    else:
-        canvas.save(dest, optimize=True)
+    out = dest.with_suffix(".jpg")
+    canvas.save(out, "JPEG", quality=82, optimize=True, progressive=True)
+    if dest.resolve() != out.resolve() and dest.exists():
+        dest.unlink()
+    return out
+
+
+def shrink_jpeg(path, max_side, quality, min_bytes=180_000):
+    if not path.exists() or path.stat().st_size < min_bytes:
+        return
+    im = Image.open(path).convert("RGB")
+    if max(im.size) <= max_side and path.stat().st_size < 220_000:
+        return
+    im.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+    im.save(path, "JPEG", quality=quality, optimize=True, progressive=True)
 
 
 def copy_assets():
@@ -609,9 +647,16 @@ def copy_assets():
         if source.exists():
             ext = source.suffix.lower()
             dest_name = f'{p["handle"]}{ext}'
-            shutil.copy2(source, catalog / dest_name)
-            square_product(catalog / dest_name, catalog / dest_name)
-            p["image"] = f"images/catalog/{dest_name}"
+            copied = catalog / dest_name
+            shutil.copy2(source, copied)
+            saved = square_product(copied, copied)
+            p["image"] = f"images/catalog/{saved.name}"
+    shrink_jpeg(SITE / "images" / "hero-banner-desktop.jpg", 1600, 78)
+    shrink_jpeg(SITE / "images" / "hero-banner-mobile.jpg", 1000, 76)
+    orbit = SITE / "images" / "orbit"
+    if orbit.exists():
+        for photo in orbit.glob("*.jpg"):
+            shrink_jpeg(photo, 900, 76, min_bytes=90_000)
     (SITE / "js").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "assets" / "uniko-i18n.js", SITE / "js" / "uniko-i18n.js")
     orders = SITE / "orders"
@@ -1265,13 +1310,13 @@ echo json_encode(['ok' => true, 'order' => $orderNo, 'mailed' => (bool)$mailed])
 
 def main():
     copy_assets()
-    # catalog copy updates PRODUCTS image paths before homepage empty slots were filled.
-    # Rebuild those slots now that extensions are known.
     global MAIN
     for p in PRODUCTS:
-        if p["handle"] == "aloe-vera-shampoo":
-            continue
-        # already injected; fix src if copy changed the path
+        MAIN = re.sub(
+            rf'src="images/catalog/{re.escape(p["handle"])}\.[A-Za-z0-9]+"',
+            f'src="{p["image"]}"',
+            MAIN,
+        )
     write_js()
     write_php()
 
@@ -1465,7 +1510,7 @@ def main():
           <div class="uniko-pdp-wrap">
             <div class="uniko-pdp-gallery-col">
               <div class="uniko-pdp-main">
-                <img class="uniko-pdp-main-img" src="{img}" alt="{p["title"]}">
+                <img class="uniko-pdp-main-img" src="{img}" alt="{p["title"]}" width="800" height="800" decoding="async" fetchpriority="high">
               </div>
             </div>
             {product_info(p, "../")}

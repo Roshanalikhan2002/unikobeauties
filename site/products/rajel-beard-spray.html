@@ -2,7 +2,7 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Rajel Beard Spray · Uniko Beauties</title>
   <link rel="icon" type="image/png" href="../images/brand-logo.png">
   <meta name="description" content="A beard spray with aloe vera, peppermint essential oil and vitamin E. Shake well and apply delicately all over the beard — especially in the morning.">
@@ -2964,6 +2964,33 @@ body.uniko-cart-open { overflow: hidden; }
 .about-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
 .about-photos img { width: 100%; border-radius: 16px; }
 .search-box { margin: 8px 0 22px; max-width: 420px; }
+img:not(.logo-img):not(.mobile-drawer-brand-img), video { max-width: 100%; }
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img,
+.uniko-pdp-main-img,
+.uniko-pdp-variant-option img { max-width: none; }
+.pay-account span, .policy, .page-lead { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .page-wrap { padding: 18px 14px 64px; }
+  .page-title { font-size: clamp(32px, 9vw, 44px); }
+  .shop-grid, .search-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .shop-card h2 { font-size: 22px; }
+  .category-product-item { width: min(78vw, 260px); }
+  .cart-line { grid-template-columns: 72px minmax(0, 1fr); }
+  .cart-line strong { grid-column: 2; }
+  .form-grid button, .checkout-grid button, .cart-checkout { width: 100%; text-align: center; box-sizing: border-box; }
+  .form-grid input, .form-grid textarea, .checkout-grid input, .checkout-grid textarea, .checkout-grid select, .search-box input { font-size: 16px; }
+  .uniko-pdp-buy { flex-direction: column; }
+  .uniko-pdp-qty, .uniko-pdp-atc { width: 100%; box-sizing: border-box; }
+  .uniko-pdp-variant-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .uniko-pdp-variant-option { width: 100%; height: auto; min-height: 118px; }
+  .about-photos { grid-template-columns: 1fr; }
+  .uniko-pdp table, .home-compare-section table { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 380px) {
+  .header-tools { gap: 2px; }
+  .promo-bar { letter-spacing: 0.04em; }
+}
 
   </style>
 </head>
@@ -3078,7 +3105,7 @@ body.uniko-cart-open { overflow: hidden; }
           <div class="uniko-pdp-wrap">
             <div class="uniko-pdp-gallery-col">
               <div class="uniko-pdp-main">
-                <img class="uniko-pdp-main-img" src="../images/catalog/rajel-beard-spray.png" alt="Rajel Beard Spray">
+                <img class="uniko-pdp-main-img" src="../images/catalog/rajel-beard-spray.jpg" alt="Rajel Beard Spray" width="800" height="800" decoding="async" fetchpriority="high">
               </div>
             </div>
             
@@ -3086,6 +3113,7 @@ body.uniko-cart-open { overflow: hidden; }
       <a class="uniko-pdp-back" href="../shop.html">← <span data-i18n="pdp_back">Back to shop</span></a>
       <p class="uniko-pdp-eyebrow">UniKo Beauties | Beard Care Range</p>
       <h1 class="uniko-pdp-title" data-product-title="rajel-beard-spray">Rajel Beard Spray</h1>
+      
       <p class="uniko-pdp-audience" data-i18n="who_men">For who: Men, Boys</p>
       <div class="uniko-pdp-rating" role="img" aria-label="5 out of 5 stars">
         <span class="uniko-pdp-stars" aria-hidden="true">★★★★★</span>
@@ -3110,7 +3138,7 @@ body.uniko-cart-open { overflow: hidden; }
         <p class="uniko-manual-pay-note" data-i18n="manual_pay_note">Pay the checkout total yourself. Delivery depends on the country and is never more than $20. Then upload your receipt.</p>
       </div>
       <p class="order-note">Theme had no stored Rajel price. This page uses the same band as Xtremely Pretty Spray until you confirm the real price.</p>
-      <form class="uniko-pdp-form" data-add-to-cart data-handle="rajel-beard-spray" data-title="Rajel Beard Spray" data-usd="9.99" data-xof="4000" data-eur="9.5" data-mad="90" data-label="9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)" data-image="images/catalog/rajel-beard-spray.png">
+      <form class="uniko-pdp-form" data-add-to-cart data-handle="rajel-beard-spray" data-title="Rajel Beard Spray" data-usd="9.99" data-xof="4000" data-eur="9.5" data-mad="90" data-label="9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)" data-image="images/catalog/rajel-beard-spray.jpg">
         
         <div class="uniko-pdp-buy">
           <div class="uniko-pdp-qty">
@@ -3296,7 +3324,7 @@ body.uniko-cart-open { overflow: hidden; }
           <h3 class="review-card-title" data-i18n="pdp_rajel_rev1_title">Morning beard mist</h3>
           <p class="review-card-body" data-i18n="pdp_rajel_rev1_body">Shake and spray all over. Peppermint feels fresh and it takes a minute before I leave the house.</p>
           <div class="review-card-product">
-            <img class="review-product-thumb" src="../images/catalog/rajel-beard-spray.png" alt="">
+            <img class="review-product-thumb" src="../images/catalog/rajel-beard-spray.jpg" alt="">
             <p class="review-product-name">Rajel Beard Spray</p>
           </div>
         </article>
@@ -3315,7 +3343,7 @@ body.uniko-cart-open { overflow: hidden; }
           <h3 class="review-card-title" data-i18n="pdp_rajel_rev2_title">Light, not greasy</h3>
           <p class="review-card-body" data-i18n="pdp_rajel_rev2_body">Aloe and vitamin E, no heavy oil. I apply it delicately and the beard stays soft.</p>
           <div class="review-card-product">
-            <img class="review-product-thumb" src="../images/catalog/rajel-beard-spray.png" alt="">
+            <img class="review-product-thumb" src="../images/catalog/rajel-beard-spray.jpg" alt="">
             <p class="review-product-name">Rajel Beard Spray</p>
           </div>
         </article>
@@ -3334,7 +3362,7 @@ body.uniko-cart-open { overflow: hidden; }
           <h3 class="review-card-title" data-i18n="pdp_rajel_rev3_title">Clear who it’s for</h3>
           <p class="review-card-body" data-i18n="pdp_rajel_rev3_body">Men and boys — that’s us. Morning spray is now part of the routine.</p>
           <div class="review-card-product">
-            <img class="review-product-thumb" src="../images/catalog/rajel-beard-spray.png" alt="">
+            <img class="review-product-thumb" src="../images/catalog/rajel-beard-spray.jpg" alt="">
             <p class="review-product-name">Rajel Beard Spray</p>
           </div>
         </article>

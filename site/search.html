@@ -2,7 +2,7 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Search · Uniko Beauties</title>
   <link rel="icon" type="image/png" href="images/brand-logo.png">
   <meta name="description" content="Uniko Beauties — Search">
@@ -2964,6 +2964,33 @@ body.uniko-cart-open { overflow: hidden; }
 .about-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
 .about-photos img { width: 100%; border-radius: 16px; }
 .search-box { margin: 8px 0 22px; max-width: 420px; }
+img:not(.logo-img):not(.mobile-drawer-brand-img), video { max-width: 100%; }
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img,
+.uniko-pdp-main-img,
+.uniko-pdp-variant-option img { max-width: none; }
+.pay-account span, .policy, .page-lead { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .page-wrap { padding: 18px 14px 64px; }
+  .page-title { font-size: clamp(32px, 9vw, 44px); }
+  .shop-grid, .search-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .shop-card h2 { font-size: 22px; }
+  .category-product-item { width: min(78vw, 260px); }
+  .cart-line { grid-template-columns: 72px minmax(0, 1fr); }
+  .cart-line strong { grid-column: 2; }
+  .form-grid button, .checkout-grid button, .cart-checkout { width: 100%; text-align: center; box-sizing: border-box; }
+  .form-grid input, .form-grid textarea, .checkout-grid input, .checkout-grid textarea, .checkout-grid select, .search-box input { font-size: 16px; }
+  .uniko-pdp-buy { flex-direction: column; }
+  .uniko-pdp-qty, .uniko-pdp-atc { width: 100%; box-sizing: border-box; }
+  .uniko-pdp-variant-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .uniko-pdp-variant-option { width: 100%; height: auto; min-height: 118px; }
+  .about-photos { grid-template-columns: 1fr; }
+  .uniko-pdp table, .home-compare-section table { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 380px) {
+  .header-tools { gap: 2px; }
+  .promo-bar { letter-spacing: 0.04em; }
+}
 
   </style>
 </head>
@@ -3076,28 +3103,28 @@ body.uniko-cart-open { overflow: hidden; }
 
 <main class="page-wrap"><h1 class="page-title" data-i18n="search_h1">Search</h1><div class="search-box"><input id="site-search" type="search" placeholder="Search products" aria-label="Search products" data-i18n-placeholder="page_search_ph" data-i18n-aria="page_search_label"></div><div class="search-grid shop-grid">
         <article class="shop-card" data-search="aloe vera shampoo aloe-vera-shampoo">
-          <a href="products/aloe-vera-shampoo.html"><img src="images/catalog/aloe-vera-shampoo.png" alt="Aloe vera shampoo"></a>
+          <a href="products/aloe-vera-shampoo.html"><img src="images/catalog/aloe-vera-shampoo.jpg" alt="Aloe vera shampoo"></a>
           <h2><a href="products/aloe-vera-shampoo.html" data-product-title="aloe-vera-shampoo">Aloe vera shampoo</a></h2>
           <p class="shop-price uniko-display-price" data-uniko-price-handle="aloe-vera-shampoo">—</p>
           <a class="category-card-shop-btn" href="products/aloe-vera-shampoo.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="xtremely pretty spray xtremely-pretty-spray">
-          <a href="products/xtremely-pretty-spray.html"><img src="images/catalog/xtremely-pretty-spray.png" alt="Xtremely Pretty Spray"></a>
+          <a href="products/xtremely-pretty-spray.html"><img src="images/catalog/xtremely-pretty-spray.jpg" alt="Xtremely Pretty Spray"></a>
           <h2><a href="products/xtremely-pretty-spray.html" data-product-title="xtremely-pretty-spray">Xtremely Pretty Spray</a></h2>
           <p class="shop-price uniko-display-price" data-uniko-price-handle="xtremely-pretty-spray">—</p>
           <a class="category-card-shop-btn" href="products/xtremely-pretty-spray.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="hair milk goldy treasure hair-milk">
-          <a href="products/hair-milk.html"><img src="images/catalog/hair-milk.png" alt="Hair Milk Goldy Treasure"></a>
+          <a href="products/hair-milk.html"><img src="images/catalog/hair-milk.jpg" alt="Hair Milk Goldy Treasure"></a>
           <h2><a href="products/hair-milk.html" data-product-title="hair-milk">Hair Milk Goldy Treasure</a></h2>
           <p class="shop-price uniko-display-price" data-uniko-price-handle="hair-milk">—</p>
           <a class="category-card-shop-btn" href="products/hair-milk.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="mask pouss+ 2 in 1 mask-pouss-2-in-1">
-          <a href="products/mask-pouss-2-in-1.html"><img src="images/catalog/mask-pouss-2-in-1.png" alt="Mask Pouss+ 2 in 1"></a>
+          <a href="products/mask-pouss-2-in-1.html"><img src="images/catalog/mask-pouss-2-in-1.jpg" alt="Mask Pouss+ 2 in 1"></a>
           <h2><a href="products/mask-pouss-2-in-1.html" data-product-title="mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a></h2>
           <p class="shop-price uniko-display-price" data-uniko-price-handle="mask-pouss-2-in-1">—</p>
           <a class="category-card-shop-btn" href="products/mask-pouss-2-in-1.html" data-i18n="shop_now">Shop now</a>
@@ -3111,7 +3138,7 @@ body.uniko-cart-open { overflow: hidden; }
         </article>
 
         <article class="shop-card" data-search="queeny lotion queeny-lotion">
-          <a href="products/queeny-lotion.html"><img src="images/catalog/queeny-lotion.png" alt="Queeny Lotion"></a>
+          <a href="products/queeny-lotion.html"><img src="images/catalog/queeny-lotion.jpg" alt="Queeny Lotion"></a>
           <h2><a href="products/queeny-lotion.html" data-product-title="queeny-lotion">Queeny Lotion</a></h2>
           <p class="shop-price uniko-display-price" data-uniko-price-handle="queeny-lotion">—</p>
           <a class="category-card-shop-btn" href="products/queeny-lotion.html" data-i18n="shop_now">Shop now</a>
@@ -3132,14 +3159,14 @@ body.uniko-cart-open { overflow: hidden; }
         </article>
 
         <article class="shop-card" data-search="rajel beard spray rajel-beard-spray">
-          <a href="products/rajel-beard-spray.html"><img src="images/catalog/rajel-beard-spray.png" alt="Rajel Beard Spray"></a>
+          <a href="products/rajel-beard-spray.html"><img src="images/catalog/rajel-beard-spray.jpg" alt="Rajel Beard Spray"></a>
           <h2><a href="products/rajel-beard-spray.html" data-product-title="rajel-beard-spray">Rajel Beard Spray</a></h2>
           <p class="shop-price uniko-display-price" data-uniko-price-handle="rajel-beard-spray">—</p>
           <a class="category-card-shop-btn" href="products/rajel-beard-spray.html" data-i18n="shop_now">Shop now</a>
         </article>
 
         <article class="shop-card" data-search="moisturizing balm moisturizing-balm">
-          <a href="products/moisturizing-balm.html"><img src="images/catalog/moisturizing-balm.png" alt="Moisturizing Balm"></a>
+          <a href="products/moisturizing-balm.html"><img src="images/catalog/moisturizing-balm.jpg" alt="Moisturizing Balm"></a>
           <h2><a href="products/moisturizing-balm.html" data-product-title="moisturizing-balm">Moisturizing Balm</a></h2>
           <p class="shop-price uniko-display-price" data-uniko-price-handle="moisturizing-balm">—</p>
           <a class="category-card-shop-btn" href="products/moisturizing-balm.html" data-i18n="shop_now">Shop now</a>

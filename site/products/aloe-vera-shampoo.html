@@ -2,7 +2,7 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Aloe vera shampoo · Uniko Beauties</title>
   <link rel="icon" type="image/png" href="../images/brand-logo.png">
   <meta name="description" content="A gentle aloe vera shampoo for body and hair (500 ml). Cleanses while helping maintain moisture and comfort for all skin and hair types. Free from sulfates, silicones and parabens.">
@@ -2964,6 +2964,33 @@ body.uniko-cart-open { overflow: hidden; }
 .about-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
 .about-photos img { width: 100%; border-radius: 16px; }
 .search-box { margin: 8px 0 22px; max-width: 420px; }
+img:not(.logo-img):not(.mobile-drawer-brand-img), video { max-width: 100%; }
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img,
+.uniko-pdp-main-img,
+.uniko-pdp-variant-option img { max-width: none; }
+.pay-account span, .policy, .page-lead { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .page-wrap { padding: 18px 14px 64px; }
+  .page-title { font-size: clamp(32px, 9vw, 44px); }
+  .shop-grid, .search-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .shop-card h2 { font-size: 22px; }
+  .category-product-item { width: min(78vw, 260px); }
+  .cart-line { grid-template-columns: 72px minmax(0, 1fr); }
+  .cart-line strong { grid-column: 2; }
+  .form-grid button, .checkout-grid button, .cart-checkout { width: 100%; text-align: center; box-sizing: border-box; }
+  .form-grid input, .form-grid textarea, .checkout-grid input, .checkout-grid textarea, .checkout-grid select, .search-box input { font-size: 16px; }
+  .uniko-pdp-buy { flex-direction: column; }
+  .uniko-pdp-qty, .uniko-pdp-atc { width: 100%; box-sizing: border-box; }
+  .uniko-pdp-variant-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .uniko-pdp-variant-option { width: 100%; height: auto; min-height: 118px; }
+  .about-photos { grid-template-columns: 1fr; }
+  .uniko-pdp table, .home-compare-section table { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 380px) {
+  .header-tools { gap: 2px; }
+  .promo-bar { letter-spacing: 0.04em; }
+}
 
   </style>
 </head>
@@ -3078,7 +3105,7 @@ body.uniko-cart-open { overflow: hidden; }
           <div class="uniko-pdp-wrap">
             <div class="uniko-pdp-gallery-col">
               <div class="uniko-pdp-main">
-                <img class="uniko-pdp-main-img" src="../images/catalog/aloe-vera-shampoo.png" alt="Aloe vera shampoo">
+                <img class="uniko-pdp-main-img" src="../images/catalog/aloe-vera-shampoo.jpg" alt="Aloe vera shampoo" width="800" height="800" decoding="async" fetchpriority="high">
               </div>
             </div>
             
@@ -3111,8 +3138,8 @@ body.uniko-cart-open { overflow: hidden; }
         <p class="uniko-manual-pay-note" data-i18n="manual_pay_note">Pay the checkout total yourself. Delivery depends on the country and is never more than $20. Then upload your receipt.</p>
       </div>
       
-      <form class="uniko-pdp-form" data-add-to-cart data-handle="aloe-vera-shampoo" data-title="Aloe vera shampoo" data-usd="10.85" data-xof="5000" data-eur="8.9" data-mad="75" data-label="10.85$ (USD) / 5000 Fcfa / 8,90€ / 75 Dh (Moroccan)" data-image="images/catalog/aloe-vera-shampoo.png">
-        <div class="uniko-pdp-variant-picker"><p class="uniko-pdp-variant-label" data-pdp-selected-variant>Shampo For Lock</p><div class="uniko-pdp-variant-options" role="group"><button type="button" class="uniko-pdp-variant-option" data-pdp-variant-option data-variant-id="lock" aria-pressed="true"><img src="../images/catalog/aloe-vera-shampoo.png" alt="" width="60" height="60"><span data-i18n="var_lock">Shampo For Lock</span></button><button type="button" class="uniko-pdp-variant-option" data-pdp-variant-option data-variant-id="natural" aria-pressed="false"><img src="../images/catalog/aloe-vera-shampoo.png" alt="" width="60" height="60"><span data-i18n="var_natural">Shampo For Natural</span></button></div></div>
+      <form class="uniko-pdp-form" data-add-to-cart data-handle="aloe-vera-shampoo" data-title="Aloe vera shampoo" data-usd="10.85" data-xof="5000" data-eur="8.9" data-mad="75" data-label="10.85$ (USD) / 5000 Fcfa / 8,90€ / 75 Dh (Moroccan)" data-image="images/catalog/aloe-vera-shampoo.jpg">
+        <div class="uniko-pdp-variant-picker"><p class="uniko-pdp-variant-label" data-pdp-selected-variant>Shampo For Lock</p><div class="uniko-pdp-variant-options" role="group"><button type="button" class="uniko-pdp-variant-option" data-pdp-variant-option data-variant-id="lock" aria-pressed="true"><img src="../images/catalog/aloe-vera-shampoo.jpg" alt="" width="60" height="60"><span data-i18n="var_lock">Shampo For Lock</span></button><button type="button" class="uniko-pdp-variant-option" data-pdp-variant-option data-variant-id="natural" aria-pressed="false"><img src="../images/catalog/aloe-vera-shampoo.jpg" alt="" width="60" height="60"><span data-i18n="var_natural">Shampo For Natural</span></button></div></div>
         <div class="uniko-pdp-buy">
           <div class="uniko-pdp-qty">
             <button type="button" class="uniko-pdp-qty-btn" data-qty-minus aria-label="Decrease quantity">−</button>
@@ -3305,7 +3332,7 @@ body.uniko-cart-open { overflow: hidden; }
             <h3 class="review-card-title" data-i18n="pdp_rev1_title">Gentle on my curls</h3>
             <p class="review-card-body" data-i18n="pdp_rev1_body">Cleans without stripping. My scalp feels calm and my locks stay soft after every wash.</p>
             <div class="review-card-product">
-              <img class="review-product-thumb" src="../images/catalog/aloe-vera-shampoo.png" alt="">
+              <img class="review-product-thumb" src="../images/catalog/aloe-vera-shampoo.jpg" alt="">
               <p class="review-product-name">Aloe vera shampoo</p>
             </div>
           </article>
@@ -3324,7 +3351,7 @@ body.uniko-cart-open { overflow: hidden; }
             <h3 class="review-card-title" data-i18n="pdp_rev2_title">One bottle for shower</h3>
             <p class="review-card-body" data-i18n="pdp_rev2_body">Love using the same aloe shampoo on hair and body — simple and smells fresh, not heavy.</p>
             <div class="review-card-product">
-              <img class="review-product-thumb" src="../images/catalog/aloe-vera-shampoo.png" alt="">
+              <img class="review-product-thumb" src="../images/catalog/aloe-vera-shampoo.jpg" alt="">
               <p class="review-product-name">Aloe vera shampoo</p>
             </div>
           </article>
@@ -3343,7 +3370,7 @@ body.uniko-cart-open { overflow: hidden; }
             <h3 class="review-card-title" data-i18n="pdp_rev3_title">No harsh foam</h3>
             <p class="review-card-body" data-i18n="pdp_rev3_body">Sulfate-free lather is light but my hair feels clean. Great for my sensitive skin too.</p>
             <div class="review-card-product">
-              <img class="review-product-thumb" src="../images/catalog/aloe-vera-shampoo.png" alt="">
+              <img class="review-product-thumb" src="../images/catalog/aloe-vera-shampoo.jpg" alt="">
               <p class="review-product-name">Aloe vera shampoo</p>
             </div>
           </article>

@@ -2,7 +2,7 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Uniko Beauties</title>
   <link rel="icon" type="image/png" href="images/brand-logo.png">
   <meta name="description" content="Uniko Beauties: botanical hair, face, beard and body care with aloe vera.">
@@ -2964,6 +2964,33 @@ body.uniko-cart-open { overflow: hidden; }
 .about-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
 .about-photos img { width: 100%; border-radius: 16px; }
 .search-box { margin: 8px 0 22px; max-width: 420px; }
+img:not(.logo-img):not(.mobile-drawer-brand-img), video { max-width: 100%; }
+.category-product-visual .category-card-media img,
+.category-product-visual .category-card-img,
+.uniko-pdp-main-img,
+.uniko-pdp-variant-option img { max-width: none; }
+.pay-account span, .policy, .page-lead { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .page-wrap { padding: 18px 14px 64px; }
+  .page-title { font-size: clamp(32px, 9vw, 44px); }
+  .shop-grid, .search-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .shop-card h2 { font-size: 22px; }
+  .category-product-item { width: min(78vw, 260px); }
+  .cart-line { grid-template-columns: 72px minmax(0, 1fr); }
+  .cart-line strong { grid-column: 2; }
+  .form-grid button, .checkout-grid button, .cart-checkout { width: 100%; text-align: center; box-sizing: border-box; }
+  .form-grid input, .form-grid textarea, .checkout-grid input, .checkout-grid textarea, .checkout-grid select, .search-box input { font-size: 16px; }
+  .uniko-pdp-buy { flex-direction: column; }
+  .uniko-pdp-qty, .uniko-pdp-atc { width: 100%; box-sizing: border-box; }
+  .uniko-pdp-variant-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .uniko-pdp-variant-option { width: 100%; height: auto; min-height: 118px; }
+  .about-photos { grid-template-columns: 1fr; }
+  .uniko-pdp table, .home-compare-section table { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 380px) {
+  .header-tools { gap: 2px; }
+  .promo-bar { letter-spacing: 0.04em; }
+}
 
   </style>
 </head>
@@ -3100,7 +3127,7 @@ body.uniko-cart-open { overflow: hidden; }
           <div class="category-product-item" role="listitem">
             <a class="category-product-visual" href="products/aloe-vera-shampoo.html" aria-label="Aloe vera shampoo">
               <div class="category-card-media">
-                <img class="category-card-img" src="images/catalog/aloe-vera-shampoo.png" alt="Aloe Vera Shampoo" width="560" height="700" loading="lazy" decoding="async">
+                <img class="category-card-img" src="images/catalog/aloe-vera-shampoo.jpg" alt="Aloe Vera Shampoo" width="560" height="700" loading="lazy" decoding="async">
               </div>
             </a>
             <div class="category-card-details">
@@ -3114,7 +3141,7 @@ body.uniko-cart-open { overflow: hidden; }
           </div>
           <div class="category-product-item" role="listitem">
             <a class="category-product-visual" href="products/xtremely-pretty-spray.html" aria-label="Xtremely Pretty Spray">
-              <div class="category-card-media"><img class="category-card-img" src="images/catalog/xtremely-pretty-spray.png" alt="Xtremely Pretty Spray" width="560" height="700" loading="lazy" decoding="async"></div>
+              <div class="category-card-media"><img class="category-card-img" src="images/catalog/xtremely-pretty-spray.jpg" alt="Xtremely Pretty Spray" width="560" height="700" loading="lazy" decoding="async"></div>
             </a>
             <div class="category-card-details">
               <a class="category-card-product-title" href="products/xtremely-pretty-spray.html" data-product-title="xtremely-pretty-spray">Xtremely Pretty Spray</a><p class="category-card-price-now uniko-display-price" data-uniko-price-handle="xtremely-pretty-spray">—</p>
@@ -3127,7 +3154,7 @@ body.uniko-cart-open { overflow: hidden; }
           </div>
           <div class="category-product-item" role="listitem">
             <a class="category-product-visual" href="products/hair-milk.html" aria-label="Hair Milk Goldy Treasure">
-              <div class="category-card-media"><img class="category-card-img" src="images/catalog/hair-milk.png" alt="Hair Milk Goldy Treasure" width="560" height="700" loading="lazy" decoding="async"></div>
+              <div class="category-card-media"><img class="category-card-img" src="images/catalog/hair-milk.jpg" alt="Hair Milk Goldy Treasure" width="560" height="700" loading="lazy" decoding="async"></div>
             </a>
             <div class="category-card-details">
               <a class="category-card-product-title" href="products/hair-milk.html" data-product-title="hair-milk">Hair Milk Goldy Treasure</a><p class="category-card-price-now uniko-display-price" data-uniko-price-handle="hair-milk">—</p>
@@ -3140,7 +3167,7 @@ body.uniko-cart-open { overflow: hidden; }
           </div>
           <div class="category-product-item" role="listitem">
             <a class="category-product-visual" href="products/mask-pouss-2-in-1.html" aria-label="Mask Pouss+ 2 in 1">
-              <div class="category-card-media"><img class="category-card-img" src="images/catalog/mask-pouss-2-in-1.png" alt="Mask Pouss+ 2 in 1" width="560" height="700" loading="lazy" decoding="async"></div>
+              <div class="category-card-media"><img class="category-card-img" src="images/catalog/mask-pouss-2-in-1.jpg" alt="Mask Pouss+ 2 in 1" width="560" height="700" loading="lazy" decoding="async"></div>
             </a>
             <div class="category-card-details">
               <a class="category-card-product-title" href="products/mask-pouss-2-in-1.html" data-product-title="mask-pouss-2-in-1">Mask Pouss+ 2 in 1</a><p class="category-card-price-now uniko-display-price" data-uniko-price-handle="mask-pouss-2-in-1">—</p>
@@ -3166,7 +3193,7 @@ body.uniko-cart-open { overflow: hidden; }
           </div>
           <div class="category-product-item" role="listitem">
             <a class="category-product-visual" href="products/queeny-lotion.html" aria-label="Queeny Lotion">
-              <div class="category-card-media"><img class="category-card-img" src="images/catalog/queeny-lotion.png" alt="Queeny Lotion" width="560" height="700" loading="lazy" decoding="async"></div>
+              <div class="category-card-media"><img class="category-card-img" src="images/catalog/queeny-lotion.jpg" alt="Queeny Lotion" width="560" height="700" loading="lazy" decoding="async"></div>
             </a>
             <div class="category-card-details">
               <a class="category-card-product-title" href="products/queeny-lotion.html" data-product-title="queeny-lotion">Queeny Lotion</a><p class="category-card-price-now uniko-display-price" data-uniko-price-handle="queeny-lotion">—</p>
@@ -3205,7 +3232,7 @@ body.uniko-cart-open { overflow: hidden; }
           </div>
           <div class="category-product-item" role="listitem">
             <a class="category-product-visual" href="products/rajel-beard-spray.html" aria-label="Rajel Beard Spray">
-              <div class="category-card-media"><img class="category-card-img" src="images/catalog/rajel-beard-spray.png" alt="Rajel Beard Spray" width="560" height="700" loading="lazy" decoding="async"></div>
+              <div class="category-card-media"><img class="category-card-img" src="images/catalog/rajel-beard-spray.jpg" alt="Rajel Beard Spray" width="560" height="700" loading="lazy" decoding="async"></div>
             </a>
             <div class="category-card-details">
               <a class="category-card-product-title" href="products/rajel-beard-spray.html" data-product-title="rajel-beard-spray">Rajel Beard Spray</a><p class="category-card-price-now uniko-display-price" data-uniko-price-handle="rajel-beard-spray">—</p>
@@ -3218,7 +3245,7 @@ body.uniko-cart-open { overflow: hidden; }
           </div>
           <div class="category-product-item" role="listitem">
             <a class="category-product-visual" href="products/moisturizing-balm.html" aria-label="Moisturizing Balm">
-              <div class="category-card-media"><img class="category-card-img" src="images/catalog/moisturizing-balm.png" alt="Moisturizing Balm" width="560" height="700" loading="lazy" decoding="async"></div>
+              <div class="category-card-media"><img class="category-card-img" src="images/catalog/moisturizing-balm.jpg" alt="Moisturizing Balm" width="560" height="700" loading="lazy" decoding="async"></div>
             </a>
             <div class="category-card-details">
               <a class="category-card-product-title" href="products/moisturizing-balm.html" data-product-title="moisturizing-balm">Moisturizing Balm</a><p class="category-card-price-now uniko-display-price" data-uniko-price-handle="moisturizing-balm">—</p>
