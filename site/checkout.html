@@ -3153,8 +3153,8 @@ img:not(.logo-img):not(.mobile-drawer-brand-img), video { max-width: 100%; }
             </fieldset>
             <label><span data-i18n="co_notes">Notes</span><textarea name="notes" rows="3"></textarea></label>
             <label><span data-i18n="co_receipt">Payment receipt</span>
-              <input name="slip" type="file" accept="image/*,.pdf" required>
-              <span class="field-hint" data-i18n="co_receipt_hint">Photo or PDF under 1 MB. This is required so we can see that you paid.</span>
+              <input name="slip" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.gif,.heic,.pdf" required>
+              <span class="field-hint" data-i18n="co_receipt_hint">JPG, PNG, WebP, GIF or PDF under 8 MB. The photo is sent to our email.</span>
             </label>
             <button type="submit" data-i18n="co_send">Send order and receipt</button>
           </form>

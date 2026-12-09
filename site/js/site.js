@@ -364,22 +364,131 @@
     select.addEventListener("change", () => setCurrency(select.value));
   });
 
+  const SLIP_MAX = 8 * 1024 * 1024;
+
+  async function prepareSlip(file) {
+    const name = file.name || "receipt";
+    const okType = /image\/(jpeg|jpg|pjpeg|png|webp|gif|heic|heif|bmp)|application\/pdf/i.test(file.type || "") || /\.(jpe?g|png|webp|gif|heic|heif|bmp|pdf)$/i.test(name);
+    if (!okType) throw new Error("type");
+    if (file.size > SLIP_MAX) throw new Error("size");
+    if (!/^image\//i.test(file.type || "") || /gif|pdf/i.test(file.type || "")) return file;
+    try {
+      const bmp = await createImageBitmap(file);
+      const max = 1600;
+      let w = bmp.width;
+      let h = bmp.height;
+      if (w > max || h > max) {
+        const scale = Math.min(max / w, max / h);
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.82));
+      if (!blob || !blob.size) return file;
+      return new File([blob], name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+    } catch (error) {
+      return file;
+    }
+  }
+
+  async function hostSlip(file) {
+    const tryHost = async (url, fill) => {
+      const body = new FormData();
+      fill(body);
+      const res = await fetch(url, { method: "POST", body });
+      const text = await res.text();
+      try {
+        const data = JSON.parse(text);
+        const hosted = data && data.data && (data.data.url || data.data.display_url);
+        if (hosted) return String(hosted).replace("://tmpfiles.org/", "://tmpfiles.org/dl/");
+      } catch (error) {}
+      const trimmed = String(text || "").trim();
+      if (/^https?:\/\//i.test(trimmed) && trimmed.length < 400) return trimmed;
+      return "";
+    };
+    try {
+      const catbox = await tryHost("https://catbox.moe/user/api.php", (body) => {
+        body.append("reqtype", "fileupload");
+        body.append("fileToUpload", file);
+      });
+      if (catbox) return catbox;
+    } catch (error) {}
+    try {
+      return await tryHost("https://tmpfiles.org/api/v1/upload", (body) => body.append("file", file));
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function postReceiptCopy(payload, file) {
+    try {
+      let iframe = document.getElementById("uniko-mail-frame");
+      if (!iframe) {
+        iframe = document.createElement("iframe");
+        iframe.id = "uniko-mail-frame";
+        iframe.name = "uniko-mail-frame";
+        iframe.setAttribute("style", "position:absolute;width:0;height:0;border:0;overflow:hidden");
+        document.body.appendChild(iframe);
+      }
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = "https://formsubmit.co/unikobeauties@gmail.com";
+      form.enctype = "multipart/form-data";
+      form.target = "uniko-mail-frame";
+      const add = (name, value) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value == null ? "" : String(value);
+        form.appendChild(input);
+      };
+      add("_subject", payload.subject);
+      add("_captcha", "false");
+      add("_template", "table");
+      add("_next", "https://unikobeauties.com/thank-you.html");
+      Object.keys(payload.fields).forEach((key) => add(key, payload.fields[key]));
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.name = "attachment";
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      fileInput.files = transfer.files;
+      form.appendChild(fileInput);
+      document.body.appendChild(form);
+      form.submit();
+      setTimeout(() => form.remove(), 12000);
+    } catch (error) {}
+  }
+
   async function sendMail(payload) {
+    if (payload.file) {
+      payload.file = await prepareSlip(payload.file);
+      const hosted = await hostSlip(payload.file);
+      payload.fields.payment_slip = payload.file.name;
+      if (hosted) {
+        payload.fields.payment_slip_url = hosted;
+        payload.fields.open_the_receipt_here = hosted;
+      }
+      postReceiptCopy(payload, payload.file);
+    }
+
     const endpoint = root + "send-order.php";
     try {
-      const phpRes = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: payload.type,
-          orderNo: payload.orderNo,
-          subject: payload.subject,
-          email: payload.email,
-          fields: payload.fields
-        })
-      });
+      const phpBody = new FormData();
+      phpBody.append("payload", JSON.stringify({
+        type: payload.type,
+        orderNo: payload.orderNo,
+        subject: payload.subject,
+        email: payload.email,
+        fields: payload.fields
+      }));
+      if (payload.file) phpBody.append("slip", payload.file, payload.file.name);
+      const phpRes = await fetch(endpoint, { method: "POST", body: phpBody });
       const phpData = await phpRes.json().catch(() => null);
-      if (phpRes.ok && phpData && phpData.ok && !payload.file) return phpData;
+      if (phpRes.ok && phpData && phpData.ok) return phpData;
     } catch (error) {}
 
     const body = new FormData();
@@ -389,7 +498,6 @@
     body.append("_replyto", payload.email || "unikobeauties@gmail.com");
     Object.keys(payload.fields).forEach((key) => body.append(key, payload.fields[key] == null ? "" : String(payload.fields[key])));
     body.append("_gotcha", "");
-    if (payload.file) body.append("attachment", payload.file, payload.file.name);
     let res;
     try {
       res = await fetch("https://flowform.to/unikobeauties@gmail.com", {
@@ -407,7 +515,11 @@
     return { ok: true, order: payload.orderNo, via: "flowform" };
   }
 
-  const mailError = () => tr("We could not send the email. Please try again, or email unikobeauties@gmail.com.", "L'e-mail n'a pas pu être envoyé. Réessayez, ou écrivez à unikobeauties@gmail.com.");
+  const mailError = (error) => {
+    if (error && error.message === "type") return tr("Use a JPG, PNG, WebP, GIF or PDF of the payment slip.", "Utilisez un JPG, PNG, WebP, GIF ou PDF du reçu.");
+    if (error && error.message === "size") return tr("The payment slip is too large. Use a photo or PDF under 8 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 8 Mo.");
+    return tr("We could not send the email. Please try again, or email unikobeauties@gmail.com.", "L'e-mail n'a pas pu être envoyé. Réessayez, ou écrivez à unikobeauties@gmail.com.");
+  };
 
   const checkout = document.getElementById("checkout-form");
   checkout?.addEventListener("submit", async (event) => {
@@ -430,9 +542,9 @@
       status.className = "form-status is-error";
       return;
     }
-    if (file.size > 1024 * 1024) {
+    if (file.size > 8 * 1024 * 1024) {
       status.hidden = false;
-      status.textContent = tr("The payment slip is too large. Use a photo or PDF under 1 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 1 Mo.");
+      status.textContent = tr("The payment slip is too large. Use a photo or PDF under 8 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 8 Mo.");
       status.className = "form-status is-error";
       return;
     }
@@ -521,9 +633,9 @@
       status.className = "form-status is-error";
       return;
     }
-    if (file.size > 1024 * 1024) {
+    if (file.size > 8 * 1024 * 1024) {
       status.hidden = false;
-      status.textContent = tr("The payment slip is too large. Use a photo or PDF under 1 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 1 Mo.");
+      status.textContent = tr("The payment slip is too large. Use a photo or PDF under 8 MB.", "Le reçu est trop lourd. Utilisez une photo ou un PDF de moins de 8 Mo.");
       status.className = "form-status is-error";
       return;
     }
@@ -538,10 +650,11 @@
         email: data.email,
         file,
         fields: {
+          name: data.email,
           order_number: data.order_number,
           email: data.email,
           payment_slip: file.name,
-          message: "Customer says this order is paid. The receipt is attached."
+          message: "Customer says this order is paid. Open the receipt photo in this email."
         }
       });
       slipForm.reset();
