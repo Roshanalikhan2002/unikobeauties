@@ -467,11 +467,7 @@
     if (payload.file) {
       payload.file = await prepareSlip(payload.file);
       const hosted = await hostSlip(payload.file);
-      payload.fields.payment_slip = payload.file.name;
-      if (hosted) {
-        payload.fields.payment_slip_url = hosted;
-        payload.fields.open_the_receipt_here = hosted;
-      }
+      payload.fields.payment_slip = hosted || payload.file.name;
       postReceiptCopy(payload, payload.file);
     }
 
@@ -580,7 +576,6 @@
           delivery_fee: formatMoney(quote.ship, quote.currency),
           total_paid: formatMoney(quote.total, quote.currency),
           notes: data.notes || "",
-          payment_slip: file.name,
           order_details: text
         }
       });
@@ -653,7 +648,6 @@
           name: data.email,
           order_number: data.order_number,
           email: data.email,
-          payment_slip: file.name,
           message: "Customer says this order is paid. Open the receipt photo in this email."
         }
       });
