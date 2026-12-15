@@ -103,8 +103,39 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 11px 16px;
+      padding: 11px 0;
       line-height: 1.4;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .promo-track {
+      display: flex;
+      width: max-content;
+      animation: promo-marquee 36s linear infinite;
+    }
+
+    .promo-group {
+      display: flex;
+      flex: none;
+      justify-content: space-around;
+      min-width: 100vw;
+    }
+
+    .promo-group span { padding: 0 36px; }
+
+    .promo-bar:hover .promo-track { animation-play-state: paused; }
+
+    @keyframes promo-marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .promo-bar { white-space: normal; }
+      .promo-track { width: auto; animation: none; }
+      .promo-group { width: 100%; min-width: 0; }
+      .promo-group[aria-hidden], .promo-group span:not(:first-child) { display: none; }
     }
 
     .header {
@@ -2364,7 +2395,12 @@
 </head>
 <body>
   <div class="site-top" id="site-top">
-  <div class="promo-bar" role="region" data-i18n-aria="promo_aria" data-i18n="promo">Botanical beauty for your daily routine</div>
+  <div class="promo-bar" role="region" data-i18n-aria="promo_aria">
+    <div class="promo-track">
+      <div class="promo-group"><span data-i18n="promo_gift">Buy any 2 products, get 1 YIRI Soap free</span><span data-i18n="promo">Botanical beauty for your daily routine</span><span data-i18n="promo_gift">Buy any 2 products, get 1 YIRI Soap free</span><span data-i18n="promo">Botanical beauty for your daily routine</span></div>
+      <div class="promo-group" aria-hidden="true"><span data-i18n="promo_gift">Buy any 2 products, get 1 YIRI Soap free</span><span data-i18n="promo">Botanical beauty for your daily routine</span><span data-i18n="promo_gift">Buy any 2 products, get 1 YIRI Soap free</span><span data-i18n="promo">Botanical beauty for your daily routine</span></div>
+    </div>
+  </div>
   <header class="header" id="site-header">
     <div class="header-top">
       <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">

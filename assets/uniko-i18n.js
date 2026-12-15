@@ -3,6 +3,7 @@
 
   const T = {
     en: {
+      promo_gift: "Buy any 2 products, get 1 YIRI Soap free",
       promo: "Botanical beauty for your daily routine",
       promo_aria: "Botanical beauty for your daily routine",
       rewards: "Rewards",
@@ -791,6 +792,7 @@
       var_natural: "Shampo For Natural",
     },
     fr: {
+      promo_gift: "2 produits achet\u00e9s = 1 savon YIRI offert",
       promo: "La beaut\u00e9 botanique au quotidien",
       promo_aria: "La beaut\u00e9 botanique au quotidien",
       rewards: "R\u00e9compenses",

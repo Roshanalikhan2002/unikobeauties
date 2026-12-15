@@ -282,6 +282,8 @@ body.uniko-cart-open { overflow: hidden; }
 .cart-line { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .cart-line img { width: 84px; height: 104px; object-fit: cover; border-radius: 12px; background: var(--card-bg); }
 .cart-qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
+.is-gift .uniko-cart-line-title, .is-gift h2 { color: var(--green); }
+.gift-tag { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: var(--green); color: #fff; font-size: 11px; font-weight: 700; }
 .cart-qty button, .cart-remove { border: 1px solid var(--line); background: #fff; border-radius: 999px; min-width: 32px; height: 32px; cursor: pointer; }
 .cart-total { margin: 18px 0; font-weight: 700; color: var(--green); }
 .field-hint { font-weight: 500; color: #5c564e; font-size: 12px; }
@@ -807,6 +809,30 @@ def write_js():
     });
   };
   const subtotalOf = (items) => items.reduce((sum, item) => sum + unitOf(item, getCurrency()) * item.qty, 0);
+  const GIFT_EVERY = 2;
+  const giftItem = { handle: "yiri-soap" };
+  const giftQty = (items) => Math.floor(items.reduce((sum, item) => sum + item.qty, 0) / GIFT_EVERY);
+  const giftTitle = () => tr("YIRI Soap", "Savon YIRI");
+  const giftTag = () => tr("Free gift", "Cadeau offert");
+  const freeText = () => tr("Free", "Offert");
+  const drawerGift = (items) => giftQty(items) ? `
+      <article class="uniko-cart-line is-gift">
+        <span class="uniko-cart-thumb"><img src="${imageSrc(giftItem)}" alt="${giftTitle()}"></span>
+        <div>
+          <span class="gift-tag">${giftTag()}</span><br>
+          <span class="uniko-cart-line-title">${giftTitle()} \u00d7 ${giftQty(items)}</span>
+          <p class="uniko-cart-line-price">${freeText()}</p>
+        </div>
+      </article>` : "";
+  const cartGift = (items) => giftQty(items) ? `
+      <article class="cart-line is-gift">
+        <img src="${imageSrc(giftItem)}" alt="${giftTitle()}">
+        <div>
+          <span class="gift-tag">${giftTag()}</span>
+          <h2>${giftTitle()} \u00d7 ${giftQty(items)}</h2>
+        </div>
+        <strong>${freeText()}</strong>
+      </article>` : "";
   const SHIP_USD = {
     "Mali": 8,
     "Burkina Faso": 12, "Senegal": 12, "Côte d'Ivoire": 12, "Guinea": 12, "Niger": 12, "Benin": 12, "Togo": 12, "Mauritania": 12,
@@ -893,7 +919,7 @@ def write_js():
             <button type="button" class="uniko-cart-remove" data-drawer-remove="${lineId(item)}">${tr("Remove", "Retirer")}</button>
           </div>
         </div>
-      </article>`).join("");
+      </article>`).join("") + drawerGift(items);
     wrap.querySelectorAll("[data-drawer-inc], [data-drawer-dec], [data-drawer-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const handle = btn.getAttribute("data-drawer-inc") || btn.getAttribute("data-drawer-dec") || btn.getAttribute("data-drawer-remove");
@@ -976,7 +1002,7 @@ def write_js():
           </div>
         </div>
         <strong>${formatMoney(unitOf(item, currency) * item.qty, currency)}</strong>
-      </article>`).join("");
+      </article>`).join("") + cartGift(items);
     document.getElementById("cart-total").textContent = tr("Subtotal", "Sous-total") + ": " + formatMoney(subtotalOf(items), currency);
     box.querySelectorAll("[data-cart-inc], [data-cart-dec], [data-cart-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1000,6 +1026,7 @@ def write_js():
     const lines = items.map((item) =>
       lineTitle(item) + " x " + item.qty + "\n  " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "\n  Guide: " + item.label
     );
+    if (giftQty(items)) lines.push("FREE GIFT: YIRI Soap x " + giftQty(items));
     let text = lines.join("\n\n") + "\n\nPay in: " + quote.currency + "\nProducts: " + formatMoney(quote.sub, quote.currency);
     if (quote.ship == null) return text + "\nDelivery: country not selected";
     return text + "\nDelivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "\nTotal to pay: " + formatMoney(quote.total, quote.currency);
@@ -1018,7 +1045,8 @@ def write_js():
     const totals = quote.ship == null
       ? "<p>" + tr("Choose your delivery country to see the delivery fee and the total.", "Choisissez le pays de livraison pour voir les frais et le total.") + "</p>"
       : "<p>" + tr("Products", "Produits") + ": " + formatMoney(quote.sub, quote.currency) + "</p><p>" + tr("Delivery to", "Livraison vers") + " " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">" + tr("Total to pay", "Total à payer") + ": " + formatMoney(quote.total, quote.currency) + "</p>";
-    box.innerHTML = rows + totals;
+    const gift = giftQty(items) ? "<p><strong>" + giftTitle() + "</strong> \u00d7 " + giftQty(items) + " \u2014 " + giftTag() + "</p>" : "";
+    box.innerHTML = rows + gift + totals;
   };
   document.getElementById("delivery-country")?.addEventListener("change", renderCheckout);
 
