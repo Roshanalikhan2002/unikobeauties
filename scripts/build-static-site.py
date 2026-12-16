@@ -423,7 +423,7 @@ def product_info(p, prefix):
           </select>
         </label>
         <p class="uniko-display-price uniko-pdp-price" data-uniko-price-handle="{p["handle"]}" data-pdp-current-price>—</p>
-        <p class="uniko-manual-pay-note" data-i18n="manual_pay_note">Pay the checkout total yourself. Delivery depends on the country and is never more than $20. Then upload your receipt.</p>
+        <p class="uniko-manual-pay-note" data-i18n="manual_pay_note">Pay the checkout total yourself. Delivery depends on the country and is usually up to $20. Then upload your receipt.</p>
       </div>
       {note}
       <form class="uniko-pdp-form" data-add-to-cart data-handle="{p["handle"]}" data-title="{p["title"]}" data-usd="{p["usd"]}" data-xof="{p["xof"]}" data-eur="{p["eur"]}" data-mad="{p["mad"]}" data-label="{p["label"]}" data-image="{p["image"]}">
@@ -558,7 +558,7 @@ def drawer_html(prefix):
     <div class="uniko-cart-foot" data-cart-foot hidden>
       <p class="uniko-cart-subtotal"><span data-i18n="cart_subtotal">Subtotal</span> <strong data-cart-subtotal>—</strong></p>
       {PICKER}
-      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is never more than $20. You pay that total yourself, then upload the receipt.</p>
+      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is usually up to $20. You pay that total yourself, then upload the receipt.</p>
       <a class="uniko-cart-checkout" href="{prefix}cart.html" data-i18n="cart_view">View cart</a>
       <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="{prefix}checkout.html" data-i18n="cart_checkout">Checkout</a>
     </div>
@@ -1556,7 +1556,7 @@ def main():
           <h1 class="page-title" data-i18n="ship_h1">Shipping</h1>
           <p data-i18n="ship_intro">We send Uniko Beauties orders to the address you enter at checkout.</p>
           <h2 data-i18n="ship_h_charges">Delivery charges</h2>
-          <p data-i18n="ship_charges">Delivery is shown at checkout and depends on the country. It is never more than $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. It's an estimation as it could be less or more $ depending on the country/city. The checkout total is the amount to pay.</p>
+          <p data-i18n="ship_charges">Delivery is shown at checkout and depends on the country. It is usually up to $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. It's an estimation as it could be less or more $ depending on the country/city. The checkout total is the amount to pay.</p>
           <h2 data-i18n="ship_h_time">Delivery time</h2>
           <p data-i18n="ship_time">We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.</p>
           <h2 data-i18n="ship_h_track">Tracking</h2>
@@ -1593,7 +1593,7 @@ def main():
           <h2 data-i18n="terms_h_orders">Orders</h2>
           <p data-i18n="terms_orders">An order is confirmed when you receive the order email. We may cancel an order if a product is out of stock, the payment does not go through, or the details look incorrect. If we cancel, you are not charged, or any payment already taken is refunded.</p>
           <h2 data-i18n="terms_h_pay">Prices and payment</h2>
-          <p data-i18n="terms_pay">The checkout total is the product price plus delivery. Delivery depends on the country and is never more than $20. Payment is manual: Orange Money +223 90 35 85 45, bank account 4862 0800 2504 6856, or PayPal amirtech754@gmail.com. Pay that total yourself, then upload the receipt on the checkout page.</p>
+          <p data-i18n="terms_pay">The checkout total is the product price plus delivery. Delivery depends on the country and is usually up to $20. Payment is manual: Orange Money +223 90 35 85 45, bank account 4862 0800 2504 6856, or PayPal amirtech754@gmail.com. Pay that total yourself, then upload the receipt on the checkout page.</p>
           <h2 data-i18n="terms_h_delivery">Delivery</h2>
           <p data-i18n="terms_delivery">Delivery charges apply to all orders. Delivery times on the site are estimates, not a guaranteed date. Risk in the parcel passes to you when the carrier marks it delivered to the address you gave.</p>
           <h2 data-i18n="terms_h_use">How to use the products</h2>
@@ -1609,7 +1609,7 @@ def main():
           <h1 class="page-title" data-i18n="cart_page">Cart</h1>
           <div id="cart-lines"></div>
           <p id="cart-total" class="cart-total"></p>
-          <p class="order-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is never more than $20. You pay that total yourself, then upload the receipt.</p>
+          <p class="order-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is usually up to $20. You pay that total yourself, then upload the receipt.</p>
           <a class="cart-checkout" href="checkout.html" data-i18n="cart_place">Place order</a>
         </main>"""),
         "checkout.html": ("Checkout", """<main class="page-wrap">
