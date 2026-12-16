@@ -1556,7 +1556,7 @@ def main():
           <h1 class="page-title" data-i18n="ship_h1">Shipping</h1>
           <p data-i18n="ship_intro">We send Uniko Beauties orders to the address you enter at checkout.</p>
           <h2 data-i18n="ship_h_charges">Delivery charges</h2>
-          <p data-i18n="ship_charges">Delivery is shown at checkout and depends on the country. It is never more than $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. The checkout total is the amount to pay.</p>
+          <p data-i18n="ship_charges">Delivery is shown at checkout and depends on the country. It is never more than $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. It's an estimation as it could be less or more $ depending on the country/city. The checkout total is the amount to pay.</p>
           <h2 data-i18n="ship_h_time">Delivery time</h2>
           <p data-i18n="ship_time">We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.</p>
           <h2 data-i18n="ship_h_track">Tracking</h2>

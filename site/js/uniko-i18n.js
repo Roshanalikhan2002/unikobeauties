@@ -524,7 +524,7 @@
       home_faq_title: "Frequently asked questions",
       home_faq_q1: "What makes Uniko Beauties different?",
       home_faq_a1:
-        "We are a botanical hair, face, beard and body range led by aloe vera — not a makeup brand. Formulas are sulfate, silicone and paraben free, with animal test-free and vegan badges on the certifications row.",
+        "We are a botanical hair, face, beard and body brand led by aloe vera — not a makeup brand. Formulas are sulfate, silicone and paraben free, with animal test-free and vegan badges on the certifications row.",
       home_faq_q2: "Who can use Uniko products?",
       home_faq_a2:
         "Always check the product page. YIRI Soap, Hair Milk, Detangling Cream and Moisturizing Balm are for men, women and kids. Facial Spray, Mask Pouss+ and Xtremely Pretty Spray are for women and girls. Rajel Beard Spray is for men and boys. Queeny Lotion is for women and not for pregnant women.",
@@ -686,7 +686,7 @@
       ship_h1: "Shipping",
       ship_intro: "We send Uniko Beauties orders to the address you enter at checkout.",
       ship_h_charges: "Delivery charges",
-      ship_charges: "Delivery is shown at checkout and depends on the country. It is never more than $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. The checkout total is the amount to pay.",
+      ship_charges: "Delivery is shown at checkout and depends on the country. It is never more than $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. It's an estimation as it could be less or more $ depending on the country/city. The checkout total is the amount to pay.",
       ship_h_time: "Delivery time",
       ship_time: "We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.",
       ship_h_track: "Tracking",
@@ -1308,7 +1308,7 @@
       home_faq_title: "Questions fréquentes",
       home_faq_q1: "Qu'est-ce qui distingue Uniko Beauties ?",
       home_faq_a1:
-        "Nous sommes une gamme botanique cheveux, visage, barbe et corps, menée par l'aloe vera — pas une marque de maquillage. Sans sulfates, silicones ni parabènes, avec des badges végan et sans tests sur les animaux.",
+        "Nous sommes une marque botanique cheveux, visage, barbe et corps, menée par l'aloe vera — pas une marque de maquillage. Sans sulfates, silicones ni parabènes, avec des badges végan et sans tests sur les animaux.",
       home_faq_q2: "Qui peut utiliser les produits Uniko ?",
       home_faq_a2:
         "Vérifiez chaque fiche. YIRI, Hair Milk, Detangling Cream et Moisturizing Balm : hommes, femmes, enfants. Facial Spray, Mask Pouss+ et Xtremely Pretty Spray : femmes et filles. Rajel Beard Spray : hommes et garçons. Queeny Lotion : femmes, pas pendant la grossesse.",
@@ -1471,7 +1471,7 @@
       ship_h1: "Livraison",
       ship_intro: "Nous envoyons les commandes Uniko Beauties à l'adresse indiquée au paiement.",
       ship_h_charges: "Frais de livraison",
-      ship_charges: "Les frais apparaissent au paiement et dépendent du pays. Ils ne dépassent jamais 20 $. Le Mali est à 8 $, l'Afrique de l'Ouest voisine à 12 $, le Maroc à 14 $, l'Europe et le Royaume-Uni à 16 $, et les autres pays à 20 $. Le total affiché est le montant à payer.",
+      ship_charges: "Les frais apparaissent au paiement et dépendent du pays. Ils ne dépassent jamais 20 $. Le Mali est à 8 $, l'Afrique de l'Ouest voisine à 12 $, le Maroc à 14 $, l'Europe et le Royaume-Uni à 16 $, et les autres pays à 20 $. Il s'agit d'une estimation : le montant peut être inférieur ou supérieur selon le pays/la ville. Le total affiché est le montant à payer.",
       ship_h_time: "Délai de livraison",
       ship_time: "Nous préparons la commande après confirmation du paiement. Le délai indiqué est une estimation, pas une date garantie. Le transporteur peut prendre plus de temps le week-end et les jours fériés.",
       ship_h_track: "Suivi",
@@ -1594,9 +1594,9 @@
   const REAL_CUSTOMER_TESTIMONIALS = {
     en: [
       {
-        name: "Fatima",
+        name: "Customer",
         title: "Easy wash and detangling",
-        body: "I used the 2-in-1 shampoo of Fatima's hair and it was perfect. It was so slippery that I could wash and detangle her hair without any complaints. I can't wait to use it on myself.",
+        body: "I used the 2-in-1 shampoo on her hair and it was perfect. It was so slippery that I could wash and detangle her hair without any complaints. I can't wait to use it on myself.",
       },
       {
         name: "Customer",
@@ -1624,31 +1624,31 @@
         body: "My curls are now well defined, hydrated and growing. The Goldy hair milk is simply unmatched!",
       },
       {
-        name: "Fatima",
+        name: "Customer",
         title: "Perfect shampoo for hair",
         body: "I used the shampoo and it was perfect. It made washing and detangling so easy, and I will happily use it again.",
       },
     ],
     fr: [
       {
-        name: "Fatima",
-        title: "Lavage et demelage faciles",
-        body: "J'ai utilise le shampoing 2-en-1 sur les cheveux de Fatima et c'etait parfait. Il facilite beaucoup le lavage et le demelage.",
+        name: "Cliente",
+        title: "Lavage et démêlage faciles",
+        body: "J'ai utilisé le shampoing 2-en-1 sur ses cheveux et c'était parfait. Il facilite beaucoup le lavage et le démêlage.",
       },
       {
         name: "Cliente",
         title: "Savon doux contre les boutons",
-        body: "Le savon est vraiment bon. J'aime surtout qu'il soit doux : il m'a aidee a me debarrasser des boutons que je supportais depuis longtemps.",
+        body: "Le savon est vraiment bon. J'aime surtout qu'il soit doux : il m'a aidée à me débarrasser des boutons que je supportais depuis longtemps.",
       },
       {
         name: "Client",
-        title: "Epais et longue duree",
-        body: "Il semblait plus epais et plus long a utiliser que les shampoings classiques. Les matieres semblent plus naturelles que celles des grandes marques.",
+        title: "Épais et longue durée",
+        body: "Il semblait plus épais et plus long à utiliser que les shampoings classiques. Les matières semblent plus naturelles que celles des grandes marques.",
       },
       {
         name: "Cliente",
         title: "Savon naturel pour le visage",
-        body: "Je suis amateur de savons solides plutot que de gels douche. J'ai decouvert ce savon bio grace a ma femme. Il lave bien et n'assèche pas la peau.",
+        body: "Je suis amateur de savons solides plutôt que de gels douche. J'ai découvert ce savon bio grâce à ma femme. Il lave bien et n'assèche pas la peau.",
       },
       {
         name: "Cliente",
@@ -1657,13 +1657,13 @@
       },
       {
         name: "Cliente",
-        title: "Boucles hydratees",
-        body: "Mes boucles sont bien definies, hydratees et poussent bien. Le hair milk Goldy est tout simplement incomparable.",
+        title: "Boucles hydratées",
+        body: "Mes boucles sont bien définies, hydratées et poussent bien. Le hair milk Goldy est tout simplement incomparable.",
       },
       {
-        name: "Fatima",
+        name: "Cliente",
         title: "Shampoing parfait",
-        body: "J'ai utilise le shampoing et il etait parfait. Il rend le lavage et le demelage beaucoup plus faciles.",
+        body: "J'ai utilisé le shampoing et il était parfait. Il rend le lavage et le démêlage beaucoup plus faciles.",
       },
     ],
   };
@@ -1709,14 +1709,14 @@
       if (name) name.textContent = testimonial.name;
       if (title) title.textContent = testimonial.title;
       if (body) body.textContent = testimonial.body;
-      if (badge) badge.textContent = lang === "fr" ? "Temoignage client" : "Customer testimonial";
+      if (badge) badge.textContent = lang === "fr" ? "Témoignage client" : "Customer testimonial";
     });
 
     document.querySelectorAll(".reviews-meta").forEach((meta) => {
       const metaText = meta.querySelector("[data-i18n]");
       if (metaText) {
         metaText.textContent =
-          lang === "fr" ? "5,0 · 7 temoignages" : "5.0 · 7 testimonials";
+          lang === "fr" ? "5,0 · 7 témoignages" : "5.0 · 7 testimonials";
       }
     });
   }
