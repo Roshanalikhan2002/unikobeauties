@@ -161,28 +161,13 @@
         </div>
         <strong>${freeText()}</strong>
       </article>` : "";
-  const SHIP_USD = {
-    "Mali": 8,
-    "Burkina Faso": 12, "Senegal": 12, "Côte d'Ivoire": 12, "Guinea": 12, "Niger": 12, "Benin": 12, "Togo": 12, "Mauritania": 12,
-    "Morocco": 14,
-    "France": 16, "Belgium": 16, "Spain": 16, "Germany": 16, "Italy": 16, "Netherlands": 16, "United Kingdom": 16,
-    "United States": 20, "Canada": 20, "United Arab Emirates": 20, "Saudi Arabia": 20, "Other": 20
-  };
   const PAY_TO = {
     "Orange Money": "+223 90 35 85 45",
     "Bank account": "4862 0800 2504 6856",
     "PayPal": "amirtech754@gmail.com"
   };
-  const shipMoney = (usd, currency) => {
-    if (currency === "XOF") return Math.round(usd * 5000 / 10.85);
-    if (currency === "EUR") return Math.round(usd * 8.9 / 10.85 * 100) / 100;
-    if (currency === "MAD") return Math.round(usd * 75 / 10.85);
-    return usd;
-  };
-  const deliveryCountry = () => {
-    const el = document.getElementById("delivery-country");
-    return el && SHIP_USD[el.value] != null ? el.value : "";
-  };
+  const deliveryCountry = () => document.getElementById("delivery-country")?.value || "";
+  const deliveryNote = () => tr("Delivery price is depending on the country and address.", "Le prix de la livraison dépend du pays et de l'adresse.");
 
   const lineId = (item) => item.variant ? item.handle + "::" + item.variant : item.handle;
   const lineTitle = (item) => {
@@ -343,10 +328,7 @@
   const quoteOf = (items) => {
     const currency = getCurrency();
     const country = deliveryCountry();
-    const sub = subtotalOf(items);
-    const shipUsd = country ? SHIP_USD[country] : null;
-    const ship = shipUsd == null ? null : shipMoney(shipUsd, currency);
-    return { currency, country, sub, ship, total: ship == null ? null : sub + ship };
+    return { currency, country, sub: subtotalOf(items) };
   };
 
   const summaryOf = (items) => {
@@ -356,8 +338,7 @@
     );
     if (giftQty(items)) lines.push("FREE GIFT: YIRI Soap x " + giftQty(items));
     let text = lines.join("\n\n") + "\n\nPay in: " + quote.currency + "\nProducts: " + formatMoney(quote.sub, quote.currency);
-    if (quote.ship == null) return text + "\nDelivery: country not selected";
-    return text + "\nDelivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "\nTotal to pay: " + formatMoney(quote.total, quote.currency);
+    return text + "\nDelivery to " + (quote.country || "-") + ": price depends on the country and address (not included)";
   };
 
   const renderCheckout = () => {
@@ -370,9 +351,7 @@
     }
     const quote = quoteOf(items);
     const rows = items.map((item) => "<p><strong>" + lineTitle(item) + "</strong> × " + item.qty + " — " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "</p>").join("");
-    const totals = quote.ship == null
-      ? "<p>" + tr("Choose your delivery country to see the delivery fee and the total.", "Choisissez le pays de livraison pour voir les frais et le total.") + "</p>"
-      : "<p>" + tr("Products", "Produits") + ": " + formatMoney(quote.sub, quote.currency) + "</p><p>" + tr("Delivery to", "Livraison vers") + " " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">" + tr("Total to pay", "Total à payer") + ": " + formatMoney(quote.total, quote.currency) + "</p>";
+    const totals = "<p class=\"is-total\">" + tr("Total to pay", "Total à payer") + ": " + formatMoney(quote.sub, quote.currency) + "</p><p>" + deliveryNote() + "</p>";
     const gift = giftQty(items) ? "<p><strong>" + giftTitle() + "</strong> \u00d7 " + giftQty(items) + " \u2014 " + giftTag() + "</p>" : "";
     box.innerHTML = rows + gift + totals;
   };
@@ -571,9 +550,9 @@
       return;
     }
     const quote = quoteOf(items);
-    if (quote.ship == null) {
+    if (!quote.country) {
       status.hidden = false;
-      status.textContent = tr("Choose the delivery country so the total can be calculated.", "Choisissez le pays de livraison pour calculer le total.");
+      status.textContent = tr("Choose the delivery country.", "Choisissez le pays de livraison.");
       status.className = "form-status is-error";
       return;
     }
@@ -599,8 +578,8 @@
           country: data.country,
           payment: data.payment,
           paid_to: PAY_TO[data.payment] || "",
-          delivery_fee: formatMoney(quote.ship, quote.currency),
-          total_paid: formatMoney(quote.total, quote.currency),
+          delivery_fee: "Not included, depends on the country and address",
+          total_paid: formatMoney(quote.sub, quote.currency),
           notes: data.notes || "",
           order_details: text
         }

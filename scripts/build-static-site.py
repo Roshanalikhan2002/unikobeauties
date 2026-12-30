@@ -121,8 +121,8 @@ PRODUCTS = [
         "usd": 9.99, "xof": 4500, "eur": 9.50, "mad": 90,
         "label": "9.99$ (USD) / 4500 Fcfa / 9,50€ / 90 Dh (Moroccan)",
         "image": "images/catalog/queeny-lotion.png",
-        "desc_en": "An overnight hair lotion from roots to ends. Queeny lotion also helps exfoliate the scalp and fight dandruff with regular evening use.",
-        "desc_fr": "Lotion capillaire de nuit, des racines aux pointes. Queeny lotion aide aussi à exfolier le cuir chevelu et à lutter contre les pellicules lors d'une utilisation du soir régulière.",
+        "desc_en": "An overnight hair lotion from roots to ends. Queeny lotion also helps exfoliate the scalp and fight dandruff with regular evening use. Keep it in a cold area, preferably in the fridge, in shaa Allah.",
+        "desc_fr": "Lotion capillaire de nuit, des racines aux pointes. Queeny lotion aide aussi à exfolier le cuir chevelu et à lutter contre les pellicules lors d'une utilisation du soir régulière. À conserver au frais, de préférence au réfrigérateur, in shaa Allah.",
         "how_en": "Before going to bed, apply the Queeny lotion from the roots to the ends. The lotion also exfoliates the scalp and fights dandruff.",
         "how_fr": "Avant de vous coucher, appliquez la Queeny lotion des racines aux pointes. La lotion exfolie aussi le cuir chevelu et aide à lutter contre les pellicules.",
         "ing_en": "Aloe vera, vitamin E, tea tree / peppermint essential oil.",
@@ -160,8 +160,8 @@ PRODUCTS = [
         "label": "9.10$ (USD) / 4000 Fcfa / 7,50€ / 70 Dh (Moroccan)",
         "image": "images/catalog/facial-spray.jpg",
         "copy_from": "product images/facialspray.jpg",
-        "desc_en": "A face spray with aloe vera and vitamin E. Shake well and apply after cleansing with YIRI soap, morning and evening, without adding any other products.",
-        "desc_fr": "Brume visage à l'aloe vera et à la vitamine E. Bien agiter et appliquer après le nettoyage au savon YIRI, matin et soir, sans ajouter d'autres produits.",
+        "desc_en": "A face spray with aloe vera and vitamin E. Shake well and apply after cleansing with YIRI soap, morning and evening, without adding any other products. Keep it in a cold area, preferably in the fridge, in shaa Allah.",
+        "desc_fr": "Brume visage à l'aloe vera et à la vitamine E. Bien agiter et appliquer après le nettoyage au savon YIRI, matin et soir, sans ajouter d'autres produits. À conserver au frais, de préférence au réfrigérateur, in shaa Allah.",
         "how_en": "Shake well and gently apply the spray after thoroughly cleansing your face with the Yiri soap. It is recommended to use it in the morning and evening without adding any other products.",
         "how_fr": "Bien agiter et appliquer délicatement le spray après avoir soigneusement nettoyé le visage avec le savon Yiri. Il est recommandé de l'utiliser le matin et le soir, sans ajouter d'autres produits.",
         "ing_en": "Aloe vera, vitamin E.",
@@ -179,8 +179,8 @@ PRODUCTS = [
         "label": "9.99$ (USD) / 4000 Fcfa / 9,50€ / 90 Dh (Moroccan)",
         "image": "images/catalog/rajel-beard-spray.png",
         "copy_from": "product images/rajel beared spray.png",
-        "desc_en": "A beard spray with aloe vera, peppermint essential oil and vitamin E. Shake well and apply delicately all over the beard — especially in the morning.",
-        "desc_fr": "Spray barbe à l'aloe vera, à l'huile essentielle de menthe poivrée et à la vitamine E. Bien agiter et appliquer délicatement sur toute la barbe — surtout le matin.",
+        "desc_en": "A beard spray with aloe vera, peppermint essential oil and vitamin E. Shake well and apply delicately all over the beard — especially in the morning. Keep it in a cold area, preferably in the fridge, in shaa Allah.",
+        "desc_fr": "Spray barbe à l'aloe vera, à l'huile essentielle de menthe poivrée et à la vitamine E. Bien agiter et appliquer délicatement sur toute la barbe — surtout le matin. À conserver au frais, de préférence au réfrigérateur, in shaa Allah.",
         "how_en": "Shake well and delicately apply all over your beard. It is recommended to use it especially in the morning.",
         "how_fr": "Bien agiter et appliquer délicatement sur toute la barbe. Il est recommandé de l'utiliser surtout le matin.",
         "ing_en": "Aloe vera, peppermint essential oil, vitamin E.",
@@ -198,7 +198,7 @@ PRODUCTS = [
         "usd": 13.45, "xof": 6000, "eur": 13, "mad": 130,
         "label": "13.45$ (USD) / 6000 Fcfa / 13€ / 130 Dh (Moroccan)",
         "image": "images/catalog/moisturizing-balm.png",
-        "copy_from": "product images/moisturizingbalm.png",
+        "copy_from": "product images/moisturizing balm.jpeg",
         "desc_en": "A moisturizing balm with aloe vera, vitamin E and cocoa butter or sesame butter. Apply all over the body for deep hydration that enhances the skin, bi idnillah.",
         "desc_fr": "Baume hydratant à l'aloe vera, à la vitamine E et au beurre de cacao ou de sésame. Appliquez sur tout le corps pour une hydratation profonde qui sublime la peau, bi idnillah.",
         "how_en": "Apply the balm all over the body. This balm provides deep hydration and enhances the skin, bi idnillah.",
@@ -423,7 +423,7 @@ def product_info(p, prefix):
           </select>
         </label>
         <p class="uniko-display-price uniko-pdp-price" data-uniko-price-handle="{p["handle"]}" data-pdp-current-price>—</p>
-        <p class="uniko-manual-pay-note" data-i18n="manual_pay_note">Pay the checkout total yourself. Delivery depends on the country and is usually up to $20. Then upload your receipt.</p>
+        <p class="uniko-manual-pay-note" data-i18n="manual_pay_note">Delivery price is depending on the country and address. Pay your order total yourself, then upload your receipt.</p>
       </div>
       {note}
       <form class="uniko-pdp-form" data-add-to-cart data-handle="{p["handle"]}" data-title="{p["title"]}" data-usd="{p["usd"]}" data-xof="{p["xof"]}" data-eur="{p["eur"]}" data-mad="{p["mad"]}" data-label="{p["label"]}" data-image="{p["image"]}">
@@ -558,7 +558,7 @@ def drawer_html(prefix):
     <div class="uniko-cart-foot" data-cart-foot hidden>
       <p class="uniko-cart-subtotal"><span data-i18n="cart_subtotal">Subtotal</span> <strong data-cart-subtotal>—</strong></p>
       {PICKER}
-      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is usually up to $20. You pay that total yourself, then upload the receipt.</p>
+      <p class="uniko-cart-pay-note" data-i18n="cart_pay_note">Delivery price is depending on the country and address. Pay your order total yourself, then upload the receipt.</p>
       <a class="uniko-cart-checkout" href="{prefix}cart.html" data-i18n="cart_view">View cart</a>
       <a class="uniko-cart-checkout uniko-cart-checkout--primary" href="{prefix}checkout.html" data-i18n="cart_checkout">Checkout</a>
     </div>
@@ -833,28 +833,13 @@ def write_js():
         </div>
         <strong>${freeText()}</strong>
       </article>` : "";
-  const SHIP_USD = {
-    "Mali": 8,
-    "Burkina Faso": 12, "Senegal": 12, "Côte d'Ivoire": 12, "Guinea": 12, "Niger": 12, "Benin": 12, "Togo": 12, "Mauritania": 12,
-    "Morocco": 14,
-    "France": 16, "Belgium": 16, "Spain": 16, "Germany": 16, "Italy": 16, "Netherlands": 16, "United Kingdom": 16,
-    "United States": 20, "Canada": 20, "United Arab Emirates": 20, "Saudi Arabia": 20, "Other": 20
-  };
   const PAY_TO = {
     "Orange Money": "+223 90 35 85 45",
     "Bank account": "4862 0800 2504 6856",
     "PayPal": "amirtech754@gmail.com"
   };
-  const shipMoney = (usd, currency) => {
-    if (currency === "XOF") return Math.round(usd * 5000 / 10.85);
-    if (currency === "EUR") return Math.round(usd * 8.9 / 10.85 * 100) / 100;
-    if (currency === "MAD") return Math.round(usd * 75 / 10.85);
-    return usd;
-  };
-  const deliveryCountry = () => {
-    const el = document.getElementById("delivery-country");
-    return el && SHIP_USD[el.value] != null ? el.value : "";
-  };
+  const deliveryCountry = () => document.getElementById("delivery-country")?.value || "";
+  const deliveryNote = () => tr("Delivery price is depending on the country and address.", "Le prix de la livraison dépend du pays et de l'adresse.");
 
   const lineId = (item) => item.variant ? item.handle + "::" + item.variant : item.handle;
   const lineTitle = (item) => {
@@ -1015,10 +1000,7 @@ def write_js():
   const quoteOf = (items) => {
     const currency = getCurrency();
     const country = deliveryCountry();
-    const sub = subtotalOf(items);
-    const shipUsd = country ? SHIP_USD[country] : null;
-    const ship = shipUsd == null ? null : shipMoney(shipUsd, currency);
-    return { currency, country, sub, ship, total: ship == null ? null : sub + ship };
+    return { currency, country, sub: subtotalOf(items) };
   };
 
   const summaryOf = (items) => {
@@ -1028,8 +1010,7 @@ def write_js():
     );
     if (giftQty(items)) lines.push("FREE GIFT: YIRI Soap x " + giftQty(items));
     let text = lines.join("\n\n") + "\n\nPay in: " + quote.currency + "\nProducts: " + formatMoney(quote.sub, quote.currency);
-    if (quote.ship == null) return text + "\nDelivery: country not selected";
-    return text + "\nDelivery to " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "\nTotal to pay: " + formatMoney(quote.total, quote.currency);
+    return text + "\nDelivery to " + (quote.country || "-") + ": price depends on the country and address (not included)";
   };
 
   const renderCheckout = () => {
@@ -1042,9 +1023,7 @@ def write_js():
     }
     const quote = quoteOf(items);
     const rows = items.map((item) => "<p><strong>" + lineTitle(item) + "</strong> × " + item.qty + " — " + formatMoney(unitOf(item, quote.currency) * item.qty, quote.currency) + "</p>").join("");
-    const totals = quote.ship == null
-      ? "<p>" + tr("Choose your delivery country to see the delivery fee and the total.", "Choisissez le pays de livraison pour voir les frais et le total.") + "</p>"
-      : "<p>" + tr("Products", "Produits") + ": " + formatMoney(quote.sub, quote.currency) + "</p><p>" + tr("Delivery to", "Livraison vers") + " " + quote.country + ": " + formatMoney(quote.ship, quote.currency) + "</p><p class=\"is-total\">" + tr("Total to pay", "Total à payer") + ": " + formatMoney(quote.total, quote.currency) + "</p>";
+    const totals = "<p class=\"is-total\">" + tr("Total to pay", "Total à payer") + ": " + formatMoney(quote.sub, quote.currency) + "</p><p>" + deliveryNote() + "</p>";
     const gift = giftQty(items) ? "<p><strong>" + giftTitle() + "</strong> \u00d7 " + giftQty(items) + " \u2014 " + giftTag() + "</p>" : "";
     box.innerHTML = rows + gift + totals;
   };
@@ -1243,9 +1222,9 @@ def write_js():
       return;
     }
     const quote = quoteOf(items);
-    if (quote.ship == null) {
+    if (!quote.country) {
       status.hidden = false;
-      status.textContent = tr("Choose the delivery country so the total can be calculated.", "Choisissez le pays de livraison pour calculer le total.");
+      status.textContent = tr("Choose the delivery country.", "Choisissez le pays de livraison.");
       status.className = "form-status is-error";
       return;
     }
@@ -1271,8 +1250,8 @@ def write_js():
           country: data.country,
           payment: data.payment,
           paid_to: PAY_TO[data.payment] || "",
-          delivery_fee: formatMoney(quote.ship, quote.currency),
-          total_paid: formatMoney(quote.total, quote.currency),
+          delivery_fee: "Not included, depends on the country and address",
+          total_paid: formatMoney(quote.sub, quote.currency),
           notes: data.notes || "",
           order_details: text
         }
@@ -1556,7 +1535,7 @@ def main():
           <h1 class="page-title" data-i18n="ship_h1">Shipping</h1>
           <p data-i18n="ship_intro">We send Uniko Beauties orders to the address you enter at checkout.</p>
           <h2 data-i18n="ship_h_charges">Delivery charges</h2>
-          <p data-i18n="ship_charges">Delivery is shown at checkout and depends on the country. It is usually up to $20. Mali is $8, nearby West Africa is $12, Morocco is $14, Europe and the United Kingdom are $16, and other countries are $20. It's an estimation as it could be less or more $ depending on the country/city. The checkout total is the amount to pay.</p>
+          <p data-i18n="ship_charges">Delivery price is depending on the country and address.</p>
           <h2 data-i18n="ship_h_time">Delivery time</h2>
           <p data-i18n="ship_time">We prepare the order after payment is confirmed. The time we send is an estimate, not a guaranteed day. The carrier may take longer on weekends and public holidays.</p>
           <h2 data-i18n="ship_h_track">Tracking</h2>
@@ -1593,7 +1572,7 @@ def main():
           <h2 data-i18n="terms_h_orders">Orders</h2>
           <p data-i18n="terms_orders">An order is confirmed when you receive the order email. We may cancel an order if a product is out of stock, the payment does not go through, or the details look incorrect. If we cancel, you are not charged, or any payment already taken is refunded.</p>
           <h2 data-i18n="terms_h_pay">Prices and payment</h2>
-          <p data-i18n="terms_pay">The checkout total is the product price plus delivery. Delivery depends on the country and is usually up to $20. Payment is manual: Orange Money +223 90 35 85 45, bank account 4862 0800 2504 6856, or PayPal amirtech754@gmail.com. Pay that total yourself, then upload the receipt on the checkout page.</p>
+          <p data-i18n="terms_pay">Delivery price is depending on the country and address. Payment is manual: Orange Money +223 90 35 85 45, bank account 4862 0800 2504 6856, or PayPal amirtech754@gmail.com. Pay your order total yourself, then upload the receipt on the checkout page.</p>
           <h2 data-i18n="terms_h_delivery">Delivery</h2>
           <p data-i18n="terms_delivery">Delivery charges apply to all orders. Delivery times on the site are estimates, not a guaranteed date. Risk in the parcel passes to you when the carrier marks it delivered to the address you gave.</p>
           <h2 data-i18n="terms_h_use">How to use the products</h2>
@@ -1609,7 +1588,7 @@ def main():
           <h1 class="page-title" data-i18n="cart_page">Cart</h1>
           <div id="cart-lines"></div>
           <p id="cart-total" class="cart-total"></p>
-          <p class="order-note" data-i18n="cart_pay_note">Delivery is added at checkout from your country, and it is usually up to $20. You pay that total yourself, then upload the receipt.</p>
+          <p class="order-note" data-i18n="cart_pay_note">Delivery price is depending on the country and address. Pay your order total yourself, then upload the receipt.</p>
           <a class="cart-checkout" href="checkout.html" data-i18n="cart_place">Place order</a>
         </main>"""),
         "checkout.html": ("Checkout", """<main class="page-wrap">
@@ -1626,28 +1605,28 @@ def main():
             <label><span data-i18n="co_country">Delivery country</span>
               <select id="delivery-country" name="country" required>
                 <option value="" selected disabled data-i18n="co_select">Select your country</option>
-                <option value="Mali" data-i18n="co_ml">Mali — $8</option>
-                <option value="Burkina Faso" data-i18n="co_bf">Burkina Faso — $12</option>
-                <option value="Senegal" data-i18n="co_sn">Senegal — $12</option>
-                <option value="Côte d'Ivoire" data-i18n="co_ci">Côte d'Ivoire — $12</option>
-                <option value="Guinea" data-i18n="co_gn">Guinea — $12</option>
-                <option value="Niger" data-i18n="co_ne">Niger — $12</option>
-                <option value="Benin" data-i18n="co_bj">Benin — $12</option>
-                <option value="Togo" data-i18n="co_tg">Togo — $12</option>
-                <option value="Mauritania" data-i18n="co_mr">Mauritania — $12</option>
-                <option value="Morocco" data-i18n="co_ma">Morocco — $14</option>
-                <option value="France" data-i18n="co_fr">France — $16</option>
-                <option value="Belgium" data-i18n="co_be">Belgium — $16</option>
-                <option value="Spain" data-i18n="co_es">Spain — $16</option>
-                <option value="Germany" data-i18n="co_de">Germany — $16</option>
-                <option value="Italy" data-i18n="co_it">Italy — $16</option>
-                <option value="Netherlands" data-i18n="co_nl">Netherlands — $16</option>
-                <option value="United Kingdom" data-i18n="co_gb">United Kingdom — $16</option>
-                <option value="United States" data-i18n="co_us">United States — $20</option>
-                <option value="Canada" data-i18n="co_ca">Canada — $20</option>
-                <option value="United Arab Emirates" data-i18n="co_ae">United Arab Emirates — $20</option>
-                <option value="Saudi Arabia" data-i18n="co_sa">Saudi Arabia — $20</option>
-                <option value="Other" data-i18n="co_other">Other countries — $20</option>
+                <option value="Mali" data-i18n="co_ml">Mali</option>
+                <option value="Burkina Faso" data-i18n="co_bf">Burkina Faso</option>
+                <option value="Senegal" data-i18n="co_sn">Senegal</option>
+                <option value="Côte d'Ivoire" data-i18n="co_ci">Côte d'Ivoire</option>
+                <option value="Guinea" data-i18n="co_gn">Guinea</option>
+                <option value="Niger" data-i18n="co_ne">Niger</option>
+                <option value="Benin" data-i18n="co_bj">Benin</option>
+                <option value="Togo" data-i18n="co_tg">Togo</option>
+                <option value="Mauritania" data-i18n="co_mr">Mauritania</option>
+                <option value="Morocco" data-i18n="co_ma">Morocco</option>
+                <option value="France" data-i18n="co_fr">France</option>
+                <option value="Belgium" data-i18n="co_be">Belgium</option>
+                <option value="Spain" data-i18n="co_es">Spain</option>
+                <option value="Germany" data-i18n="co_de">Germany</option>
+                <option value="Italy" data-i18n="co_it">Italy</option>
+                <option value="Netherlands" data-i18n="co_nl">Netherlands</option>
+                <option value="United Kingdom" data-i18n="co_gb">United Kingdom</option>
+                <option value="United States" data-i18n="co_us">United States</option>
+                <option value="Canada" data-i18n="co_ca">Canada</option>
+                <option value="United Arab Emirates" data-i18n="co_ae">United Arab Emirates</option>
+                <option value="Saudi Arabia" data-i18n="co_sa">Saudi Arabia</option>
+                <option value="Other" data-i18n="co_other">Other countries</option>
               </select>
             </label>
             <label><span data-i18n="co_name">Full name</span><input name="name" required autocomplete="name"></label>
