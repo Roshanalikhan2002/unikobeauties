@@ -1704,6 +1704,15 @@ def main():
             shell(f'{p["title"]} · Uniko Beauties', body, "../", p["desc_en"]),
             encoding="utf-8",
         )
+    base = "https://unikobeauties.com/"
+    urls = ["", "shop.html", "about.html", "contact.html", "shipping.html", "returns.html", "terms.html"]
+    urls += sorted(f'products/{p["handle"]}.html' for p in PRODUCTS)
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls)
+        + "</urlset>\n",
+        encoding="utf-8",
+    )
     print("wrote", SITE)
 
 
