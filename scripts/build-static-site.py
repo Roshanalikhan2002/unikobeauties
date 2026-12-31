@@ -91,7 +91,7 @@ PRODUCTS = [
         "ing_fr": "Aloe vera, beurre de karité pur, hibiscus, vitamine E, basilique, huile essentielle de menthe poivrée.",
         "keys": ("pdp_mask_desc_en", "pdp_mask_desc_fr", "pdp_mask_how_en", "pdp_mask_how_fr", "pdp_mask_ing_en", "pdp_mask_ing_fr"),
         "section": "snippets/uniko-pdp-mask-pouss-sections.liquid",
-        "copy_from": "product images/maskpause.png",
+        "copy_from": "product images/maskpouss.jpeg",
     },
     {
         "handle": "detangling-cream",
@@ -466,6 +466,13 @@ def shell(title, body, prefix, desc):
     return f"""<!DOCTYPE html>
 <html lang="en" translate="no">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QQFV4HPCT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-6QQFV4HPCT');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{title}</title>
